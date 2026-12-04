@@ -17,7 +17,7 @@ class Settings(BaseModel):
     image_detail: Literal["auto", "high", "low"] | None = None
     max_output_tokens: int | None = Field(default=None, gt=0)
     token_limit_field: Literal["max_completion_tokens", "max_tokens"] = "max_completion_tokens"
-    temperature: float | None = Field(default=None, ge=0)
+    temperature: float | None = Field(default=0.0, ge=0)
     reasoning_effort: str | None = None
     timeout_seconds: float = Field(default=120, gt=0)
     jobs: int = Field(default=2, gt=0)
