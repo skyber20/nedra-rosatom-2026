@@ -1,0 +1,114 @@
+{
+  "wells_complete": true,
+  "rows": [
+    {
+      "section": 1,
+      "number": "8678",
+      "collar_elevation_m": 1232.0,
+      "water_elevation_m": 1225.0,
+      "total_depth_m": 63.2,
+      "printed": {
+        "number": "8678",
+        "collar": "1232.00",
+        "bottom": "63.2",
+        "water": [
+          "7.0"
+        ],
+        "ore_captions": [
+          "52.05-52.35-0.30-0.011-0.0033",
+          "58.85-59.85-1.00-0.015-0.0152"
+        ]
+      }
+    },
+    {
+      "section": 1,
+      "number": "8562",
+      "collar_elevation_m": 1215.3,
+      "water_elevation_m": 1211.3,
+      "total_depth_m": 72.7,
+      "printed": {
+        "number": "8562",
+        "collar": "1215.30",
+        "bottom": "72.7",
+        "water": [
+          "4.0"
+        ],
+        "ore_captions": [
+          "56.65-57.25-0.60-0.011-0.0066"
+        ]
+      }
+    },
+    {
+      "section": 1,
+      "number": "8236",
+      "collar_elevation_m": 1205.2,
+      "water_elevation_m": 1191.2,
+      "total_depth_m": 120.2,
+      "printed": {
+        "number": "8236",
+        "collar": "1205.20",
+        "bottom": "120.2",
+        "water": [
+          "14.0"
+        ],
+        "ore_captions": []
+      }
+    },
+    {
+      "section": 1,
+      "number": "8470",
+      "collar_elevation_m": 1200.5,
+      "water_elevation_m": 1167.5,
+      "total_depth_m": 138.8,
+      "printed": {
+        "number": "8470",
+        "collar": "1200.50",
+        "bottom": "138.8",
+        "water": [
+          "33.0"
+        ],
+        "ore_captions": []
+      }
+    },
+    {
+      "section": 1,
+      "number": "8238",
+      "collar_elevation_m": 1204.0,
+      "water_elevation_m": 1190.0,
+      "total_depth_m": 102.8,
+      "printed": {
+        "number": "8238",
+        "collar": "1204.0",
+        "bottom": "102.8",
+        "water": [
+          "14.0"
+        ],
+        "ore_captions": [
+          "8.05-9.65-1.60-0.018-0.0288",
+          "19.45-21.05-1.60-0.008-0.0128",
+          "48.35-56.85-8.50-0.018-0.1536",
+          "71.75-76.25-4.50-0.013-0.0595",
+          "82.25-96.95-14.70-0.010-0.1255"
+        ]
+      }
+    },
+    {
+      "section": 1,
+      "number": "8513",
+      "collar_elevation_m": 1232.0,
+      "water_elevation_m": 1214.0,
+      "total_depth_m": 102.3,
+      "printed": {
+        "number": "8513",
+        "collar": "1232.00",
+        "bottom": "102.3",
+        "water": [
+          "18.0"
+        ],
+        "ore_captions": [
+          "54.25-82.05-27.80-0.005-0.1479"
+        ]
+      }
+    }
+  ]
+}
