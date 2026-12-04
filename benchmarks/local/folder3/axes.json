@@ -1,0 +1,10 @@
+{
+  "image": "data/pilot/folder3/reference.jpg",
+  "sha256": "36b1fd25fcbe17e27965e714044549a80d6363575be3eac0a6895651cc235159",
+  "section": "Папка 3, страница 18, верхний профиль",
+  "horizon": {"y": 887, "elevation_m": 1100.0},
+  "wells": {
+    "7350": {"collar": [1805, 425], "toe": [1806, 1242], "collar_m": 1158.70, "depth_m": 103.7},
+    "7351": {"collar": [1030, 497], "toe": [1005, 1319], "collar_m": 1149.50, "depth_m": 104.4}
+  }
+}

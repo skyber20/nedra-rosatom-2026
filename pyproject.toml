@@ -17,9 +17,13 @@ dependencies = [
     "python-dotenv>=1,<2",
 ]
 
+[project.optional-dependencies]
+local = ["numpy>=2,<3", "opencv-python-headless>=4.10,<5"]
+
 [project.scripts]
 geo-extract = "geovlm.cli.extract:main"
 geo-score = "geovlm.cli.score:main"
+geo-local-pilot = "geovlm.local.pilot:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

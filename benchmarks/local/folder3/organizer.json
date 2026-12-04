@@ -1,0 +1,254 @@
+{
+  "source": "reference.jpg.xlsx",
+  "sha256": "162f0df34e329b65b6477cfe6192f03645deb245d516897e36f4180f118b6571",
+  "sheet": "Sheet1",
+  "note": "Подошвы и полные описания из строк 3 и 5. Первый интервал начинается у устья. Ниже последней заполненной подошвы описание отсутствует. Эталон используется только при оценке и при фиксированных интервалах шага 1.",
+  "wells": {
+    "7351": [
+      {
+        "base_elevation_m": 1120.818681318681,
+        "label": "Алевриты",
+        "base": "silt",
+        "details": [],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1120.181318681319,
+        "label": "Алевриты",
+        "base": "silt",
+        "details": [],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1119.798901098901,
+        "label": "Кора выветривания гранитов",
+        "base": "weathering_crust",
+        "details": [
+          "granite_parent"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1116.102197802198,
+        "label": "Кора выветривания гранитов",
+        "base": "weathering_crust",
+        "details": [
+          "granite_parent"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1114.445054945055,
+        "label": "Кора выветривания гранитов",
+        "base": "weathering_crust",
+        "details": [
+          "granite_parent"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1113.68021978022,
+        "label": "Кора выветривания гранитов",
+        "base": "weathering_crust",
+        "details": [
+          "granite_parent"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1112.023076923077,
+        "label": "Пески разнозернистые слабосвязанные",
+        "base": "sand",
+        "details": [
+          "mixed_grain",
+          "weakly_cemented"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1107.943956043956,
+        "label": "Кора выветривания гранитов",
+        "base": "weathering_crust",
+        "details": [
+          "granite_parent"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1104.374725274725,
+        "label": "Кора выветривания гранитов",
+        "base": "weathering_crust",
+        "details": [
+          "granite_parent"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1090.607692307692,
+        "label": "Алевриты",
+        "base": "silt",
+        "details": [],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1089.078021978022,
+        "label": "Алевриты",
+        "base": "silt",
+        "details": [],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1086.401098901099,
+        "label": "Пески разнозернистые слабосвязанные",
+        "base": "sand",
+        "details": [
+          "mixed_grain",
+          "weakly_cemented"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1081.302197802198,
+        "label": "Пески разнозернистые слабосвязанные",
+        "base": "sand",
+        "details": [
+          "mixed_grain",
+          "weakly_cemented"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1076.203296703297,
+        "label": "Алевриты",
+        "base": "silt",
+        "details": [],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1067.535164835165,
+        "label": "Кора выветривания гранитов",
+        "base": "weathering_crust",
+        "details": [
+          "granite_parent"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1058.612087912088,
+        "label": "Пески разнозернистые слабосвязанные",
+        "base": "sand",
+        "details": [
+          "mixed_grain",
+          "weakly_cemented"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1054.660439560439,
+        "label": "Гранодиориты",
+        "base": "granodiorite",
+        "details": [],
+        "compound": false
+      }
+    ],
+    "7350": [
+      {
+        "base_elevation_m": 1118.541666666667,
+        "label": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "base": "basalt",
+        "details": [
+          "coarse_vesicular"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1114.09375,
+        "label": "Кора выветривания гранитов",
+        "base": "weathering_crust",
+        "details": [
+          "granite_parent"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1107.358333333333,
+        "label": "Алевриты",
+        "base": "silt",
+        "details": [],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1105.70625,
+        "label": "Кора выветривания гранитов",
+        "base": "weathering_crust",
+        "details": [
+          "granite_parent"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1093.252083333333,
+        "label": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "base": "basalt",
+        "details": [
+          "coarse_vesicular"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1088.677083333333,
+        "label": "Алевриты",
+        "base": "silt",
+        "details": [],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1077.49375,
+        "label": "Пески разнозернистые слабосвязанные",
+        "base": "sand",
+        "details": [
+          "mixed_grain",
+          "weakly_cemented"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1073.554166666667,
+        "label": "Пески разнозернистые, с прослоями алевритистых",
+        "base": "sand",
+        "details": [
+          "mixed_grain",
+          "silt_interbeds"
+        ],
+        "compound": true
+      },
+      {
+        "base_elevation_m": 1071.775,
+        "label": "Алевриты с фрагментами растительной органики",
+        "base": "silt",
+        "details": [
+          "plant"
+        ],
+        "compound": true
+      },
+      {
+        "base_elevation_m": 1068.470833333333,
+        "label": "Кора выветривания гранитов",
+        "base": "weathering_crust",
+        "details": [
+          "granite_parent"
+        ],
+        "compound": false
+      },
+      {
+        "base_elevation_m": 1068.089583333333,
+        "label": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "base": "granite",
+        "details": [
+          "hornblende_biotite"
+        ],
+        "compound": false
+      }
+    ]
+  }
+}

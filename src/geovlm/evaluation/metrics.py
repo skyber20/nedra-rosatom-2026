@@ -31,7 +31,7 @@ def _value(value):
     return value
 
 
-def _match_intervals(truth, predicted, fields, tolerance):
+def match_intervals(truth, predicted, fields, tolerance):
     """Monotonic one-to-one matching: most matches, then smallest boundary error."""
     m, n = len(truth), len(predicted)
     score = [[(0, 0.0)] * (n + 1) for _ in range(m + 1)]
@@ -170,7 +170,7 @@ def _score_intervals(scores, case, label, group, reference, actual, tolerance):
             predicted = [p for p in predicted if p.get("band") in reference["ore_bands"]]
         expected, predicted = sorted(expected, key=_by_top), sorted(predicted, key=_by_top)
     fields = ("top_depth_m", "bottom_depth_m") if is_ore else ("base_elevation_m",)
-    matches = dict(_match_intervals(expected, predicted, fields, tolerance))
+    matches = dict(match_intervals(expected, predicted, fields, tolerance))
     scores.detection("ore" if is_ore else "layers", len(expected), len(predicted), len(matches))
     correct_band = 0
     for i, item in enumerate(expected):
