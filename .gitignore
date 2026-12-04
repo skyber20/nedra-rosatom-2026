@@ -1,0 +1,12 @@
+.idea/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Local rendering and dependency files; the compact web demo is committed.
+outputs/synthetic-wells/wells_3d.html
+outputs/synthetic-wells/plotly-*.min.js
+outputs/synthetic-wells/preview-desktop.png
+outputs/synthetic-wells/preview-mobile.png
+outputs/synthetic-wells/source/
