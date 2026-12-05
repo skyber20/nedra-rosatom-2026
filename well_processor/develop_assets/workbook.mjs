@@ -20,6 +20,10 @@ const headers = {
     "X низа вдоль профиля, м", "Основание верха", "Основание низа",
   ],
   legend: ["Код", "Название из легенды", "Отличительный знак"],
+  redOre: [
+    "Скважина", "Часть", "X верха, px", "Y верха, px", "X низа, px", "Y низа, px",
+    "Толщина, px", "Глубина от, м", "Глубина до, м", "Красный штрих у ствола", "Опора оси",
+  ],
   parts: [
     "ID части", "Разрез", "Линия", "Растр", "Страница", "Часть", "X₀, px", "Y₀, px", "X₁, px", "Y₁, px",
     "X на PNG, px", "Y на PNG, px", "Метров на px по горизонтали", "Источник горизонтали",
@@ -80,6 +84,16 @@ function wellNumber(text) {
   return Number.isSafeInteger(n) && String(n) === text ? n : text || null;
 }
 
+function redOreMark(value) {
+  return {
+    mark_confirmed: "Подтверждён",
+    no_corresponding_mark: "По контуру зоны",
+    ambiguous_marks: "Несколько штрихов",
+    outline_mark_disagree: "Расхождение с контуром",
+    mark_overlaps_another_interval: "Общий штрих у интервалов",
+  }[value] ?? value;
+}
+
 function scaleMethod(value) {
   return {
     scale_bar: "Линейка со шкалой",
@@ -121,6 +135,20 @@ async function create(input, out, preview) {
     ];
   });
   const lithology = labels.legend.map((l) => [l.code, l.name, l.pattern]);
+  const redOreSheet = request.red_ore_legend ? wb.worksheets.add("Красные зоны") : null;
+  const redOreRows = request.wells.flatMap((w) => (w.red_ore_intervals ?? []).map((i) => [
+    wellNumber(w.number), w.part_id, ...i.source_top_px, ...i.source_bottom_px, i.vertical_thickness_px,
+    i.from_m, i.to_m, redOreMark(i.mark_evidence), i.axis_supported ? "По видимому стволу" : "По проекции оси",
+  ]));
+  if (redOreSheet) {
+    table(redOreSheet, "redOre", "Красные зоны уранового оруденения", redOreRows,
+      [15, 23, 14, 14, 14, 14, 15, 15, 15, 33, 25], 23);
+    redOreSheet.getRange("B3:L3").merge();
+    redOreSheet.getRange("B3").values = [["Красный класс легенды от 0,01 %. Координаты в исходном растре, нижняя граница исключена."]];
+    redOreSheet.getRange("B3:L3").format.font = {name: "Helvetica Neue", size: 10, color: "#52646b"};
+    numbers(redOreSheet, 5 + redOreRows.length, [["D", "H"]], "0");
+    numbers(redOreSheet, 5 + redOreRows.length, [["I", "J"]]);
+  }
   const parts = request.parts.map((s) => [
     s.id, s.section_id, s.line, s.source_id, s.page, s.part, ...s.source_bbox_px, ...s.image_origin_px,
     s.scale.horizontal, scaleMethod(s.scale.horizontal_source),
@@ -198,6 +226,7 @@ async function create(input, out, preview) {
   target.freezePanes.freezeRows(1);
 
   wb.recalculate();
+  wb.recalculate();
   if (preview) {
     const previews = {
       [tabs.target]: `A1:H${Math.min(9, 1 + wellRows.length)}`,
@@ -206,6 +235,7 @@ async function create(input, out, preview) {
       [tabs.legend]: `A1:D${Math.min(17, 5 + lithology.length)}`,
       [tabs.parts]: `A1:J${Math.min(12, 5 + parts.length)}`,
     };
+    if (redOreSheet) previews[redOreSheet.name] = `A1:L${Math.min(14, 5 + redOreRows.length)}`;
     for (const [name, range] of Object.entries(previews)) {
       const png = await wb.render({sheetName: name, range, scale: 1.2});
       await fs.writeFile(path.join(out, `preview-${name}.png`), new Uint8Array(await png.arrayBuffer()));

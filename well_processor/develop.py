@@ -327,6 +327,9 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
                     used.add(key)
     if set(checked) - used:
         raise ValueError(f"Нет скважин из ручных наблюдений: {', '.join(sorted(set(checked)-used))}")
+    from .red_ore import add_red_ore
+
+    add_red_ore(extraction, root, meta["sections"], found["sections"], request)
     write_json(root / "request.json", request)
     return request
 
