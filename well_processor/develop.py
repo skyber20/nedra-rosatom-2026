@@ -281,6 +281,8 @@ def _well_panels(image, part, well, root):
 
 def prepare_request(extraction, traces, root, legend=None, legend_page=None, well_evidence=None, *, legend_catalog=None):
     """Prepare geometry and raster evidence bound to the exact inference run."""
+    from PIL import Image
+
     manifest = extraction / "manifest.json"
     contacts = traces / "contacts.json"
     meta, found = read_json(manifest), read_json(contacts)
