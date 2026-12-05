@@ -1,6 +1,6 @@
 from PIL import Image, ImageDraw, ImageFont
 
-from .raster import strip_box
+from .raster import Axis, strip_box
 
 
 def _font(size):
@@ -136,3 +136,29 @@ def render_overlay(sheet, legend, axes, wells, output, tolerance_m):
         else:
             draw.text((114, y+28), "Алгоритм воздержался", font=small, fill=gray)
     canvas.save(output)
+
+
+def draw_axes(image: Image.Image, result: dict, path):
+    preview = image.convert("RGB")
+    draw = ImageDraw.Draw(preview)
+    weight = max(2, preview.width//2000)
+    font = _font(max(18, preview.width//190))
+    disputed = {i for pair in result["shared_headers"] for i in pair}
+    for i, well in enumerate(result["wells"]):
+        x, y = well["collar"]
+        color = "#006c79" if well["status"] == "measured" and i not in disputed else "#b65611"
+        for word in well["evidence"].values():
+            draw.rectangle(word["box"], outline=color, width=weight)
+        if well["toe"] is not None:
+            bx, by = well["toe"]
+            draw.line((x, y, bx, by), fill=color, width=weight)
+            draw.line((bx-4*weight, by, bx+4*weight, by), fill=color, width=2*weight)
+        draw.text((x+4*weight, y), well["number"], fill=color, font=font, stroke_width=2, stroke_fill="white")
+        if well["contacts"] is not None:
+            axis = Axis(well["collar"], well["toe"], well["collar_m"], well["depth_m"])
+            for contact in well["contacts"]:
+                cy = contact["y"]
+                cx = round(axis.x(cy))
+                draw.line((cx-5*weight, cy, cx+5*weight, cy), fill="#a83c73", width=weight)
+    preview.thumbnail((2800, 2000), Image.Resampling.LANCZOS)
+    preview.save(path)

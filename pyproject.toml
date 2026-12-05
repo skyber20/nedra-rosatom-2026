@@ -18,12 +18,17 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-local = ["numpy>=2,<3", "opencv-python-headless>=4.10,<5"]
+local = [
+    "numpy>=2,<3",
+    "opencv-python-headless>=4.10,<5",
+    "pyobjc-framework-Vision>=10; sys_platform == 'darwin'",
+]
 
 [project.scripts]
 geo-extract = "geovlm.cli.extract:main"
 geo-score = "geovlm.cli.score:main"
 geo-local-pilot = "geovlm.local.pilot:main"
+geo-shafts = "geovlm.cli.shafts:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

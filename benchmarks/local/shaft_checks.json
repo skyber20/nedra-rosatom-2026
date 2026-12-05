@@ -1,0 +1,76 @@
+{
+  "36b1fd25fcbe17e27965e714044549a80d6363575be3eac0a6895651cc235159": {
+    "source": "Папка 3, с. 18",
+    "calibration": {"axes": "folder3/axes.json", "manual": "folder3/manual.json", "organizer": "folder3/organizer.json"},
+    "wells": [
+      {"number": "7320", "near_collar": [635, 527], "collar_m": 1145.5, "depth_m": 89.5},
+      {"number": "7351", "near_collar": [1030, 497], "collar_m": 1149.5, "depth_m": 104.4},
+      {"number": "7321", "near_collar": [1512, 460], "collar_m": 1154.6, "depth_m": 101.1},
+      {"number": "7350", "near_collar": [1805, 426], "collar_m": 1158.7, "depth_m": 103.7},
+      {"number": "7322", "near_collar": [2291, 400], "collar_m": 1161.9, "depth_m": 100.1},
+      {"number": "7323", "near_collar": [3024, 351], "collar_m": 1167.8, "depth_m": 85.6}
+    ]
+  },
+  "f82ce2eb93bea9cd918242708515179b96d5ad47fb23f4f6c0eed716c91ba28b": {
+    "source": "Папка 3, с. 28",
+    "wells": [
+      {"number": "7012", "near_collar": [479, 567], "collar_m": 1050.0, "depth_m": 24.5},
+      {"number": "7387", "near_collar": [985, 561], "collar_m": 1052.0, "depth_m": 22.4},
+      {"number": "7386", "near_collar": [1529, 535], "collar_m": 1054.0, "depth_m": 32.5},
+      {"number": "7389", "near_collar": [2280, 770], "collar_m": 1075.0, "depth_m": 17.9},
+      {"number": "7388", "near_collar": [3189, 626], "collar_m": 1094.0, "depth_m": 19.8},
+      {"number": "7390", "near_collar": [3855, 639], "collar_m": 1090.0, "depth_m": 22.5},
+      {"number": "7391", "near_collar": [4673, 554], "collar_m": 1102.0, "depth_m": 19.8},
+      {"number": "7392", "near_collar": [5221, 613], "collar_m": 1230.0, "depth_m": 65.7},
+      {"number": "7393", "near_collar": [5981, 567], "collar_m": 1233.0, "depth_m": 105.0},
+      {"number": "7394", "near_collar": [6777, 567], "collar_m": 1234.0, "depth_m": 109.0},
+      {"number": "7395", "near_collar": [7621, 567], "collar_m": 1234.0, "depth_m": 91.8},
+      {"number": "4887", "near_collar": [1128, 2009], "collar_m": 1181.0, "depth_m": 131.9},
+      {"number": "4888", "near_collar": [2664, 2048], "collar_m": 1177.0, "depth_m": 98.2},
+      {"number": "7398", "near_collar": [4425, 2081], "collar_m": 1172.0, "depth_m": 45.0},
+      {"number": "7396", "near_collar": [5970, 2257], "collar_m": 1150.0, "depth_m": 26.4},
+      {"number": "7397", "near_collar": [6801, 2328], "collar_m": 1143.0, "depth_m": 35.6}
+    ]
+  },
+  "923556e30b723401342011b3eee30ba677c5baf6523728fab2d90fbc25ba8043": {
+    "source": "Фрагмент шумного листа, папка 1",
+    "wells": [
+      {"number": "8678", "near_collar": [285, 280], "collar_m": 1232.0, "depth_m": 63.2},
+      {"number": "8562", "near_collar": [615, 360], "collar_m": 1215.3, "depth_m": 72.7},
+      {"number": "8236", "near_collar": [947, 410], "collar_m": 1205.2, "depth_m": 120.2},
+      {"number": "8470", "near_collar": [1376, 434], "collar_m": 1200.5, "depth_m": 138.8},
+      {"number": "8238", "near_collar": [1604, 420], "collar_m": 1204.0, "depth_m": 102.8},
+      {"number": "8513", "near_collar": [1867, 278], "collar_m": 1232.0, "depth_m": 102.3}
+    ]
+  },
+  "288a59c5194d59cdd9ab7e8376b0b93ead865bdb2f13cd63eba524b7f34e47a1": {
+    "source": "Папка 2, с. 6",
+    "wells": [
+      {"number": "8102", "near_collar": [1050, 538], "collar_m": 1155.0, "depth_m": 163.1},
+      {"number": "8100", "near_collar": [3388, 506], "collar_m": 1158.0, "depth_m": 175.2},
+      {"number": "8101", "near_collar": [5822, 480], "collar_m": 1160.0, "depth_m": 176.1}
+    ]
+  },
+  "aa5c408d4af27412ae917d8d2e93498605d707457248f894fac811d79feac6dc": {
+    "source": "Полная 1 папка, с. 5 (отложенный лист)",
+    "wells": [
+      {"number": "8195", "near_collar": [7577, 783], "collar_m": 1249.8, "depth_m": 205.6},
+      {"number": "3686", "near_collar": [8275, 697], "collar_m": 1264.49, "depth_m": 251.0},
+      {"number": "3684", "near_collar": [8653, 752], "collar_m": 1255.23, "depth_m": 302.0},
+      {"number": "3685", "near_collar": [9027, 793], "collar_m": 1248.23, "depth_m": 250.0},
+      {"number": "3734", "near_collar": [9781, 1068], "collar_m": 1201.34, "depth_m": 115.0},
+      {"number": "8485", "near_collar": [10017, 867], "collar_m": 1236.0, "depth_m": 190.4},
+      {"number": "8226", "near_collar": [10064, 860], "collar_m": 1237.0, "depth_m": 190.0},
+      {"number": "3687", "near_collar": [10173, 849], "collar_m": 1238.86, "depth_m": 136.0},
+      {"number": "8494", "near_collar": [10556, 835], "collar_m": 1241.6, "depth_m": 159.9},
+      {"number": "8489", "near_collar": [10651, 851], "collar_m": 1238.3, "depth_m": 171.9},
+      {"number": "8488", "near_collar": [10744, 861], "collar_m": 1236.7, "depth_m": 128.5},
+      {"number": "3688", "near_collar": [10908, 897], "collar_m": 1230.68, "depth_m": 167.0},
+      {"number": "3689", "near_collar": [11096, 923], "collar_m": 1226.0, "depth_m": 200.0},
+      {"number": "8225", "near_collar": [11194, 909], "collar_m": 1229.0, "depth_m": 230.0},
+      {"number": "8493", "near_collar": [11282, 917], "collar_m": 1227.7, "depth_m": 227.9},
+      {"number": "3731", "near_collar": [12054, 1050], "collar_m": 1205.0, "depth_m": 263.0},
+      {"number": "3732", "near_collar": [12233, 1068], "collar_m": 1202.0, "depth_m": 290.1}
+    ]
+  }
+}
