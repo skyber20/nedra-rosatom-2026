@@ -10,6 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from find_wellheads import analyze, read_pdf, triangle_templates
+from well_processor.layout import geometric_heads
 
 
 def triangle(draw, x, y, shaft=True):
@@ -87,6 +88,35 @@ class SurfaceSearchTests(unittest.TestCase):
         for x in (120, 350, 560):
             draw.ellipse((x - 5, 330, x + 5, 340), outline='black')
         self.assert_heads(analyze(image), expected)
+
+    def test_dense_annotations_above_ground_do_not_hide_the_surface(self):
+        image = Image.new('RGB', (700, 420), 'white')
+        draw = ImageDraw.Draw(image)
+        heads = (120, 350, 560)
+        expected = section(draw, heads=heads)
+        # Длинная строка плотных мелких надписей непосредственно над грунтом;
+        # сами знаки устья остаются видимыми.
+        for i, x in enumerate(range(30, 670, 4)):
+            if all(abs(x - head) > 22 for head in heads):
+                # Разная высота штрихов: надписи не образуют ещё одну линию.
+                y = 94 + (i * 7) % 10
+                draw.rectangle((x, y, x + 2, y + 2), fill='black')
+        self.assert_heads(analyze(image), expected)
+
+    def test_pale_small_scan_keeps_source_pixels_and_native_coordinates(self):
+        image = Image.new('RGB', (700, 420), 'white')
+        draw = ImageDraw.Draw(image)
+        draw.line((30, 110, 670, 110), fill=(210, 210, 210), width=2)
+        expected = (120, 350, 560)
+        for x in expected:
+            triangle(draw, x, 110, shaft=False)
+            draw.line((x, 111, x, 310), fill=(210, 210, 210), width=2)
+        original = image.tobytes()
+        heads = geometric_heads(image, (0, 0, *image.size))
+        self.assertEqual(len(heads), 3)
+        for x in expected:
+            self.assertTrue(any(abs(p.x-x) <= 2 and abs(p.y-110) <= 2 for p in heads), heads)
+        self.assertEqual(image.tobytes(), original)
 
     def test_cli_json_and_previews_and_invalid_threshold(self):
         with tempfile.TemporaryDirectory() as directory:

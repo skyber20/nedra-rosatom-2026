@@ -151,6 +151,9 @@ def geometric_heads(source, frame):
     scale = min(2.5, max(1., 3300/max(crop.size)))
     if scale > 1:
         crop = crop.resize((round(crop.width*scale), round(crop.height*scale)), Image.Resampling.BILINEAR)
+        # После уменьшения скана тонкие оси становятся светло-серыми.
+        # Усиливаем их только на поисковой копии, оставляя белый фон белым.
+        crop = crop.point([max(0, round(255-(255-value)*1.5)) for value in range(256)])
     result = []
     for p in detect(crop):
         box = p["triangle_bbox_px"]

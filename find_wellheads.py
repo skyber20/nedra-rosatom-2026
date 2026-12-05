@@ -129,8 +129,13 @@ def find_ground_lines(gray):
             if y < 5 or y > height - 4:
                 continue
             x = column * step
-            above = mask[max(0, y - 12):y - 3, x:x + step]
-            clear.append(float(above.mean()) < 0.12)
+            # Подписи и стрелки могут занимать ближайшую полосу над грунтом.
+            # Проверяем также более высокие полосы; сам контур по-прежнему
+            # должен быть протяжённым, а устье — иметь треугольник и ствол.
+            bands = [mask[max(0, y - a):max(0, y - b), x:x + step]
+                     for a, b in ((12, 3), (24, 12), (40, 24))
+                     if max(0, y - b) > max(0, y - a)]
+            clear.append(any(float(band.mean()) < 0.12 for band in bands))
         if not clear or np.mean(clear) < 0.7:
             continue
         points = [(int((x + 0.5) * step * scale), int(y * scale)) for x, y in path]
@@ -216,6 +221,11 @@ def analyze(image, templates=None, score_threshold=0.75):
         candidates = []
         for x, y in _vertical_candidates(gray, line, min_length, tolerance):
             match = best_match(gray, x, y, templates, score_threshold)
+            if match is None:
+                # Вертикальный штрих может начинаться у вершины треугольника,
+                # выше устья. Тогда первое окно обрезает основание знака.
+                match = best_match(gray, x, int(round(line.y_at(x))),
+                                   templates, score_threshold)
             if match is None:
                 continue
             surface_y = int(round(line.y_at(match.x_px)))
