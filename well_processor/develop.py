@@ -71,6 +71,7 @@ def _well_geometry(well, trace, part, scale, evidence):
     well_id = f"{part['id']}:w{trace['well_index']:03}"
     collar = well["mouth_px"]
     left, top, right, bottom = part["source_bbox_px"]
+    toe_status = "detected_toe" if evidence.get("method") else "reviewed_toe"
     toe = evidence.get("toe_px")
     printed_depth = evidence.get("printed_depth_m")
     water_depth = evidence.get("water_depth_m")
@@ -78,6 +79,9 @@ def _well_geometry(well, trace, part, scale, evidence):
     rejected_points = evidence.get("excluded_contacts_y_px", [])
     collar_z = well["printed_collar_elevation_m"]
     vertical, vertical_source = scale["vertical"], scale["vertical_source"]
+    if collar_z is None and vertical and scale["elevation_marks"]:
+        mark = min(scale["elevation_marks"], key=lambda m: abs(m["y_px"]-collar[1]))
+        collar_z = mark["elevation_m"] + (mark["y_px"]-collar[1])*vertical
     if evidence:
         reference = evidence["collar_px"]
         if max(abs(a - b) for a, b in zip(reference, collar, strict=True)) > 6:
@@ -92,7 +96,7 @@ def _well_geometry(well, trace, part, scale, evidence):
             if vertical is not None and abs(reviewed / vertical - 1) > .08:
                 vertical, vertical_source = None, "conflicting_vertical_references"
             elif vertical_source != "part_elevation_lines":
-                vertical, vertical_source = reviewed, "printed_depth_and_reviewed_toe"
+                vertical, vertical_source = reviewed, ("printed_depth_and_detected_toe" if evidence.get("method") else "printed_depth_and_reviewed_toe")
     ore = evidence.get("ore", [])
     if any(not (0 <= hit["from_m"] < hit["to_m"] and hit["grade_pct"] >= .01
                 and (printed_depth is None or hit["to_m"] <= printed_depth)) for hit in ore):
@@ -113,6 +117,10 @@ def _well_geometry(well, trace, part, scale, evidence):
         x, y = candidate["point_in_source_px"]
         if not (left <= x < right and points[-1][0][1] < y < bottom):
             continue
+        if (water_depth is not None and vertical and
+                abs((y-collar[1])*vertical-water_depth) <= max(.22, 3.5*vertical)):
+            discarded_review.append(candidate)
+            continue
         if toe is not None and y >= toe[1]:
             continue
         if any(abs(y - review) <= .25 for review in rejected_points):
@@ -120,7 +128,7 @@ def _well_geometry(well, trace, part, scale, evidence):
             continue
         points.append(([x, y], candidate["position_status"]))
     if toe is not None:
-        points.append((toe, "reviewed_toe"))
+        points.append((toe, toe_status))
 
     intervals = []
     for i, ((a, a_status), (b, b_status)) in enumerate(zip(points, points[1:]), 1):
@@ -132,10 +140,10 @@ def _well_geometry(well, trace, part, scale, evidence):
     water_z = None if collar_z is None or water_depth is None else collar_z - water_depth
     return {"id": well_id, "number": str(well["id"] or ""), "part_id": part["id"],
             "collar": endpoint(collar, "collar"), "collar_check": well["collar_check"],
-            "toe": endpoint(toe, "reviewed_toe") if toe is not None else None,
+            "toe": endpoint(toe, toe_status) if toe is not None else None,
             "printed_depth_m": printed_depth, "water_m": water_z, "water_depth_m": water_depth,
             "vertical_metres_per_pixel": vertical, "vertical_source": vertical_source,
-            "ore": ore, "reviewed": bool(evidence), "intervals": intervals,
+            "ore": ore, "reviewed": bool(evidence and not evidence.get("method")), "intervals": intervals,
             "excluded_contacts": discarded_review, "trace_review_count": len(trace["review"])}
 
 
@@ -208,7 +216,7 @@ def _well_panels(image, part, well, root):
     context_name = f"panels/{stem}-context.png"
     panel.save(root / context_name)
     batches = []
-    batch_size = 6
+    batch_size = 16
     for offset in range(0, len(well["intervals"]), batch_size):
         batch = well["intervals"][offset:offset + batch_size]
         canvas = Image.new("RGB", (572, 32 + 86*len(batch)), "#f3f6f7")
@@ -232,7 +240,14 @@ def _well_panels(image, part, well, root):
             boxes = []
             full_height = []
             for j, (x1, x2) in enumerate(((round(x)-126, round(x)-12), (round(x)+12, round(x)+126))):
-                x1, x2 = max(a, x1), min(c, x2)
+                # Bound pixels by midlines between the traced shafts at this depth.
+                axes = part.get("sampling_axes", [])
+                ymid = y - b
+                from experiments.well_contacts.extract import axis_x
+                other_x = [a + float(axis_x(axis, ymid)) for key, axis in axes if key != well["id"]]
+                left_mid = max([a, *(ceil((x+xx)/2) for xx in other_x if xx<x)])
+                right_mid = min([c, *(int((x+xx)/2) for xx in other_x if xx>x)])
+                x1, x2 = max(left_mid, x1), min(right_mid, x2)
                 if height >= 98 and x2 > x1:
                     full_height.append((j, [x1, y1, x2, y2]))
                 paste_y = row_y + 4
@@ -281,6 +296,8 @@ def _well_panels(image, part, well, root):
 
 def prepare_request(extraction, traces, root, legend=None, legend_page=None, well_evidence=None, *, legend_catalog=None):
     """Prepare geometry and raster evidence bound to the exact inference run."""
+    from PIL import Image
+
     manifest = extraction / "manifest.json"
     contacts = traces / "contacts.json"
     meta, found = read_json(manifest), read_json(contacts)
@@ -288,6 +305,10 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
         raise ValueError("Трассы рассчитаны для другого паспорта нарезки")
     original = meta["source"]
     checked = _reviewed_wells(well_evidence, original)
+    if legend is None and legend_page is None and legend_catalog is None:
+        from .legend_reference import SERIES_CATALOGS
+        legend_catalog = next((path for (digest, _), path in SERIES_CATALOGS.items()
+                               if digest == original["sha256"]), None)
     legend_data = _prepare_legend(root, legend, legend_page, legend_catalog)
     request = {"schema": REQUEST_SCHEMA, "source": {k: original[k] for k in ("filename", "page", "sha256")},
                "manifest_sha256": sha256(manifest), "contacts_sha256": sha256(contacts),
@@ -318,11 +339,12 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
                 for trace in part["wells"]:
                     well = section["wells"][trace["well_index"]-1]
                     key = f"{descriptor['id']}:w{trace['well_index']:03}"
-                    evidence = checked.get(key, {})
-                    if trace["well_id"] != well["id"] or (evidence and evidence["number"] != well["id"]):
+                    evidence = checked.get(key, well.get("auto_marks", {}))
+                    if trace["well_id"] != well["id"] or (key in checked and evidence["number"] != well["id"]):
                         raise ValueError(f"{key}: номер скважины расходится с паспортом")
                     record = _well_geometry(well, trace, descriptor, descriptor["scale"], evidence)
-                    record["panels"] = _well_panels(image, descriptor, record, root)
+                    axes = [(f"{descriptor['id']}:w{t['well_index']:03}", t["axis_in_part_px"]) for t in part["wells"]]
+                    record["panels"] = _well_panels(image, dict(descriptor, sampling_axes=axes), record, root)
                     request["wells"].append(record)
                     used.add(key)
     if set(checked) - used:
@@ -339,7 +361,8 @@ def prepare(args):
     legend = args.legend or (args.input if args.legend_page is not None else None)
 
     with new_directory(args.output) as root:
-        process_upload(args.input, root / "extraction", page=args.page, include_wells=False)
+        process_upload(args.input, root / "extraction", page=args.page, include_wells=False,
+                       read_well_marks=True)
         traces = trace_extraction(root / "extraction", root / "traces", args.checkpoint,
                                   threshold=args.threshold, threads=args.threads)
         traces["input_directory"] = str((args.output / "extraction").resolve())
@@ -451,6 +474,7 @@ def register_parser(parser):
     labels.add_argument("--endpoint", required=True, help="Явный базовый URL OpenAI-совместимого VLM, включая /v1")
     labels.add_argument("--model", required=True)
     labels.add_argument("--timeout", type=int, default=180)
+    labels.add_argument("--workers", type=int, default=1, help="Число одновременных запросов к VLM")
     labels.add_argument("--reasoning-effort", help="Режим рассуждений провайдера, например none")
     labels.set_defaults(action=label)
 

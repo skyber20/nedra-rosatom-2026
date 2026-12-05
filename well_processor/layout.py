@@ -250,6 +250,15 @@ def header_evidence(source, frame, heads, ocr):
                 word_pairs.extend(well_labels(whole_words))
                 anchors.extend(word for word in whole_words if word.confidence >= 75
                                and (is_elevation(word) or well_identifier(word)))
+    # Search independently of the first surface pass. Overlap preserves complete
+    # two-line headings at tile edges, including parts with no triangle hits.
+    if rows:
+        for ya, yb in tile_ranges(y0, y1, 1500, 170):
+            for xa, xb in tile_ranges(x0, x1, 2250, 200):
+                _, wide = ocr.read(source, (xa, ya, xb, yb), max_side=1550)
+                for pair in well_labels(wide):
+                    if min(pair[1].confidence, pair[2].confidence) >= 55:
+                        word_pairs.append(pair)
     seen = {True: [], False: []}
     for _, upper, lower in word_pairs:
         if min(upper.confidence, lower.confidence) >= 80:

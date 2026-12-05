@@ -168,7 +168,7 @@ def native_scans(page, text_bounds=()):
     return result
 
 
-def read_pdf_sources(path, number, context, *, separate=True):
+def read_pdf_sources(path, number, context, *, separate=True, pdf_image=None):
     pdf = PdfReader(path)
     if pdf.is_encrypted or not 1 <= number <= len(pdf.pages):
         raise ValueError("Выберите существующую страницу незашифрованного PDF.")
@@ -182,6 +182,34 @@ def read_pdf_sources(path, number, context, *, separate=True):
     with (context / "page.pdf").open("wb") as f:
         writer.write(f)
     info = {"page": number, "page_count": len(pdf.pages), "page_file": "context/page.pdf"}
+    if pdf_image:
+        # The benchmark identifies one embedded drawing even when the PDF page
+        # has another drawing, text, or a separately placed legend next to it.
+        from pypdf import Transformation
+        obj = page["/Resources"]["/XObject"][pdf_image]
+        if obj.get("/Subtype") != "/Image" or "/DCTDecode" not in obj.get("/Filter", []):
+            raise ValueError(f"Expected a JPEG raster, got {pdf_image}")
+        data = obj.get_data()
+        (context / "source.jpg").write_bytes(data)
+        transforms = []; active = Transformation(); placement = None
+        for operands, operator in page.get_contents().operations:
+            if operator == b"q": transforms.append(active)
+            elif operator == b"Q" and transforms: active = transforms.pop()
+            elif operator == b"cm": active = Transformation(tuple(map(float,operands))).transform(active)
+            elif operator == b"Do" and str(operands[0]) == pdf_image:
+                placement = active.ctm; break
+        with Image.open(BytesIO(data)) as original:
+            color=obj.get("/ColorSpace")
+            profile=color[1].get_object().get_data() if isinstance(color,list) and color[0]=="/ICCBased" else original.info.get("icc_profile")
+            rgb,warnings=rgb_pixels(original,profile)
+            if rgb is original: rgb=original.copy()
+        pitch={}
+        if placement:
+            a,b,c,d,_,_=placement
+            pitch=pixel_pitch(sqrt(a*a+b*b)*mm_per_unit, sqrt(c*c+d*d)*mm_per_unit,rgb.size)
+        yield Sheet(rgb,dict(info,method="native_pdf_jpeg",source="context/source.jpg",pixel_pitch_mm=pitch,
+                             pdf_image=pdf_image,pdf_transform_pt=placement),warnings)
+        return
     import pypdfium2 as pdfium
     text_bounds = []
     contents = page.get_contents()
@@ -223,12 +251,12 @@ def read_pdf_sources(path, number, context, *, separate=True):
     yield Sheet(image, info, ["coordinates_refer_to_rendered_pdf"])
 
 
-def load_sources(path, number, context, *, separate=True):
+def load_sources(path, number, context, *, separate=True, pdf_image=None):
     path = Path(path)
     with path.open("rb") as f:
         is_pdf = b"%PDF-" in f.read(1024)
     if is_pdf:
-        yield from read_pdf_sources(path, number, context, separate=separate)
+        yield from read_pdf_sources(path, number, context, separate=separate, pdf_image=pdf_image)
         return
     try:
         image = Image.open(path)

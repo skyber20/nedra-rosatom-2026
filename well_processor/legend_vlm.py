@@ -172,7 +172,8 @@ def _review_internal_lines(root, request, rows):
     return rows
 
 
-def label(args):
+def label(args, *, chat=None):
+    chat = _chat if chat is None else chat
     endpoint = urlsplit(args.endpoint)
     if endpoint.scheme not in ("http", "https") or not endpoint.hostname or endpoint.query or endpoint.fragment:
         raise ValueError("Укажите базовый HTTP(S) URL VLM, обычно с /v1")
@@ -197,16 +198,14 @@ def label(args):
     elif legend is None:
         image = _photo(args.request, portal["image"], portal["sha256"])
         reference_images.append(image)
-        legend = _chat(args.endpoint, args.model, key,
+        legend = chat(args.endpoint, args.model, key,
                        [{"type": "text", "text": LEGEND_PROMPT}, image], args.timeout, reasoning_effort=effort)["legend"]
     codes = legend_codes(legend)
-    labels = []
-    for well in request["wells"]:
+    def read_batch(job):
+        well, batch = job
         panels = well["panels"]
-        context = None
-        for batch in panels["batches"]:
-            ids = batch["interval_ids"]
-            prompt = """Привяжи пиксели по обе стороны ствола к указанной легенде.
+        ids = batch["interval_ids"]
+        prompt = """Привяжи пиксели по обе стороны ствола к указанной легенде.
 На панели iNN соответствует хвосту ID интервала. В высоких интервалах два фрагмента на одной стороне
 вырезаны из разных уровней той же области. Сверяй редкие печатные значки и штриховку, обращаясь
 к участкам того же слоя на полосе контекста. Номера скважин, отметки воды, каротаж, шкалы и
@@ -219,43 +218,50 @@ def label(args):
 У неопределённого интервала code должен быть JSON null. Верни только код позиции.
 Название подставляет программа дословно из справочника.
 """ + reference_hint + "Легенда: " + json.dumps(legend, ensure_ascii=False) + "\nID: " + json.dumps(ids)
-            strips = batch.get("interval_strips")
-            if strips is not None:
-                overview = _photo(args.request, strips["image"], strips["sha256"])
-                prompt += ("\nНа широкой панели каждая строка подписана своим iNN. Две пары малиновых "
-                           "засечек у ствола показывают кровлю и подошву именно этой строки. "
-                           "На последней панели тот же интервал увеличен. Определи узор между засечками, "
-                           "проследи кровлю и подошву в стороны по наклонным печатным линиям. "
-                           "Сверь верхнюю и нижнюю части внутри слоя: если между ними видна граница "
-                           "и по разные стороны от неё две разные породы, укажи mixed_lithology=true, "
-                           "code=null, geometry_review=true и опиши оба узора. Несколько знаков, "
-                           "перемешанных в одном печатном образце легенды, составляют одну литологию. "
-                           "Если интервал уходит ниже видимого забоя или в нижний план, верни null "
-                           "и geometry_review=true.")
-            else:
-                if context is None:
-                    context = _photo(args.request, panels["context"], panels["context_sha256"])
-                overview = context
-            patches = _photo(args.request, batch["image"], batch["sha256"])
-            try:
-                result = _chat(args.endpoint, args.model, key,
-                               [{"type": "text", "text": prompt}, *reference_images, overview, patches], args.timeout,
-                               reasoning_effort=effort)
-            except (OSError, ValueError) as error:
-                raise ValueError(f"VLM, скважина {well['number'] or well['id']}: {error}") from error
-            rows = _model_labels(result["labels"], ids, codes)
-            details = batch.get("detail")
-            if details is not None:
-                covered = set(details["interval_ids"])
-                pending = [r["interval_id"] for r in rows
-                           if r["code"] is None and r["interval_id"] in covered and not r.get("mixed_lithology")
-                           and (strips is None or not r.get("geometry_review"))]
-                if pending:
-                    rows = _label_full_height(args, key, effort, reference_images, details,
-                                              rows, pending, legend, codes)
-            labels.extend(rows)
-        if panels["batches"]:
-            print(f"VLM  {well['number'] or well['id']} — {len(well['intervals'])} интервалов", flush=True)
+        strips = batch.get("interval_strips")
+        if strips is not None:
+            overview = _photo(args.request, strips["image"], strips["sha256"])
+            prompt += ("\nНа широкой панели каждая строка подписана своим iNN. Две пары малиновых "
+                       "засечек у ствола показывают кровлю и подошву именно этой строки. "
+                       "На последней панели тот же интервал увеличен. Определи узор между засечками, "
+                       "проследи кровлю и подошву в стороны по наклонным печатным линиям. "
+                       "Сверь верхнюю и нижнюю части внутри слоя: если между ними видна граница "
+                       "и по разные стороны от неё две разные породы, укажи mixed_lithology=true, "
+                       "code=null, geometry_review=true и опиши оба узора. Несколько знаков, "
+                       "перемешанных в одном печатном образце легенды, составляют одну литологию. "
+                       "Если интервал уходит ниже видимого забоя или в нижний план, верни null "
+                       "и geometry_review=true.")
+        else:
+            overview = _photo(args.request, panels["context"], panels["context_sha256"])
+        patches = _photo(args.request, batch["image"], batch["sha256"])
+        try:
+            result = chat(args.endpoint, args.model, key,
+                           [{"type": "text", "text": prompt}, *reference_images, overview, patches], args.timeout,
+                           reasoning_effort=effort)
+        except (OSError, ValueError) as error:
+            raise ValueError(f"VLM, скважина {well['number'] or well['id']}: {error}") from error
+        rows = _model_labels(result["labels"], ids, codes)
+        details = batch.get("detail")
+        if details is not None:
+            covered = set(details["interval_ids"])
+            pending = [r["interval_id"] for r in rows
+                       if r["code"] is None and r["interval_id"] in covered and not r.get("mixed_lithology")
+                       and (strips is None or not r.get("geometry_review"))]
+            if pending:
+                rows = _label_full_height(args, key, effort, reference_images, details,
+                                          rows, pending, legend, codes, chat=chat)
+        return rows
+
+    jobs = [(well, batch) for well in request["wells"] for batch in well["panels"]["batches"]]
+    workers = getattr(args, "workers", 1)
+    if workers < 1:
+        raise ValueError("Число параллельных батчей должно быть положительным")
+    if workers == 1 or len(jobs) < 2:
+        labels = [row for job in jobs for row in read_batch(job)]
+    else:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=min(workers, len(jobs))) as pool:
+            labels = [row for batch_rows in pool.map(read_batch, jobs) for row in batch_rows]
     _review_internal_lines(args.request, request, labels)
     result = {"schema": RESULT_SCHEMA, "request_sha256": sha256(path), "producer": args.model,
               "legend": legend, "labels": labels}
@@ -295,7 +301,8 @@ def _detail_photo(root, details, pending):
     return _png_content(buffer.getvalue())
 
 
-def _label_full_height(args, key, effort, references, details, rows, pending, legend, codes):
+def _label_full_height(args, key, effort, references, details, rows, pending, legend, codes, *, chat=None):
+    chat = _chat if chat is None else chat
     prompt = """Проверь только указанные ID. Последнее изображение показывает непрерывные фрагменты
 по всей высоте интервала слева и справа от ствола. Сверь редкие печатные знаки в этих фрагментах
 с общей легендой. Технические линии воды и каротажа не определяют породу. При отсутствии
@@ -305,7 +312,7 @@ def _label_full_height(args, key, effort, references, details, rows, pending, le
 """ + "Легенда: " + json.dumps(legend, ensure_ascii=False) + "\nID: " + json.dumps(pending)
     detail = _detail_photo(args.request, details, pending)
     try:
-        review = _chat(args.endpoint, args.model, key,
+        review = chat(args.endpoint, args.model, key,
                        [{"type": "text", "text": prompt}, *references, detail],
                        args.timeout, reasoning_effort=effort)["labels"]
         review = _model_labels(review, pending, codes)

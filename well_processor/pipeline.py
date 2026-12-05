@@ -188,7 +188,7 @@ def _save_well(root, image, source, panel, collar, section, head, well_id, index
             "record": stem+".json", "warnings": flags}
 
 
-def _process_sheet(sheet, result, root, ocr, include_wells):
+def _process_sheet(sheet, result, root, ocr, include_wells, read_well_marks=False):
     image = sheet.image
     drawing = Drawing(image)
     number = len(result["sources"])+1
@@ -258,6 +258,9 @@ def _process_sheet(sheet, result, root, ocr, include_wells):
                 result["candidates"].append(marker)
                 collar = _collar_data(head, calibration, part_number)
                 entry = dict(marker, **collar, mouth_in_section_px=[head.x-a+origin[0], head.y-b+origin[1]])
+                if read_well_marks:
+                    from .well_marks import read_marks
+                    entry["auto_marks"] = read_marks(image, panel, head, calibration["metres_per_pixel"]["vertical"], ocr)
                 if include_wells:
                     well = _save_well(root, image, source, panel, collar, section, head, well_id, index,
                                       len(result["wells"])+1, ids.count(well_id)>1, context["stamp_image"])
@@ -268,7 +271,7 @@ def _process_sheet(sheet, result, root, ocr, include_wells):
         result["sections"].append(section)
 
 
-def process_upload(path, output, *, page=1, original_name=None, include_wells=True):
+def process_upload(path, output, *, page=1, original_name=None, include_wells=True, read_well_marks=False, pdf_image=None):
     """Обработать все разрезы выбранного листа. Каталог результата публикуется атомарно."""
     path, output = Path(path), Path(output)
     if output.exists():
@@ -285,9 +288,14 @@ def process_upload(path, output, *, page=1, original_name=None, include_wells=Tr
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
         result = dict(schema_version=2, sources=[], sections=[], wells=[], candidates=[], warnings=[])
         with tempfile.TemporaryDirectory(dir=staging) as work, LocalOCR(work) as ocr:
-            for sheet in load_sources(path, page, context):
+            for sheet in load_sources(path, page, context, **({"pdf_image":pdf_image} if pdf_image else {})):
                 with sheet.image:
-                    _process_sheet(sheet, result, root, ocr, include_wells)
+                    if pdf_image and sheet.info.get("pdf_image") != pdf_image:
+                        continue
+                    _process_sheet(sheet, result, root, ocr, include_wells, read_well_marks)
+        result["ocr_timing"] = {"seconds":getattr(ocr,"seconds",0), "reads":getattr(ocr,"calls",0)}
+        if not result["sources"]:
+            raise ValueError(f"Растр {pdf_image} отсутствует на странице {page}")
         sources, sections = result["sources"], result["sections"]
         # Preserve the single-sheet API fields and give per-section values for mixed sheets.
         result["source"] = (dict(sources[0]) if len(sources) == 1 else

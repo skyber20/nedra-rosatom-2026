@@ -10,6 +10,14 @@ from .records import read_json, sha256
 CATALOG_SCHEMA = "nedra/legend-catalog-v1"
 DEFAULT_CATALOG = Path(__file__).with_name("develop_assets") / "legends" / "folder1-page9.json"
 FOLDER1_SHA256 = "48d31465e85f16b054a333c34145642100e926de5f00e4badd052c90d9e0585f"
+# Earlier requests may contain the original montage with the same IDs and names.
+FOLDER1_ORIGINAL_SWATCH = "b447f179bc89ec401b2e2bf3502652269ec747a224eb227c371cb5c7c99dd80e"
+SERIES_CATALOGS = {
+    (FOLDER1_SHA256,9): DEFAULT_CATALOG,
+    ("6ef72442aa609e235017a84c7201bd4e983f2bba39ef9091238adcbb3f661add",24): DEFAULT_CATALOG.with_name("folder2-page24.json"),
+    ("ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509",1): DEFAULT_CATALOG.with_name("folder3-page1.json"),
+}
+
 
 
 def legend_codes(entries):
@@ -64,9 +72,11 @@ def prepare_legend(root, document=None, page=None, catalog_path=None):
         raise ValueError("Укажите готовый справочник или файл и страницу легенды")
     if (document is None) != (page is None):
         raise ValueError("Для отдельной легенды укажите документ и номер страницы")
+    reference_path = DEFAULT_CATALOG
     if document is not None:
         digest = sha256(document)
-        if page != 9 or digest != FOLDER1_SHA256:
+        reference_path = SERIES_CATALOGS.get((digest, page))
+        if reference_path is None:
             from PIL import Image
             from .source import load_source
 
@@ -77,7 +87,7 @@ def prepare_legend(root, document=None, page=None, catalog_path=None):
                     image.save(root / "legend.png")
             return {"file": Path(document).name, "page": page, "source_sha256": digest,
                     "image": "legend.png", "sha256": sha256(root / "legend.png")}
-    path = Path(catalog_path) if catalog_path is not None else DEFAULT_CATALOG
+    path = Path(catalog_path) if catalog_path is not None else reference_path
     catalog = read_catalog(path)
     data = {**catalog["source"], "entries": catalog["legend"],
             "catalog_sha256": sha256(path), "producer": catalog.get("producer")}
@@ -93,16 +103,18 @@ def request_reference(root, portal):
     """Resolve the codebook even for an older request containing just an image of page 9."""
     entries = portal.get("entries")
     swatches = portal.get("swatches")
-    if portal.get("page") == 9 and portal.get("source_sha256") == FOLDER1_SHA256:
-        catalog = read_catalog(DEFAULT_CATALOG)
+    known = SERIES_CATALOGS.get((portal.get("source_sha256"), portal.get("page")))
+    if known is not None:
+        catalog = read_catalog(known)
         if entries is not None:
             check_catalog_entries(entries, catalog["legend"])
         entries = catalog["legend"]
         expected = catalog["swatches"]
         if swatches is None:
-            root, swatches = DEFAULT_CATALOG.parent, expected
-        elif swatches.get("sha256") != expected["sha256"]:
-            raise ValueError("Образцы не соответствуют странице 9 исходной легенды")
+            root, swatches = known.parent, expected
+        elif swatches.get("sha256") != expected["sha256"] and not (
+                known == DEFAULT_CATALOG and swatches.get("sha256") == FOLDER1_ORIGINAL_SWATCH):
+            raise ValueError("Образцы не соответствуют странице исходной легенды")
     if entries is not None:
         legend_codes(entries)
     image = None if swatches is None else (root / swatches["image"], swatches["sha256"])

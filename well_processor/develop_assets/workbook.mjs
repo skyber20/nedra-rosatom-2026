@@ -91,6 +91,15 @@ function scaleMethod(value) {
   }[value] ?? value ?? "Нет калибровки";
 }
 
+function officialHeaders() {
+  const targetHeaders = ["Номер скважины", "Абсолютная отметка устья", "Абсолютная отметка уровня подземных вод"];
+  for (let i = 1; i <= layerLimit; i++) {
+    targetHeaders.push(`Абсолютная отметка подошвы слоя ${i}`, `Описание слоя ${i}`);
+  }
+  targetHeaders.push("Урановые оруднения с бортовым содержанием 0.01% и более", null);
+  return targetHeaders;
+}
+
 async function create(input, out, preview) {
   const {request, labels} = JSON.parse(await fs.readFile(input, "utf8"));
   const lookup = new Map(labels.labels.map((x) => [x.interval_id, x]));
@@ -159,11 +168,7 @@ async function create(input, out, preview) {
     sheets.layers.getRange(`H6:H${5 + layers.length}`).formulas = descriptions;
   }
 
-  const targetHeaders = ["Номер скважины", "Абсолютная отметка устья", "Абсолютная отметка уровня подземных вод"];
-  for (let i = 1; i <= layerLimit; i++) {
-    targetHeaders.push(`Абсолютная отметка подошвы слоя ${i}`, `Описание слоя ${i}`);
-  }
-  targetHeaders.push("Урановые оруднения с бортовым содержанием 0.01% и более", null);
+  const targetHeaders = officialHeaders();
   const target = sheets.target;
   target.showGridLines = false;
   target.getRange("A1:AO1").values = [targetHeaders];
@@ -283,7 +288,49 @@ async function scene(workbook, output) {
   await fs.writeFile(output, JSON.stringify({parts: [...parts.values()], legend: [...legend.values()]}));
 }
 
+async function single(input, output, preview) {
+  const {request, labels, photo, seconds, ore_seconds} = JSON.parse(await fs.readFile(input, 'utf8'));
+  const byInterval = new Map(labels.labels.map(item => [item.interval_id, item]));
+  const parts = new Map(request.parts.map(item => [item.id, item]));
+  const wb = Workbook.create();
+  const sheet = wb.worksheets.add('Sheet1');
+  const head = officialHeaders();
+  const meta = ['ID фото','Исходный PDF','Страница','Объект PDF','Разрез','Часть','Линия','Найдено интервалов','Типов определено','Проверить границы','Вертикальный масштаб, м/px','Источник масштаба','Извлечение растра и проверка, с','OCR, с','Геометрия, разделение и калибровка без OCR, с','U-Net и трассировка, с','Подготовка фрагментов, с','Подготовка просмотра, с','Чтение Codex, с','Проверка ответов, с','Запись Excel, с','Сумма этапов, с','От старта до готового Excel с ожиданием, с','Чтение оруднения, с','Все интервалы оруднения, глубины от–до, м'];
+  head.push(...meta);
+  const overflow = Math.max(layerLimit,...request.wells.map(w => w.intervals.length));
+  for(let i=layerLimit+1;i<=overflow;i++) head.push(`Абсолютная отметка подошвы слоя ${i}`,`Описание слоя ${i}`);
+  const rows=[];
+  for(const w of request.wells.length ? request.wells : [null]) {
+    const layers=w?.intervals ?? [];
+    const pairs = layers.map(i => [i.bottom.elevation_m,byInterval.get(i.id)?.name ?? null]);
+    const row=[w ? wellNumber(w.number) : null, w?.collar.elevation_m ?? null,w?.water_m ?? null];
+    for(let i=0;i<layerLimit;i++) row.push(...(pairs[i] ?? [null,null]));
+    const ore=w?.ore?.length === 1 ? w.ore[0] : null;
+    const part=parts.get(w?.part_id);
+    row.push(ore?.from_m ?? null,ore?.to_m ?? null,photo.id,photo.file,photo.page,photo.object,part?.section_id ?? null,part?.part ?? null,part?.line ?? null,layers.length,pairs.filter(p => p[1]).length,layers.filter(i=>byInterval.get(i.id)?.geometry_review).length,w?.vertical_metres_per_pixel ?? null,scaleMethod(w?.vertical_source),...seconds, ore_seconds, w?.ore?.map(hit=>`${hit.from_m.toFixed(2)}–${hit.to_m.toFixed(2)}`).join(' | ') || null);
+    for(let i=layerLimit;i<overflow;i++) row.push(...(pairs[i] ?? [null,null]));
+    rows.push(row);
+  }
+  sheet.showGridLines=false;
+  const last=column(head.length);
+  sheet.getRange(`A1:${last}1`).values=[head];
+  sheet.getRange(`A2:${last}${rows.length+1}`).values=rows;
+  const all=sheet.getRange(`A1:${last}${rows.length+1}`);
+  all.format.font={name:'Helvetica Neue',size:10,color:'#26373e'};
+  all.format.wrapText=true;all.format.verticalAlignment='center';all.format.rowHeight=54;
+  sheet.getRange(`A1:${last}1`).format={fill:'#244b58',font:{name:'Helvetica Neue',bold:true,color:'#ffffff',size:10},wrapText:true,verticalAlignment:'center',rowHeight:56};
+  widths(sheet,[17,20,24,...Array.from({length:layerLimit},()=>[18,41]).flat(),29,14,...meta.map((_,i)=>i===1?29:i===11?32:19),...Array.from({length:overflow-layerLimit},()=>[18,41]).flat()],1,1);
+  for(let i=0;i<layerLimit;i++){const col=column(4+2*i);sheet.getRange(`${col}2:${col}${rows.length+1}`).setNumberFormat('0.00');}
+  sheet.getRange(`B2:C${rows.length+1}`).setNumberFormat('0.00');
+  sheet.getRange(`AZ2:AZ${rows.length+1}`).setNumberFormat('0.00000');
+  sheet.getRange(`BA2:BM${rows.length+1}`).setNumberFormat('0.000');
+  sheet.freezePanes.freezeRows(1);
+  const file=await SpreadsheetFile.exportXlsx(wb);await file.save(output);
+  if(preview) {const blob=await wb.render({sheetName:'Sheet1',range:`A1:G${Math.min(7,rows.length+1)}`,scale:1});await fs.writeFile(preview,new Uint8Array(await blob.arrayBuffer()));}
+}
+
 const [mode, input, output, option] = process.argv.slice(2);
 if (mode === "export") await create(input, output, option === "preview");
+else if (mode === "single") await single(input, output, option);
 else if (mode === "scene") await scene(input, output);
 else throw new Error("Укажите export или scene");

@@ -28,6 +28,8 @@ class Word:
 
 class LocalOCR:
     def __init__(self, directory):
+        self.seconds = 0.0
+        self.calls = 0
         self.directory = Path(directory)
         self.file = self.directory / "ocr.png"
 
@@ -52,6 +54,8 @@ class LocalOCR:
         self.process.stdout.close()
 
     def read(self, source, box, *, lang="rus+eng", psm=11, max_side=1900, zoom=1, exclude=()):
+        from time import perf_counter
+        started = perf_counter()
         x0, y0, x1, y1 = box
         cut = source.crop(box).convert("L")
         for a, b, c, d in exclude:
@@ -82,6 +86,8 @@ class LocalOCR:
             bounds = (x0 + round(x*sx), y0 + round(y*sy),
                       x0 + round((x+w)*sx), y0 + round((y+h)*sy))
             words.append(Word(fields[-1].strip(), bounds, float(fields[10]), tuple(fields[1:5])))
+        self.seconds += perf_counter() - started
+        self.calls += 1
         return reply["text"].strip(), words
 
 

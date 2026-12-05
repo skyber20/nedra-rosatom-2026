@@ -67,7 +67,8 @@ def triangle_templates():
         size = (round(base.width * factor), round(base.height * factor))
         kernel = np.array(base.resize(size, Image.Resampling.BILINEAR), dtype=np.float32)
         kernel -= kernel.mean()
-        templates.append(kernel / np.linalg.norm(kernel))
+        unit = kernel / np.linalg.norm(kernel)
+        templates.extend((unit, np.ascontiguousarray(unit[::-1])))
     return templates
 
 
@@ -153,10 +154,15 @@ def best_match(gray, x, y, templates, score_threshold=0.75):
         region = gray[top:y + 12, left:x + width // 2 + 5]
         if region.shape[0] < height or region.shape[1] < width:
             continue
-        patches = sliding_window_view(region, kernel.shape).astype(np.float32)
-        patches -= patches.mean(axis=(-2, -1), keepdims=True)
-        norm = np.sqrt(np.einsum('ijmn,ijmn->ij', patches, patches))
-        scores = np.einsum('mn,ijmn->ij', kernel, patches) / np.maximum(1.0, norm)
+        try:
+            import cv2
+        except ImportError:
+            patches = sliding_window_view(region, kernel.shape).astype(np.float32)
+            patches -= patches.mean(axis=(-2, -1), keepdims=True)
+            norm = np.sqrt(np.einsum("ijmn,ijmn->ij", patches, patches))
+            scores = np.einsum("mn,ijmn->ij", kernel, patches) / np.maximum(1., norm)
+        else:
+            scores = cv2.matchTemplate(region.astype(np.float32), kernel, cv2.TM_CCOEFF_NORMED)
         row, col = np.unravel_index(scores.argmax(), scores.shape)
         score = float(scores[row, col])
         if score >= score_threshold and (best is None or score > best.similarity):
