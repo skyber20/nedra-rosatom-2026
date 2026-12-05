@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 
+from .legend_reference import prepare_legend as _prepare_legend
 from .records import read_json, sha256, write_json
 
 
@@ -138,69 +139,148 @@ def _well_geometry(well, trace, part, scale, evidence):
             "excluded_contacts": discarded_review, "trace_review_count": len(trace["review"])}
 
 
+def _interval_strips(strip, left, top, intervals, root, name, font):
+    """One wide, labelled row per interval; keep the original aspect ratio in tall overviews."""
+    from PIL import Image, ImageDraw
+
+    rows = []
+    boxes = {}
+    for interval in intervals:
+        upper, lower = (interval[end]["source_px"] for end in ("top", "bottom"))
+        y1 = max(0, int(upper[1] - top) - 5)
+        y2 = min(strip.height, ceil(lower[1] - top) + 6)
+        sample = strip.crop((0, y1, strip.width, y2))
+        points = ImageDraw.Draw(sample)
+        for x, y in (upper, lower):
+            for dx in (-13, 5):
+                points.line((x-left+dx, y-top-y1, x-left+dx+8, y-top-y1), fill="#af1c60", width=2)
+        sample.thumbnail((strip.width, 196), Image.Resampling.LANCZOS)
+        rows.append((interval["order"], sample))
+        boxes[interval["id"]] = [left, top + y1, left + strip.width, top + y2]
+
+    gutter = 56
+    panel = Image.new("RGB", (gutter + strip.width, sum(max(24, im.height) + 6 for _, im in rows)), "#f3f6f7")
+    draw = ImageDraw.Draw(panel)
+    y = 0
+    for order, sample in rows:
+        row_height = max(24, sample.height)
+        draw.text((6, y + (row_height - 16) // 2), f"i{order:02d}", fill="#68103d", font=font)
+        panel.paste(sample, (gutter, y + (row_height - sample.height) // 2))
+        y += row_height + 6
+    panel.save(root / name)
+    return {"image": name, "sha256": sha256(root / name), "source_boxes_px": boxes}
+
+
 def _well_panels(image, part, well, root):
     """Preserve native pixels from inside each interval, both sides of the shaft."""
     from PIL import Image, ImageDraw, ImageFont
 
     a, b, c, d = part["source_bbox_px"]
     ox, oy = part["image_origin_px"]
-    left = max(a, round(well["collar"]["source_px"][0])-144)
-    right = min(c, left+288)
+    xs = [well["collar"]["source_px"][0]]
+    xs.extend(point["source_px"][0] for interval in well["intervals"] for point in (interval["top"], interval["bottom"]))
+    margin = min(440, max(144, round((c - a) * .08)))
+    left = max(a, int(min(xs)) - margin)
+    right = min(c, ceil(max(xs)) + margin + 1)
     top = max(b, int(well["collar"]["source_px"][1])-70)
     extent = (well["toe"] or (well["intervals"][-1]["bottom"] if well["intervals"] else well["collar"]))
     bottom = min(d, ceil(extent["source_px"][1])+28)
     strip = image.crop((left-a+ox, top-b+oy, right-a+ox, bottom-b+oy))
-    panel = Image.new("RGB", (strip.width+90, strip.height+28), "white")
-    panel.paste(strip, (0, 28))
+    header = 28
+    panel = Image.new("RGB", (strip.width+90, strip.height+header), "white")
+    panel.paste(strip, (0, header))
     draw = ImageDraw.Draw(panel)
     font = ImageFont.load_default(size=15)
     draw.text((6, 5), f"Well {well['number'] or well['id']} / native context", fill="#223237", font=font)
-    for row in well["intervals"]:
-        x, y = row["texture_center_px"]
-        y_at = y - top + 28
-        draw.line((min(strip.width, x-left+12), y_at, strip.width+12, y_at), fill="#af1c60", width=1)
-        draw.text((strip.width+18, y_at-7), f"i{row['order']:02d}", fill="#68103d", font=font)
+    # The numbered brackets are in the margin; their endpoints also mark the shaft.
+    for interval in well["intervals"]:
+        y1 = interval["top"]["source_px"][1] - top + header
+        y2 = interval["bottom"]["source_px"][1] - top + header
+        rail = strip.width + 5
+        draw.line([(rail + 5, y1), (rail, y1), (rail, y2), (rail + 5, y2)], fill="#af1c60")
+        draw.text((rail + 10, (y1 + y2) / 2 - 7), f"i{interval['order']:02d}", fill="#68103d", font=font)
+        for point in (interval["top"], interval["bottom"]):
+            x, y = point["source_px"]
+            y = y - top + header
+            for dx in (-13, 5):
+                draw.line((x - left + dx, y, x - left + dx + 8, y), fill="#af1c60", width=2)
     stem = well["id"].replace(":", "-")
     context_name = f"panels/{stem}-context.png"
     panel.save(root / context_name)
     batches = []
-    for offset in range(0, len(well["intervals"]), 16):
-        batch = well["intervals"][offset:offset+16]
+    batch_size = 6
+    for offset in range(0, len(well["intervals"]), batch_size):
+        batch = well["intervals"][offset:offset + batch_size]
         canvas = Image.new("RGB", (572, 32 + 86*len(batch)), "#f3f6f7")
         draw = ImageDraw.Draw(canvas)
         draw.text((12, 7), f"Well {well['number'] or stem}   LEFT  /  RIGHT", fill="#223237", font=font)
+        expanded = []
         for i, interval in enumerate(batch):
             x, y = interval["texture_center_px"]
             row_y = i*86 + 32
             draw.text((10, row_y+12), f"i{interval['order']:02d}", fill="#36515a", font=font)
             draw.text((10, row_y+35), f"y={y:.1f}", fill="#36515a", font=font)
-            y1 = max(b, ceil(interval["top"]["source_px"][1]+1), round(y)-28)
-            y2 = min(d, ceil(interval["bottom"]["source_px"][1]-1), round(y)+29)
+            y1 = max(b, ceil(interval["top"]["source_px"][1]+1))
+            y2 = min(d, ceil(interval["bottom"]["source_px"][1]-1))
+            height = y2 - y1
+            if height >= 98:
+                band = 33
+                centers = [round(y1 + height * fraction) for fraction in (.27, .73)]
+                windows = [(mid - band//2, mid - band//2 + band) for mid in centers]
+            else:
+                windows = [(max(y1, round(y)-28), min(y2, round(y)+29))]
             boxes = []
+            full_height = []
             for j, (x1, x2) in enumerate(((round(x)-126, round(x)-12), (round(x)+12, round(x)+126))):
                 x1, x2 = max(a, x1), min(c, x2)
-                if x2 <= x1 or y2 <= y1:
-                    continue
-                boxes.append([x1, y1, x2, y2])
-                patch = image.crop((x1-a+ox, y1-b+oy, x2-a+ox, y2-b+oy))
-                factor = min(2, 72 / patch.height)
-                if factor > 1:
-                    patch = patch.resize((round(patch.width*factor), round(patch.height*factor)),
-                                         Image.Resampling.NEAREST)
-                canvas.paste(patch, (89+j*240, row_y+4))
+                if height >= 98 and x2 > x1:
+                    full_height.append((j, [x1, y1, x2, y2]))
+                paste_y = row_y + 4
+                for lo, hi in windows:
+                    if x2 <= x1 or hi <= lo:
+                        continue
+                    boxes.append([x1, lo, x2, hi])
+                    patch = image.crop((x1-a+ox, lo-b+oy, x2-a+ox, hi-b+oy))
+                    factor = min(2, 72 / patch.height) if len(windows) == 1 else 1
+                    if factor > 1:
+                        patch = patch.resize((round(patch.width*factor), round(patch.height*factor)),
+                                             Image.Resampling.NEAREST)
+                    canvas.paste(patch, (89+j*240, paste_y))
+                    paste_y += patch.height + 3
             interval["texture_source_boxes_px"] = boxes
-        name = f"panels/{stem}-{offset//16+1:02d}.png"
+            if full_height:
+                expanded.append((interval, full_height))
+        name = f"panels/{stem}-{offset//batch_size+1:02d}.png"
         canvas.save(root / name)
-        batches.append({"image": name, "sha256": sha256(root / name), "interval_ids": [r["id"] for r in batch]})
-    return {"context": context_name, "context_sha256": sha256(root / context_name), "batches": batches}
+        descriptor = {"image": name, "sha256": sha256(root / name), "interval_ids": [r["id"] for r in batch]}
+        descriptor["interval_strips"] = _interval_strips(
+            strip, left, top, batch, root, name.replace(".png", "-strips.png"), font
+        )
+        if expanded:
+            detail = Image.new("RGB", (556, 164*ceil(len(expanded)/2)), "#f3f6f7")
+            captions = ImageDraw.Draw(detail)
+            tiles = {}
+            for i, (interval, boxes) in enumerate(expanded):
+                tile_x, tile_y = (i % 2)*278, (i//2)*164
+                x_at, y_at = tile_x + 7, tile_y + 5
+                tiles[interval["id"]] = [tile_x, tile_y, tile_x+278, tile_y+164]
+                captions.text((x_at, y_at), f"i{interval['order']:02d}    LEFT / RIGHT", fill="#36515a", font=font)
+                for side, (x1, y1, x2, y2) in boxes:
+                    patch = image.crop((x1-a+ox, y1-b+oy, x2-a+ox, y2-b+oy))
+                    patch.thumbnail((114, 134), Image.Resampling.LANCZOS)
+                    detail.paste(patch, (x_at+side*132, y_at+20))
+                interval["texture_detail_boxes_px"] = [box for _, box in boxes]
+            file = name.replace(".png", "-detail.png")
+            detail.save(root / file)
+            descriptor["detail"] = {"image": file, "sha256": sha256(root / file),
+                                    "interval_ids": list(tiles), "tiles_xyxy": tiles}
+        batches.append(descriptor)
+    return {"context": context_name, "context_sha256": sha256(root / context_name),
+            "context_source_bbox_px": [left, top, right, bottom], "context_header_px": header, "batches": batches}
 
 
-def prepare_request(extraction, traces, root, legend, legend_page, well_evidence=None):
+def prepare_request(extraction, traces, root, legend=None, legend_page=None, well_evidence=None, *, legend_catalog=None):
     """Prepare geometry and raster evidence bound to the exact inference run."""
-    from PIL import Image
-
-    from .source import load_source
-
     manifest = extraction / "manifest.json"
     contacts = traces / "contacts.json"
     meta, found = read_json(manifest), read_json(contacts)
@@ -208,16 +288,11 @@ def prepare_request(extraction, traces, root, legend, legend_page, well_evidence
         raise ValueError("Трассы рассчитаны для другого паспорта нарезки")
     original = meta["source"]
     checked = _reviewed_wells(well_evidence, original)
-    with tempfile.TemporaryDirectory() as directory:
-        sheet = load_source(legend, legend_page, Path(directory))
-        with sheet.image:
-            sheet.image.thumbnail((3600, 3600), Image.Resampling.LANCZOS)
-            sheet.image.save(root / "legend.png")
+    legend_data = _prepare_legend(root, legend, legend_page, legend_catalog)
     request = {"schema": REQUEST_SCHEMA, "source": {k: original[k] for k in ("filename", "page", "sha256")},
                "manifest_sha256": sha256(manifest), "contacts_sha256": sha256(contacts),
                "checkpoint_sha256": found["checkpoint_sha256"], "settings": found["settings"],
-               "legend": {"file": legend.name, "page": legend_page, "source_sha256": sha256(legend),
-                          "image": "legend.png", "sha256": sha256(root / "legend.png")},
+               "legend": legend_data,
                "well_evidence_sha256": sha256(well_evidence) if well_evidence else None,
                "parts": [], "wells": [], "unresolved_wells": []}
     (root / "panels").mkdir()
@@ -260,6 +335,9 @@ def prepare(args):
     from .pipeline import process_upload
     from .contacts import trace_extraction
 
+    catalog = getattr(args, "legend_catalog", None)
+    legend = args.legend or (args.input if args.legend_page is not None else None)
+
     with new_directory(args.output) as root:
         process_upload(args.input, root / "extraction", page=args.page, include_wells=False)
         traces = trace_extraction(root / "extraction", root / "traces", args.checkpoint,
@@ -268,13 +346,14 @@ def prepare(args):
         write_json(root / "traces" / "contacts.json", traces)
         (root / "vlm").mkdir()
         prepare_request(root / "extraction", root / "traces", root / "vlm",
-                        args.legend or args.input, args.legend_page, args.well_evidence)
+                        legend, args.legend_page, args.well_evidence, legend_catalog=catalog)
     print(f"Материалы VLM  {args.output / 'vlm' / 'request.json'}")
 
 
 def request_from_saved(args):
     with new_directory(args.output) as root:
-        prepare_request(args.extraction, args.traces, root, args.legend, args.legend_page, args.well_evidence)
+        prepare_request(args.extraction, args.traces, root, args.legend, args.legend_page, args.well_evidence,
+                        legend_catalog=getattr(args, "legend_catalog", None))
     print(f"Материалы VLM  {args.output / 'request.json'}")
 
 
@@ -358,10 +437,12 @@ def register_parser(parser):
     request.add_argument("extraction", type=Path)
     request.add_argument("traces", type=Path)
     request.add_argument("output", type=Path)
-    request.add_argument("--legend", type=Path, required=True)
+    request.add_argument("--legend", type=Path)
     request.set_defaults(action=request_from_saved)
     for command in (prepared, request):
-        command.add_argument("--legend-page", type=int, required=True)
+        reference = command.add_mutually_exclusive_group()
+        reference.add_argument("--legend-page", type=int, help="Страница другой легенды")
+        reference.add_argument("--legend-catalog", type=Path, help="Другой справочник литологических знаков")
         command.add_argument("--well-evidence", type=Path, help="Проверенные координаты забоев и печатные отметки")
 
     labels = stage.add_parser("label", help="Прочитать легенду и сопоставить интервалы через VLM")
@@ -370,6 +451,7 @@ def register_parser(parser):
     labels.add_argument("--endpoint", required=True, help="Явный базовый URL OpenAI-совместимого VLM, включая /v1")
     labels.add_argument("--model", required=True)
     labels.add_argument("--timeout", type=int, default=180)
+    labels.add_argument("--reasoning-effort", help="Режим рассуждений провайдера, например none")
     labels.set_defaults(action=label)
 
     workbook = stage.add_parser("export", help="Собрать целевой Excel и связанный с ним 3D")

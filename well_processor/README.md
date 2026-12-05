@@ -92,8 +92,8 @@ OCR. Для Excel нужен Node.js с `@oai/artifact-tool`. В Codex авто�
 .venv/bin/python -m pip install -r well_processor/requirements-develop.txt
 npm ci --prefix well_processor
 
-.venv/bin/python -m well_processor develop prepare 'dataset/Папка 3.pdf' outputs/run-01 \
-  --page 18 --legend-page 1 \
+.venv/bin/python -m well_processor develop prepare 'dataset/полная 1 папка .pdf' outputs/run-01 \
+  --page 26 \
   --checkpoint outputs/well-contact-benchmark-20261205/common-unet-s3101/best.pt \
   --threshold 0.35
 
@@ -104,7 +104,9 @@ npm ci --prefix well_processor
   outputs/run-01/result --preview
 ~~~
 
-Если легенда находится в другом файле, передайте `--legend` и номер её страницы.
+Без параметров легенды команды `develop prepare` и `develop request` используют страницу 9 «полная 1 папка .pdf» (приложение 10). Справочник содержит 33 литологические позиции. Знаки 1 и 2 в общей ячейке пепловых туфов и туфопесков имеют отдельные коды. VLM сопоставляет знаки на странице 9 с увеличенными фрагментами у ствола и широкой вырезкой каждого интервала. На ней отмечены кровля и подошва у ствола. Если модель различает две породы в одном интервале или на исходных пикселях видна протяжённая тёмная линия внутри него по обе стороны ствола, интервал остаётся без названия до проверки границы. Для найденной линии сохраняется Y исходного растра. Поле `name` в JSON и описание в Excel берутся из справочника. У неопределённого интервала в JSON сохраняются `code: null` и `name: null`.
+
+Для другой серии чертежей передайте `--legend-catalog` с путём к её справочнику либо `--legend` и `--legend-page` для чтения другой печатной легенды.
 Команда `label` обращается к явно указанному OpenAI-совместимому VLM
 (`chat/completions` с изображениями). При необходимости используйте
 `VLM_API_KEY`. Легенда и фрагменты отправляются только по указанному адресу.
