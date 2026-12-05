@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geosection-vlm"
+version = "0.1.0"
+description = "Single-call vision-language baseline for geological cross sections"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27,<1",
+    "openpyxl>=3.1,<4",
+    "Pillow>=10",
+    "pydantic>=2.7,<3",
+    "pypdf>=5,<7",
+    "python-dotenv>=1,<2",
+]
+
+[project.scripts]
+geo-extract = "geovlm.cli.extract:main"
+geo-score = "geovlm.cli.score:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
