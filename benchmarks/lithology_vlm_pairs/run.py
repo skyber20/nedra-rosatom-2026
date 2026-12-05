@@ -1,4 +1,4 @@
-"""Send the two locked hatch pairs through the existing Chat Completions adapter."""
+"""Send a registered set of hatch pairs through the project Chat Completions adapter."""
 
 import argparse
 import json
@@ -19,7 +19,7 @@ MODEL = 'deepseek-v4.1-flash-1017'
 DISABLE_REASONING = 'none'
 
 
-def load_pairs(directory):
+def load_pairs(directory, pair_count=2):
     frozen = directory/'ground-truth.json'
     data = frozen.read_bytes()
     expected = (directory/'ground-truth.sha256').read_text().split()[0]
@@ -35,8 +35,9 @@ def load_pairs(directory):
         if sha256(raw).hexdigest() != metadata['sha256']:
             raise ValueError(f'Crop changed after visual review: {name}')
         assets[name] = raster_from_bytes(raw)
-    if [pair['id'] for pair in truth['cases']] != ['01', '02']:
-        raise ValueError('Expected the two registered pairs')
+    expected_ids = [f'{number:02d}' for number in range(1, pair_count + 1)]
+    if [pair['id'] for pair in truth['cases']] != expected_ids:
+        raise ValueError(f'Expected {pair_count} consecutively numbered pairs')
     return truth, assets, prompt
 
 
@@ -115,18 +116,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--env-file', required=True, type=Path)
     parser.add_argument('--run-dir', required=True, type=Path)
+    parser.add_argument('--pair-count', type=int, choices=(2, 10), default=2)
     args = parser.parse_args()
-    truth, assets, prompt = load_pairs(args.run_dir)
+    truth, assets, prompt = load_pairs(args.run_dir, args.pair_count)
+    pairs = [(pair, assets[pair['reference']], assets[pair.get('target', truth.get('target'))])
+             for pair in truth['cases']]
     settings = get_settings(args.env_file)
     headers = {'Authorization': f'Bearer {settings.api_key.get_secret_value()}'}
-    target = assets[truth['target']]
-    write_json(args.run_dir/'request-ledger.json', {'authorized_posts': 2, 'reference_first': True,
+    write_json(args.run_dir/'request-ledger.json', {'authorized_posts': args.pair_count, 'reference_first': True,
                                                     'model': settings.model, 'reasoning_effort': settings.reasoning_effort})
+    started = perf_counter()
     with httpx.Client(headers=headers, timeout=settings.timeout_seconds, follow_redirects=False) as http:
-        client = VisionClient(http, settings, assets[truth['cases'][0]['reference']], {})
-        results = [record_pair(client, args.run_dir, pair, prompt, assets[pair['reference']], target)
-                   for pair in truth['cases']]
+        client = VisionClient(http, settings, pairs[0][1], {})
+        results = [record_pair(client, args.run_dir, pair, prompt, reference, target)
+                   for pair, reference, target in pairs]
+    wall_s = perf_counter() - started
     write_json(args.run_dir/'results.json', results)
+    write_json(args.run_dir/'timing.json', {'batch_wall_s': wall_s,
+                                          'sum_request_s': sum(row['end_to_end_s'] for row in results)})
     print(json.dumps(results, ensure_ascii=False, indent=2))
 
 
