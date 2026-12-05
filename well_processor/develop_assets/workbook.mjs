@@ -12,6 +12,7 @@ const headers = {
     "Печатная глубина, м", "Устье вдоль профиля, м", "X забоя, px", "Y забоя, px", "Метров на px по высоте",
     "Источник вертикали", "Δ к высотной линии, м", "Интервалов", "За пределом Sheet1",
     "Оруднение от, м", "Оруднение до, м", "Оруднение по подписям", "Забой", "Точки на проверку",
+    "X уровня воды, px", "Y уровня воды, px", "Глубина воды, м", "Источник уровня воды",
   ],
   layers: [
     "ID интервала", "ID скважины", "Скважина", "Часть", "№", "Код литологии", "Описание слоя", "Статус",
@@ -84,6 +85,16 @@ function wellNumber(text) {
   return Number.isSafeInteger(n) && String(n) === text ? n : text || null;
 }
 
+function waterSource(well) {
+  if (well.water_line_candidates_px?.length > 1) return "Несколько линий";
+  if (well.water_point?.calibration_warning) return "Голубая линия, конфликт масштаба";
+  return {
+    blue_line_intersection: "Пересечение с голубой линией",
+    printed_blue_water_mark: "Подпись и синяя отметка",
+    reviewed_water_depth: "Ручное наблюдение",
+  }[well.water_source] ?? well.water_source ?? null;
+}
+
 function redOreMark(value) {
   return {
     mark_confirmed: "Подтверждён",
@@ -100,6 +111,7 @@ function scaleMethod(value) {
     part_elevation_lines: "Высотные линии части",
     elevation_marks: "Высотные линии",
     pdf_size_and_printed_scale: "Размер PDF и печатный масштаб",
+    image_density_and_printed_scale: "Плотность растра и печатный масштаб",
     printed_depth_and_reviewed_toe: "Печатная глубина и проверенный забой",
     conflicting_vertical_references: "Ориентиры противоречат друг другу",
   }[value] ?? value ?? "Нет калибровки";
@@ -132,6 +144,8 @@ async function create(input, out, preview) {
       w.ore.map((x) => `${x.from_m}–${x.to_m} м · ${x.grade_pct}%`).join("\n"),
       w.toe ? "Проверен на скане" : "Положение неизвестно",
       w.excluded_contacts.length + w.trace_review_count,
+      w.water_point?.source_px[0] ?? null, w.water_point?.source_px[1] ?? null,
+      w.water_depth_m ?? null, waterSource(w),
     ];
   });
   const lithology = labels.legend.map((l) => [l.code, l.name, l.pattern]);
@@ -155,7 +169,7 @@ async function create(input, out, preview) {
     s.scale.vertical, scaleMethod(s.scale.vertical_source), s.scale.warnings.join(", "),
   ]);
   table(sheets.wells, "wells", "Скважины и калибровка", wellRows,
-    [29, 12, 23, 12, 12, 13, 13, 15, 19, 12, 12, 16, 32, 16, 13, 14, 14, 14, 32, 22, 14], 31);
+    [29, 12, 23, 12, 12, 13, 13, 15, 19, 12, 12, 16, 32, 16, 13, 14, 14, 14, 32, 22, 14, 15, 15, 16, 32], 31);
   table(sheets.layers, "layers", "Интервалы по стволам", layers,
     [34, 28, 13, 22, 7, 14, 40, 19, 48, 13, 13, 13, 13, 14, 14, 15, 15, 17, 17, 19, 19], 31);
   table(sheets.legend, "legend", "Литология по печатной легенде", lithology, [12, 67, 72], 30);
@@ -173,7 +187,7 @@ async function create(input, out, preview) {
   }
   sheets.parts.getRange("B3:J3").format.wrapText = true;
   sheets.parts.getRange("B3:J3").format.rowHeight = 30;
-  numbers(sheets.wells, 5 + wellRows.length, [["E", "J"], ["K", "L"], ["N", "N"], ["R", "S"]]);
+  numbers(sheets.wells, 5 + wellRows.length, [["E", "J"], ["K", "L"], ["N", "N"], ["R", "S"], ["W", "Y"]]);
   numbers(sheets.wells, 5 + wellRows.length, [["M", "M"]], "0.000000");
   numbers(sheets.layers, 5 + layers.length, [["K", "T"]]);
   numbers(sheets.parts, 5 + parts.length, [["N", "N"], ["P", "P"]], "0.000000");

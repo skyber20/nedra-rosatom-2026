@@ -65,8 +65,9 @@ def _reviewed_wells(path, source):
     return data["wells"]
 
 
-def _well_geometry(well, trace, part, scale, evidence):
+def _well_geometry(well, trace, part, scale, evidence, *, image=None):
     from experiments.well_contacts.extract import axis_x
+    from .water_level import nominal_scale_conflicts, water_line_crossings
 
     well_id = f"{part['id']}:w{trace['well_index']:03}"
     collar = well["mouth_px"]
@@ -129,11 +130,25 @@ def _well_geometry(well, trace, part, scale, evidence):
         intervals.append({"id": f"{well_id}:i{i:02}", "well_key": well_id, "part_id": part["id"],
                           "order": i, "top": endpoint(a, a_status), "bottom": endpoint(b, b_status),
                           "texture_center_px": [middle_x, middle_y]})
+    water_source = "reviewed_water_depth" if water_depth is not None else None
+    water_point, water_candidates = None, []
+    if image is not None and water_depth is None:
+        water_candidates = water_line_crossings(
+            image, part, trace["axis_in_part_px"], collar[1], toe[1] if toe is not None else None
+        )
+        if len(water_candidates) == 1:
+            water_source = "blue_line_intersection"
+            water_point = endpoint(water_candidates[0], water_source)
+            if nominal_scale_conflicts(vertical, vertical_source, collar[1], collar_z, scale["elevation_marks"]):
+                water_point.update(depth_m=None, elevation_m=None, calibration_warning="inconsistent_collar_elevation")
+            water_depth = water_point["depth_m"]
     water_z = None if collar_z is None or water_depth is None else collar_z - water_depth
     return {"id": well_id, "number": str(well["id"] or ""), "part_id": part["id"],
             "collar": endpoint(collar, "collar"), "collar_check": well["collar_check"],
             "toe": endpoint(toe, "reviewed_toe") if toe is not None else None,
             "printed_depth_m": printed_depth, "water_m": water_z, "water_depth_m": water_depth,
+            "water_point": water_point, "water_source": water_source,
+            "water_line_candidates_px": water_candidates if len(water_candidates) > 1 else [],
             "vertical_metres_per_pixel": vertical, "vertical_source": vertical_source,
             "ore": ore, "reviewed": bool(evidence), "intervals": intervals,
             "excluded_contacts": discarded_review, "trace_review_count": len(trace["review"])}
@@ -323,7 +338,7 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
                     evidence = checked.get(key, {})
                     if trace["well_id"] != well["id"] or (evidence and evidence["number"] != well["id"]):
                         raise ValueError(f"{key}: номер скважины расходится с паспортом")
-                    record = _well_geometry(well, trace, descriptor, descriptor["scale"], evidence)
+                    record = _well_geometry(well, trace, descriptor, descriptor["scale"], evidence, image=image)
                     record["panels"] = _well_panels(image, descriptor, record, root)
                     request["wells"].append(record)
                     used.add(key)
