@@ -32,9 +32,17 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
         is_pdf = b"%PDF-" in stream.read(1024)
     if is_pdf:
         pdf = PdfReader(source)
-        objects = pdf.pages[page - 1]["/Resources"]["/XObject"]
-        key = list(objects)[raster - 1]
-        digest = hashlib.sha256(objects[key].get_data()).hexdigest()
+        if pdf.is_encrypted or page > len(pdf.pages):
+            raise ValueError("Выберите существующую страницу незашифрованного PDF.")
+        resources = pdf.pages[page - 1].get("/Resources")
+        objects = resources.get_object().get("/XObject") if resources else None
+        objects = objects.get_object() if objects else {}
+        jpeg_keys = [key for key in objects if objects[key].get("/Subtype") == "/Image"
+                     and "/DCTDecode" in objects[key].get("/Filter", [])]
+        if raster > max(1, len(jpeg_keys)):
+            raise ValueError("Номер растра выходит за границы выбранной страницы PDF.")
+        key = jpeg_keys[raster - 1] if jpeg_keys else None
+        digest = hashlib.sha256(objects[key].get_data()).hexdigest() if key else sha256(source)
     else:
         if raster != 1:
             raise ValueError("У изображения один растр")

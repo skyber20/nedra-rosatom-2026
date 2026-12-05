@@ -13,6 +13,8 @@ from PIL import Image
 from pypdf.errors import PdfReadError
 
 from .pipeline import archive_result, process_upload, section_downloads, viewer_archive
+from .trial import live_workbook
+from .visual_reader import load_config
 
 
 ASSETS = {"/": ("upload.html", "text/html"), "/workbench.css": ("workbench.css", "text/css"),
@@ -50,10 +52,14 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self.error_json(404, "Страница не найдена.")
 
-    def send_archive(self, archive, headers):
+    def send_archive(self, archive, headers, *, workbook_name=None):
         self.send_response(200)
-        self.send_header("Content-Type", "application/zip")
-        self.send_header("Content-Disposition", 'attachment; filename="sections.zip"')
+        if workbook_name is None:
+            self.send_header("Content-Type", "application/zip")
+            self.send_header("Content-Disposition", 'attachment; filename="sections.zip"')
+        else:
+            self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+            self.send_header("Content-Disposition", "attachment; filename=\"section.xlsx\"; filename*=UTF-8''" + quote(workbook_name, safe=""))
         self.send_header("Content-Length", str(archive.stat().st_size))
         for key, value in headers.items():
             self.send_header(key, value)
@@ -66,12 +72,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         target = urlsplit(self.path)
-        if target.path not in {"/api/process", "/api/view"}:
+        if target.path not in {"/api/process", "/api/view", "/api/workbook"}:
             self.error_json(404, "Укажите /api/process.")
             return
         try:
             args = parse_qs(target.query)
             page = int(args.get("page", ["1"])[0])
+            if target.path == "/api/workbook":
+                series = int(args.get("series", ["0"])[0])
+                raster = int(args.get("raster", ["1"])[0])
+                if series not in (1, 2, 3) or raster < 1:
+                    raise ValueError("Выберите папку легенды от 1 до 3 и номер растра от 1.")
             keep = args.get("include_wells", ["1"])[0].lower()
             if keep not in {"1", "0", "true", "false"}:
                 raise ValueError("Параметр include_wells принимает 1 или 0.")
@@ -84,10 +95,22 @@ class Handler(BaseHTTPRequestHandler):
         if size > 512*1024**2:
             self.error_json(413, "Предельный размер одной загрузки 512 МиБ.")
             return
-        name = Path(args.get("name", ["drawing"])[0]).name[:255]
+        name = Path(args.get("name", ["drawing"])[0].replace("\\", "/")).name or "drawing"
+        name = name.encode("utf-8")[:240].decode("utf-8", errors="ignore")
+        if name in {".", ".."} or any(ord(char) < 32 for char in name):
+            self.error_json(400, "Некорректное имя файла.")
+            return
+        if target.path == "/api/workbook":
+            try:
+                config = load_config(getattr(self.server, "vlm_env_file", None))
+            except (OSError, ValueError):
+                self.error_json(503, "На сервере не настроена модель для распознавания пород.")
+                return
         with self.slots, tempfile.TemporaryDirectory(prefix="section-upload-") as work:
             work = Path(work)
-            path = work / "upload"
+            incoming = work / "input"
+            incoming.mkdir()
+            path = incoming / name
             try:
                 with path.open("wb") as f:
                     remaining = size
@@ -97,6 +120,11 @@ class Handler(BaseHTTPRequestHandler):
                             raise ValueError("Загрузка прервалась.")
                         f.write(block)
                         remaining -= len(block)
+                if target.path == "/api/workbook":
+                    book = work / "section.xlsx"
+                    live_workbook(path, work / "run", book, series, page, raster, None, 4, config)
+                    self.send_archive(book, {}, workbook_name=Path(name).stem + ".xlsx")
+                    return
                 result = process_upload(path, work / "result", original_name=name, page=page,
                                         include_wells=keep in {"1", "true"})
                 archive = work / "sections.zip"
@@ -120,8 +148,9 @@ class Handler(BaseHTTPRequestHandler):
             self.send_archive(archive, headers)
 
 
-def serve(host, port, example=None):
+def serve(host, port, example=None, *, env_file=None):
     with tempfile.TemporaryDirectory(prefix="section-example-") as work, ThreadingHTTPServer((host, port), Handler) as server:
+        server.vlm_env_file = env_file
         if example is not None:
             manifest = json.loads((Path(example)/"manifest.json").read_text(encoding="utf-8"))
             if not manifest["sections"]:

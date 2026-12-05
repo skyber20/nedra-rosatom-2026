@@ -1,6 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import {FileBlob, SpreadsheetFile, Workbook} from "@oai/artifact-tool";
+
+const [mode, input, output, option] = process.argv.slice(2);
+const {FileBlob, SpreadsheetFile, Workbook} = mode === "single-portable" ? {} : await import("@oai/artifact-tool");
 
 const tabs = {target: "Sheet1", wells: "Скважины", layers: "Интервалы", legend: "Легенда", parts: "Паспорт"};
 const first = 6;
@@ -84,6 +86,7 @@ function scaleMethod(value) {
   return {
     scale_bar: "Линейка со шкалой",
     part_elevation_lines: "Высотные линии части",
+    part_horizon_and_collars: "Высотная линия и отметки устьев своей части",
     elevation_marks: "Высотные линии",
     pdf_size_and_printed_scale: "Размер PDF и печатный масштаб",
     printed_depth_and_reviewed_toe: "Печатная глубина и проверенный забой",
@@ -288,14 +291,35 @@ async function scene(workbook, output) {
   await fs.writeFile(output, JSON.stringify({parts: [...parts.values()], legend: [...legend.values()]}));
 }
 
+async function writePortableSheet(output, head, rows, columnWidths) {
+  const {default: ExcelJS} = await import('exceljs');
+  const book = new ExcelJS.Workbook();
+  const sheet = book.addWorksheet('Sheet1', {views: [{state: 'frozen', ySplit: 1, showGridLines: false}]});
+  sheet.columns = columnWidths.map(width => ({width}));
+  sheet.addRow(head);
+  sheet.addRows(rows);
+  sheet.eachRow((row, number) => {
+    const header = number === 1;
+    row.height = header ? 56 : 54;
+    row.eachCell({includeEmpty: header}, (cell, col) => {
+      cell.font = {name: 'Helvetica Neue', size: 10, bold: header, color: {argb: header ? 'FFFFFFFF' : 'FF26373E'}};
+      cell.alignment = {wrapText: true, vertical: 'middle'};
+      if (header) cell.fill = {type: 'pattern', pattern: 'solid', fgColor: {argb: 'FF244B58'}};
+      else if (col === 2 || col === 3 || head[col - 1]?.startsWith('Абсолютная отметка подошвы слоя')) cell.numFmt = '0.00';
+      else if (head[col - 1] === 'Вертикальный масштаб, м/px') cell.numFmt = '0.00000';
+      else if (head[col - 1]?.endsWith(', с')) cell.numFmt = '0.000';
+    });
+  });
+  await book.xlsx.writeFile(output);
+}
+
 async function single(input, output, preview) {
   const {request, labels, photo, seconds, ore_seconds, reader} = JSON.parse(await fs.readFile(input, 'utf8'));
   const byInterval = new Map(labels.labels.map(item => [item.interval_id, item]));
   const parts = new Map(request.parts.map(item => [item.id, item]));
-  const wb = Workbook.create();
-  const sheet = wb.worksheets.add('Sheet1');
   const head = officialHeaders();
   const meta = ['ID фото','Исходный PDF','Страница','Объект PDF','Разрез','Часть','Линия','Найдено интервалов','Типов определено','Проверить границы','Вертикальный масштаб, м/px','Источник масштаба','Извлечение растра и проверка, с','OCR, с','Геометрия, разделение и калибровка без OCR, с','U-Net и трассировка, с','Подготовка фрагментов, с','Подготовка просмотра, с','Чтение Codex, с','Проверка ответов, с','Запись Excel, с','Сумма этапов, с','От старта до готового Excel с ожиданием, с','Чтение оруднения, с','Все интервалы оруднения, глубины от–до, м'];
+  if (!photo.object) meta[1] = 'Исходный файл';
   if (reader) meta[meta.indexOf('Чтение Codex, с')] = `Чтение ${reader}, с`;
   head.push(...meta);
   const overflow = Math.max(layerLimit,...request.wells.map(w => w.intervals.length));
@@ -312,6 +336,10 @@ async function single(input, output, preview) {
     for(let i=layerLimit;i<overflow;i++) row.push(...(pairs[i] ?? [null,null]));
     rows.push(row);
   }
+  const columnWidths = [17,20,24,...Array.from({length:layerLimit},()=>[18,41]).flat(),29,14,...meta.map((_,i)=>i===1?29:i===11?32:19),...Array.from({length:overflow-layerLimit},()=>[18,41]).flat()];
+  if (mode === "single-portable") return writePortableSheet(output, head, rows, columnWidths);
+  const wb = Workbook.create();
+  const sheet = wb.worksheets.add('Sheet1');
   sheet.showGridLines=false;
   const last=column(head.length);
   sheet.getRange(`A1:${last}1`).values=[head];
@@ -320,7 +348,7 @@ async function single(input, output, preview) {
   all.format.font={name:'Helvetica Neue',size:10,color:'#26373e'};
   all.format.wrapText=true;all.format.verticalAlignment='center';all.format.rowHeight=54;
   sheet.getRange(`A1:${last}1`).format={fill:'#244b58',font:{name:'Helvetica Neue',bold:true,color:'#ffffff',size:10},wrapText:true,verticalAlignment:'center',rowHeight:56};
-  widths(sheet,[17,20,24,...Array.from({length:layerLimit},()=>[18,41]).flat(),29,14,...meta.map((_,i)=>i===1?29:i===11?32:19),...Array.from({length:overflow-layerLimit},()=>[18,41]).flat()],1,1);
+  widths(sheet,columnWidths,1,1);
   for(let i=0;i<layerLimit;i++){const col=column(4+2*i);sheet.getRange(`${col}2:${col}${rows.length+1}`).setNumberFormat('0.00');}
   sheet.getRange(`B2:C${rows.length+1}`).setNumberFormat('0.00');
   sheet.getRange(`AZ2:AZ${rows.length+1}`).setNumberFormat('0.00000');
@@ -330,8 +358,7 @@ async function single(input, output, preview) {
   if(preview) {const blob=await wb.render({sheetName:'Sheet1',range:`A1:G${Math.min(7,rows.length+1)}`,scale:1});await fs.writeFile(preview,new Uint8Array(await blob.arrayBuffer()));}
 }
 
-const [mode, input, output, option] = process.argv.slice(2);
 if (mode === "export") await create(input, output, option === "preview");
-else if (mode === "single") await single(input, output, option);
+else if (mode === "single" || mode === "single-portable") await single(input, output, option);
 else if (mode === "scene") await scene(input, output);
 else throw new Error("Укажите export или scene");

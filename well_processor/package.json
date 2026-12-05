@@ -5,6 +5,7 @@
   "dependencies": {
     "@tesseract.js-data/eng": "1.0.0",
     "@tesseract.js-data/rus": "1.0.0",
+    "exceljs": "4.4.0",
     "tesseract.js": "7.0.0"
   }
 }

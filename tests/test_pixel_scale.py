@@ -6,8 +6,8 @@ from PIL import Image, ImageDraw
 from pypdf import PdfWriter
 from pypdf.generic import FloatObject, NameObject
 
-from well_processor.calibration import collar_elevation_check, section_pixel_scale, stamp_ruler
-from well_processor.layout import Drawing
+from well_processor.calibration import collar_elevation_check, part_vertical_reference, section_pixel_scale, stamp_ruler
+from well_processor.layout import Drawing, Head
 from well_processor.recognition import Word
 from well_processor.sections import Panel, panel_footer
 from well_processor.source import load_source
@@ -45,6 +45,40 @@ class PixelScaleTests(unittest.TestCase):
             words.extend([Word("Гор.", (15, y-18, 49, y-3), 95, (i,)),
                           Word(str(elevation)+"м", (52, y-18, 116, y-3), 95, (i,))])
         return words
+
+    def collars(self, locations):
+        return [Head(x=220 + i*50, y=y, size=12, similarity=.95,
+                     label=(str(i), Word(str(i), (0, 0, 10, 10), 95),
+                            Word(f"{z:.2f}", (0, 12, 10, 22), 90)))
+                for i, (y, z) in enumerate(locations)]
+
+    def test_one_horizon_requires_consensus_from_different_wellheads(self):
+        words = self.horizons([(1000, 350)])
+        self.panel.heads = self.collars([(90, 1065), (110, 1060), (150, 1050), (130, 1550)])
+        cal = self.calibrate(words)
+        self.assertEqual(cal["sources"]["vertical"], "part_horizon_and_collars")
+        self.assertEqual(cal["elevation_marks_in_source"][0]["collar_scale"],
+                         {"metres_per_pixel": .25, "well_ids": ["0", "1", "2"]})
+        self.assertEqual(collar_elevation_check(cal, 1, 150, 1050)["minus_printed_m"], 0)
+        self.panel.heads[2].similarity = None
+        self.assertIsNone(self.calibrate(words)["metres_per_pixel"]["vertical"])
+        self.panel.heads = self.collars([(92, 1064.5), (93, 1064.25), (94, 1064)])
+        self.assertIsNone(self.calibrate(words)["metres_per_pixel"]["vertical"])
+
+    def test_scales_from_one_horizon_stay_inside_their_part(self):
+        words = self.horizons([(1000, 190), (900, 395)])
+        upper = Panel((0, 0, 800, 200), box=(0, 0, 800, 200),
+                      heads=self.collars([(10, 1045), (38, 1038), (62, 1032)]))
+        lower = Panel((0, 201, 800, 410), box=(0, 201, 800, 410),
+                      heads=self.collars([(215, 990), (245, 975), (285, 955)]))
+        cal = self.calibrate(words, [upper, lower])
+        self.assertIsNone(cal["metres_per_pixel"]["vertical"])
+        self.assertEqual(part_vertical_reference(cal, 1, True), (.25, "part_horizon_and_collars"))
+        self.assertEqual(part_vertical_reference(cal, 2, True), (.5, "part_horizon_and_collars"))
+        lower.heads = lower.heads[:1]
+        cal = self.calibrate(words, [upper, lower])
+        self.assertEqual(part_vertical_reference(cal, 2, True), (None, None))
+        self.assertIsNone(collar_elevation_check(cal, 2, 215, 990, multipart=True))
 
     def test_depth_uses_distances_between_printed_lines_on_one_part(self):
         words = self.horizons([(1100, 90), (1000, 290)])

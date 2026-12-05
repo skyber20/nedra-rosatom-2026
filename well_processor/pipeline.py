@@ -11,9 +11,9 @@ from zipfile import ZipFile
 
 from PIL import Image, ImageCms
 
-from .calibration import collar_elevation_check, section_pixel_scale, stamp_ruler
+from .calibration import collar_elevation_check, part_vertical_reference, section_pixel_scale, stamp_ruler
 from .layout import Drawing, clamp, geometric_heads, header_evidence, match_headers
-from .recognition import LocalOCR, is_elevation, legend_sheet_title, line_ids, printed_well_id, read_scales, scale_axis
+from .recognition import LocalOCR, legend_sheet_title, line_ids, printed_collar_elevation, printed_well_id, read_scales, scale_axis
 from .sections import collect_sections, legend_key_in_body, locate_panels, panel_footer, shared_notes, union
 from .source import load_sources
 
@@ -144,13 +144,10 @@ def _section_image(image, drawing, group, panels):
     return out, None, origins
 
 
-def _collar_data(head, calibration, part):
-    elevation = None
-    if head.label and is_elevation(head.label[2]):
-        text = head.label[2].text.strip("()[]|").replace(",", ".").replace("−", "-")
-        elevation = float(text)
+def _collar_data(head, calibration, part, *, multipart=False):
+    elevation = printed_collar_elevation(head)
     return {"printed_collar_elevation_m": elevation,
-            "collar_check": collar_elevation_check(calibration, part, head.y, elevation)}
+            "collar_check": collar_elevation_check(calibration, part, head.y, elevation, multipart=multipart)}
 
 
 def _save_well(root, image, source, panel, collar, section, head, well_id, index, ordinal, repeated, stamp):
@@ -251,16 +248,17 @@ def _process_sheet(sheet, result, root, ocr, include_wells, read_well_marks=Fals
                         local_scale_ocr=panel.scale_text, local_scale_bbox_px=panel.scale_box,
                         plan_candidates=panel.plans)
             section["parts"].append(part)
+            vertical, _ = part_vertical_reference(calibration, part_number, len(group) > 1)
             for index, head in enumerate(panel.heads):
                 well_id = well_ids[id(head)]
                 marker = dict(id=well_id, source_id=source["id"], section_id=section["id"],
                               mouth_px=[head.x, head.y], triangle_similarity=head.similarity)
                 result["candidates"].append(marker)
-                collar = _collar_data(head, calibration, part_number)
+                collar = _collar_data(head, calibration, part_number, multipart=len(group) > 1)
                 entry = dict(marker, **collar, mouth_in_section_px=[head.x-a+origin[0], head.y-b+origin[1]])
                 if read_well_marks:
                     from .well_marks import read_marks
-                    entry["auto_marks"] = read_marks(image, panel, head, calibration["metres_per_pixel"]["vertical"], ocr)
+                    entry["auto_marks"] = read_marks(image, panel, head, vertical, ocr)
                 if include_wells:
                     well = _save_well(root, image, source, panel, collar, section, head, well_id, index,
                                       len(result["wells"])+1, ids.count(well_id)>1, context["stamp_image"])

@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 from PIL import Image
 from pypdf import PdfWriter
@@ -14,10 +15,26 @@ from well_processor.legend_reference import DEFAULT_CATALOG, read_catalog
 from well_processor.legend_vlm import label
 from well_processor.records import read_json, sha256, write_json
 from well_processor.source import load_sources
-from well_processor.trial import match_token
+from well_processor.trial import match_token, prepare
 
 
 class TrialPipelineTest(unittest.TestCase):
+    def test_pdf_page_and_raster_selection_fails_cleanly_before_processing(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "vector.pdf"
+            writer = PdfWriter()
+            writer.add_blank_page(width=200, height=100)
+            writer.write(source)
+            with patch("well_processor.pipeline.process_upload", side_effect=RuntimeError("selected")) as process:
+                for page, raster in [(2, 1), (1, 2)]:
+                    with self.assertRaises(ValueError):
+                        prepare(source, root / "run", 3, page, raster, None, 1)
+                process.assert_not_called()
+                with self.assertRaisesRegex(RuntimeError, "selected"):
+                    prepare(source, root / "run", 3, 1, 1, None, 1)
+                self.assertIsNone(process.call_args.kwargs["pdf_image"])
+
     def test_select_one_of_two_native_jpegs_and_keep_its_pitch(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

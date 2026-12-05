@@ -6,6 +6,7 @@ import re
 import numpy as np
 
 from .layout import clamp, runs, tile_ranges
+from .recognition import printed_collar_elevation
 
 
 _HORIZON = re.compile(r"[гr][оo][рp][.,:]?([-−+]?\d{1,5}(?:[.,]\d{1,2})?)[мm][.]?", re.I)
@@ -77,6 +78,48 @@ def _vertical_rate(marks):
         return None, True
     return ((marks[0]["elevation_m"]-marks[-1]["elevation_m"]) /
             (marks[-1]["y_px"]-marks[0]["y_px"])), False
+
+
+def _scale_from_collars(mark, heads):
+    """Estimate metres per pixel independently from several mouths on this panel."""
+    measurements = {}
+    for head in heads:
+        z = printed_collar_elevation(head)
+        if z is None or head.similarity is None or head.label[2].confidence < 60:
+            continue
+        dy = mark["y_px"] - head.y
+        if abs(dy) < 80:
+            continue
+        well_id = head.label[0]
+        # A duplicated ID cannot corroborate another observation.
+        if well_id in measurements:
+            measurements[well_id] = None
+        else:
+            measurements[well_id] = (dy, z - mark["elevation_m"])
+    points = {k: v for k, v in measurements.items() if v is not None}
+    if len(points) < 3:
+        return None
+    rate = float(np.median([dz / dy for dy, dz in points.values()]))
+    if rate <= 0:
+        return None
+    inliers = {k: (dy, dz) for k, (dy, dz) in points.items()
+               if abs(dz / rate - dy) <= max(5, .012 * abs(dy))}
+    if len(inliers) < max(3, .75 * len(points)) or np.ptp([dy for dy, _ in inliers.values()]) < 20:
+        return None
+    rate = float(np.median([dz / dy for dy, dz in inliers.values()]))
+    return {"metres_per_pixel": rate, "well_ids": sorted(inliers)}
+
+
+def part_vertical_reference(calibration, part, multipart=False):
+    entry = next((e for e in calibration["elevation_marks_in_source"] if e["part"] == part), {})
+    rate, conflict = _vertical_rate(entry.get("marks", []))
+    if rate is not None:
+        return rate, "part_elevation_lines"
+    if entry.get("collar_scale"):
+        return entry["collar_scale"]["metres_per_pixel"], "part_horizon_and_collars"
+    if conflict or multipart:
+        return None, None
+    return calibration["metres_per_pixel"]["vertical"], calibration["sources"]["vertical"]
 
 
 def _tick_positions(image, ticks, unit):
@@ -174,7 +217,12 @@ def section_pixel_scale(image, source, group, scales, scale_sources, ocr, *, sol
     for i, panel in enumerate(group, 1):
         marks = elevation_marks(image, panel.box, ocr)
         if marks:
-            marks_by_part.append({"part": i, "marks": marks})
+            entry = {"part": i, "marks": marks}
+            marks_by_part.append(entry)
+            if len(marks) == 1 and (nominal["vertical"] is None or scales["vertical"] == 1):
+                estimate = _scale_from_collars(marks[0], panel.heads)
+                if estimate:
+                    entry["collar_scale"] = estimate
         rate, conflict = _vertical_rate(marks)
         inconsistent |= conflict
         if rate:
@@ -184,6 +232,9 @@ def section_pixel_scale(image, source, group, scales, scale_sources, ocr, *, sol
         flags.append("inconsistent_elevation_marks")
     elif rates:
         values["vertical"], methods["vertical"] = float(np.median(rates)), "elevation_marks"
+    elif len(group) == 1 and marks_by_part and "collar_scale" in marks_by_part[0]:
+        values["vertical"] = marks_by_part[0]["collar_scale"]["metres_per_pixel"]
+        methods["vertical"] = "part_horizon_and_collars"
     for axis in values:
         if values[axis] is None:
             flags.append(axis+"_pixel_scale_unknown")
@@ -193,8 +244,8 @@ def section_pixel_scale(image, source, group, scales, scale_sources, ocr, *, sol
             "elevation_marks_in_source": marks_by_part, "scale_bar": ruler, "warnings": flags}
 
 
-def collar_elevation_check(calibration, part, mouth_y, printed_elevation):
-    rate = calibration["metres_per_pixel"]["vertical"]
+def collar_elevation_check(calibration, part, mouth_y, printed_elevation, *, multipart=False):
+    rate, _ = part_vertical_reference(calibration, part, multipart)
     if rate is None or printed_elevation is None:
         return None
     for entry in calibration["elevation_marks_in_source"]:

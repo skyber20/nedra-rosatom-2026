@@ -63,7 +63,7 @@ function message(text = '', kind = '') {
 
 function setBusy(value) {
   busy = value;
-  for (const id of ['drawing', 'page', 'include-wells', 'run', 'open-example']) byId(id).disabled = value;
+  for (const id of ['drawing', 'page', 'raster', 'series', 'include-wells', 'run', 'workbook', 'open-example']) byId(id).disabled = value;
   byId('upload').setAttribute('aria-busy', String(value));
   navigation();
 }
@@ -93,6 +93,11 @@ function selectFile(candidate) {
   byId('file-action').textContent = file ? 'Выбрать другой файл' : 'Выбрать файл';
   const multipage = file && (/\.(pdf|tiff?)$/i.test(file.name) || ['application/pdf','image/tiff'].includes(file.type));
   byId('page-field').hidden = !multipage;
+  byId('raster-field').hidden = !file || !(/\.pdf$/i.test(file.name) || file.type === 'application/pdf');
+  byId('raster').value = '1';
+  byId('series-field').hidden = !file;
+  byId('series').value = '';
+  byId('workbook').hidden = !file;
   byId('page').value = '1';
   byId('run').hidden = !file;
 }
@@ -151,11 +156,48 @@ async function load(request, isExample) {
   }
 }
 
+async function downloadWorkbook(query) {
+  const series = byId('series');
+  if (!series.value) {
+    message('Выберите папку с условными обозначениями этого чертежа.', 'error');
+    series.focus();
+    return;
+  }
+  query.set('series', series.value);
+  query.set('raster', byId('raster').value || '1');
+  setBusy(true);
+  message('Распознаём скважины и слои. Excel скачается автоматически.');
+  try {
+    const response = await fetch('/api/workbook?' + query, {method: 'POST', body: file});
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({}));
+      throw new Error(error.error || 'Сервер не смог сформировать Excel.');
+    }
+    const url = URL.createObjectURL(await response.blob());
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = file.name.replace(/\.[^.]+$/, '') + '.xlsx';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    message('Excel готов. Файл передан на скачивание.');
+  } catch (error) {
+    message(error instanceof TypeError ? 'Не удалось связаться с сервером.' : error.message, 'error');
+  } finally {
+    setBusy(false);
+  }
+}
+
 byId('upload').addEventListener('submit', e => {
   e.preventDefault();
   if (!file || busy || !byId('upload').reportValidity()) return;
   if (file.size > 512 * 1024 ** 2) { message('Выберите файл размером до 512 МиБ.', 'error'); return; }
   const query = new URLSearchParams({name: file.name, page: byId('page').value, include_wells: byId('include-wells').checked ? '1' : '0'});
+  if (e.submitter && e.submitter.id === 'workbook') {
+    downloadWorkbook(query);
+    return;
+  }
   load(() => fetch('/api/view?' + query, {method: 'POST', body: file}), false);
 });
 byId('open-example').onclick = () => { if (!busy) load(() => fetch('/api/example'), true); };
@@ -210,6 +252,7 @@ function dataCell(parent, label, value) {
 }
 
 const scaleMethods = {scale_bar: 'По линейке', elevation_marks: 'По высотным отметкам',
+                      part_horizon_and_collars: 'По горизонту и отметкам устьев этой части',
                       pdf_size_and_printed_scale: 'По размеру листа в PDF', image_density_and_printed_scale: 'По плотности изображения'};
 function scalePanel(s) {
   const panel = byId('scales'); panel.replaceChildren();

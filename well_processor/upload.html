@@ -24,7 +24,7 @@
     <section id="upload-view" aria-labelledby="upload-title">
       <header class="page-head">
         <h1 id="upload-title" tabindex="-1">Геологические разрезы</h1>
-        <p>Загрузите лист, чтобы выделить разрезы и найти на них скважины.</p>
+        <p>Загрузите чертёж и выберите его легенду, чтобы скачать таблицу скважин и слоёв.</p>
       </header>
       <div class="entry-grid">
         <form id="upload" class="upload-panel">
@@ -43,8 +43,20 @@
               <div id="page-field" class="page-field" hidden>
                 <label for="page">Страница файла</label><input type="number" min="1" value="1" step="1" id="page" required>
               </div>
+              <div id="raster-field" class="page-field" hidden>
+                <label for="raster">Номер изображения на странице PDF</label>
+                <input type="number" min="1" value="1" step="1" id="raster">
+              </div>
+              <div id="series-field" class="page-field" hidden>
+                <label for="series">Легенда чертежа</label>
+                <select id="series">
+                  <option value="">Выберите папку</option>
+                  <option value="1">Папка 1</option><option value="2">Папка 2</option><option value="3">Папка 3</option>
+                </select>
+              </div>
+              <button id="workbook" class="primary" type="submit" hidden>Скачать Excel</button>
               <label class="check"><input id="include-wells" type="checkbox" checked> Включить в архив отдельные PNG скважин</label>
-              <button id="run" class="primary" type="submit" hidden>Обработать чертёж</button>
+              <button id="run" class="secondary" type="submit" hidden>Посмотреть разрезы</button>
             </div>
           </div>
           <p id="status" class="status" role="status" aria-live="polite"></p>

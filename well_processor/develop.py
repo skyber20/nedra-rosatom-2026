@@ -33,24 +33,19 @@ def new_directory(destination):
 
 
 def _part_scale(section, number):
-    from .calibration import _vertical_rate
+    from .calibration import part_vertical_reference
 
     data = section["pixel_scale"]
     values = data["metres_per_pixel"]
     methods = data["sources"]
     marks = next((group["marks"] for group in data["elevation_marks_in_source"]
                   if group["part"] == number), [])
-    h, v = values["horizontal"], values["vertical"]
-    hm, vm = methods["horizontal"], methods["vertical"]
+    h, hm = values["horizontal"], methods["horizontal"]
     denominators = section["scale_denominators"]
     if denominators["horizontal"] == 1 and hm != "scale_bar":
         h, hm = None, None
-    rate, conflict = _vertical_rate(marks)
-    if rate is not None:
-        v, vm = rate, "part_elevation_lines"
-    elif len(section["parts"]) > 1 or conflict:
-        v, vm = None, None
-    if denominators["vertical"] == 1 and vm not in {"elevation_marks", "part_elevation_lines"}:
+    v, vm = part_vertical_reference(data, number, len(section["parts"]) > 1)
+    if denominators["vertical"] == 1 and vm not in {"elevation_marks", "part_elevation_lines", "part_horizon_and_collars"}:
         v, vm = None, None
     return {"horizontal": h, "vertical": v, "horizontal_source": hm, "vertical_source": vm,
             "elevation_marks": marks, "warnings": data["warnings"]}
@@ -66,7 +61,7 @@ def _reviewed_wells(path, source):
     return data["wells"]
 
 
-def _well_geometry(well, trace, part, scale, evidence):
+def _well_geometry(well, trace, part, scale, evidence, *, repeated_surface=None):
     from experiments.well_contacts.extract import axis_x
 
     well_id = f"{part['id']}:w{trace['well_index']:03}"
@@ -96,7 +91,7 @@ def _well_geometry(well, trace, part, scale, evidence):
             reviewed = printed_depth / (toe[1] - collar[1])
             if vertical is not None and abs(reviewed / vertical - 1) > .08:
                 vertical, vertical_source = None, "conflicting_vertical_references"
-            elif vertical_source != "part_elevation_lines":
+            elif vertical_source not in {"part_elevation_lines", "part_horizon_and_collars"}:
                 vertical, vertical_source = reviewed, ("printed_depth_and_detected_toe" if evidence.get("method") else "printed_depth_and_reviewed_toe")
     ore = evidence.get("ore", [])
     if any(not (0 <= hit["from_m"] < hit["to_m"] and hit["grade_pct"] >= .01
@@ -122,6 +117,9 @@ def _well_geometry(well, trace, part, scale, evidence):
     for candidate in sorted(trace["candidates"], key=lambda item: item["point_in_source_px"][1]):
         x, y = candidate["point_in_source_px"]
         if not (left <= x < right and points[-1][0][1] < y < bottom):
+            continue
+        if repeated_surface is not None and candidate.get("track") == repeated_surface and y - collar[1] <= 3:
+            discarded_review.append(dict(candidate, reason="collar_surface"))
             continue
         if (water_depth is not None and vertical and
                 abs((y-collar[1])*vertical-water_depth) <= max(.22, 3.5*vertical)):
@@ -306,6 +304,8 @@ def _well_panels(image, part, well, root, tracks=None):
 def prepare_request(extraction, traces, root, legend=None, legend_page=None, well_evidence=None, *, legend_catalog=None):
     """Prepare geometry and raster evidence bound to the exact inference run."""
     from PIL import Image
+    from .collar_surface import repeated_surface_track
+    from .interval_crops import load_tracks
 
     manifest = extraction / "manifest.json"
     contacts = traces / "contacts.json"
@@ -345,7 +345,6 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
                               "source_bbox_px": part["source_bbox_px"], "image_origin_px": part["image_origin_px"],
                               "scale": _part_scale(section, number)}
                 request["parts"].append(descriptor)
-                from .interval_crops import load_tracks
                 tracks = load_tracks(traces,part) if part.get("trace_file") else None
                 axes = [(f"{descriptor['id']}:w{t['well_index']:03}", t["axis_in_part_px"]) for t in part["wells"]]
                 for trace in part["wells"]:
@@ -354,7 +353,8 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
                     evidence = checked.get(key, well.get("auto_marks", {}))
                     if trace["well_id"] != well["id"] or (key in checked and evidence["number"] != well["id"]):
                         raise ValueError(f"{key}: номер скважины расходится с паспортом")
-                    record = _well_geometry(well, trace, descriptor, descriptor["scale"], evidence)
+                    surface = repeated_surface_track(image, descriptor, well, trace, tracks)
+                    record = _well_geometry(well, trace, descriptor, descriptor["scale"], evidence, repeated_surface=surface)
                     record["panels"] = _well_panels(image, dict(descriptor, sampling_axes=axes), record, root, tracks)
                     request["wells"].append(record)
                     used.add(key)
@@ -401,6 +401,9 @@ def _node(args, arguments):
             modules = cache / "node_modules"
             node = args.node or os.environ.get("NEDRA_NODE") or str(cache / "bin" / "node")
     if not modules:
+        if arguments[0] == "single" and len(arguments) == 3:
+            subprocess.run([node, str(ASSETS / "workbook.mjs"), "single-portable", *map(str, arguments[1:])], check=True)
+            return
         raise ValueError("Укажите каталог node_modules с @oai/artifact-tool через --artifact-modules")
     with tempfile.TemporaryDirectory() as directory:
         staging = Path(directory)

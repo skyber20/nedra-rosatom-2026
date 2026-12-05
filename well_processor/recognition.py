@@ -99,6 +99,12 @@ def is_elevation(word):
     return _ELEVATION.fullmatch(word.text.strip("()[]|")) is not None
 
 
+def printed_collar_elevation(head):
+    if head.label and is_elevation(head.label[2]):
+        return float(head.label[2].text.strip("()[]|").replace(",", ".").replace("−", "-"))
+    return None
+
+
 def well_identifier(word):
     match = _WELL_ID.fullmatch(word.text.strip("()[]|°"))
     return match["id"] if match else None

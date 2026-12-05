@@ -9,6 +9,7 @@ def main():
     upload.add_argument("--host", default="127.0.0.1")
     upload.add_argument("--port", type=int, default=8765)
     upload.add_argument("--example", type=Path, help="Каталог обработанного листа для кнопки «Открыть пример»")
+    upload.add_argument("--env-file", type=Path, help="Настройки серверной VLM для выдачи Excel")
     extract = commands.add_parser("extract", help="Обработать лист из командной строки")
     extract.add_argument("input", type=Path)
     extract.add_argument("output", type=Path, help="Новый каталог для результата")
@@ -30,7 +31,7 @@ def main():
             parser.error(str(error))
     elif args.command == "serve":
         from .web import serve
-        serve(args.host, args.port, args.example)
+        serve(args.host, args.port, args.example, env_file=args.env_file)
     elif args.command == "contacts":
         from .contacts import trace_extraction
         trace_extraction(args.input, args.output, args.checkpoint, threshold=args.threshold, threads=args.threads)
