@@ -40,3 +40,23 @@ python -m experiments.architecture_trial.score_control output/F3_p18_img1.xlsx �
 ```sh
 python -m experiments.architecture_trial.package_results work/sample output Разрез_1.xlsx --record experiments/architecture_trial/measured_run.json
 ```
+
+## Реальный DeepSeek и один лист Excel
+
+Для отдельной фотографии укажите серию печатной легенды. ID фото берётся из имени файла. Для PDF можно дополнительно указать `--page` и `--raster`, оба с нумерацией от единицы.
+
+```sh
+python -m well_processor develop single drawing.jpg drawing.xlsx --series 3 --env-file .env --run-dir work/drawing
+```
+
+Команда читает `VLM_BASE_URL`, `VLM_MODEL` и `VLM_API_KEY` из файла или окружения. В первом изображении запроса показаны печатные образцы серии с ID. Во втором каждая строка представляет интервал одной скважины. Для вырезок используются исходные пиксели между двумя трассами U-Net по сторонам ствола. До 16 интервалов передаются вместе, одновременно выполняются до трёх запросов. Для неопределённых высоких интервалов доступен повтор по полной высоте. Excel получает названия локально по кодам. В `review/batches.json` сохраняются хеши входов, ответы, время и токены.
+
+Сравнение двух вариантов кадрирования фиксируется отдельной командой до обращения к API. Порядок воспроизведения для сохранённой выборки из 15 листов приведён ниже. Путь `baseline` указывает на материалы предыдущего прогона с исходными изображениями, проверенной переписью устьев и `selection.json`.
+
+```sh
+python -m experiments.architecture_trial.crop_comparison baseline work/live/ab
+python -m experiments.architecture_trial.crop_comparison baseline work/live/ab --env .env
+python -m experiments.architecture_trial.live_run control baseline work/live output/live datasets --env .env
+python -m experiments.architecture_trial.live_run sample baseline work/live output/live datasets --env .env
+python -m experiments.architecture_trial.live_report baseline work/live output/live Разрез_1.xlsx --layout-photo 20_F1_p51_img1.jpg --revised Разрез_1_ред.xlsx
+```

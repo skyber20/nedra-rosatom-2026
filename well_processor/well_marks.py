@@ -28,7 +28,21 @@ def read_marks(image, panel, head, scale, ocr):
     h = max(6, min(43, round(head.size)))
     a, b, c, d = panel.box
     # Restrict the search to this part, above the separately detected plan.
-    plans = [p["bbox_px"][1] for p in panel.plans if "bbox_px" in p and p["bbox_px"][1] > y + 4 * h]
+    # Candidates are ranked by coverage and holes. A lower-ranking horizontal
+    # lithological contact by itself is insufficient evidence of a separate plan.
+    plans = []
+    for candidate in panel.plans[:1]:
+        z = candidate.get("y_px")
+        spans = candidate.get("x_intervals_px", [])
+        if z and z > y+6*h and any(l <= x <= r for l,r in spans):
+            if sum(r-l for l,r in spans) > .42*(c-a):
+                # If the actual shaft continues through the rule, it is not its plan.
+                probe = image.crop(clamp((x-h,z+2,x+h+1,z+2*h+2),image.size)).convert("L")
+                ink = np.asarray(probe) < 152
+                if ink.size and ink.mean(0).max() < .72:
+                    plans.append(z)
+        elif "bbox_px" in candidate and candidate["bbox_px"][1] > y + 4*h:
+            plans.append(candidate["bbox_px"][1])
     bottom = min([d, *plans])
     left = max(a, x - max(160, round((bottom - y) * 0.25)))
     right = min(c, x + max(160, round((bottom - y) * 0.25)) + 1)
@@ -36,6 +50,18 @@ def read_marks(image, panel, head, scale, ocr):
         return {}
     paper = np.asarray(image.crop((left, y, right, bottom)).convert("L"))
     toe = find_toe(paper, Head(x - left, 0, h, 0.0, 1.0))
+    if toe is None:
+        # A thick collar marker can be much wider than the shaft and its cap.
+        for marker in dict.fromkeys(max(5, round(h*f)) for f in (.80, .64, .5)):
+            other = find_toe(paper, Head(x-left, 0, marker, 0., 1.))
+            if other is None or not scale:
+                continue
+            tx, ty = other[0]+left, other[1]+y
+            box = clamp((tx-5*h,ty,tx+5*h,ty+3.5*h), image.size)
+            if any(v > 0 and abs(v-(ty-y)*scale) <= max(1.0, .035*v)
+                   for v,_ in _near_numbers(ocr,image,box)):
+                toe = other
+                break
     estimated = False
     if toe is None:
         axis = _trace(paper, Head(x - left, 0, h, 0.0, 1.0))
@@ -50,7 +76,9 @@ def read_marks(image, panel, head, scale, ocr):
             if v > 0 and abs(v / scale - (ty - y)) <= 2.2 * h
         ]
         if not near:
-            return {}
+            # A limit on deeper candidate contacts does not assert a measured toe.
+            return {"collar_px": [x,y], "method": "shaft_support_limit",
+                    "geometry_limit_y_px": min(bottom-1, ty+2*h)} if endy > 8*h else {}
         depth = min(near)[1]
         ty = round(y + depth / scale)
         estimated = True

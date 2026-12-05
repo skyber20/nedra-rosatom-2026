@@ -54,7 +54,7 @@ def same(x, y):
     return x == y
 
 
-def checked(case, runs, out, census, template_header):
+def checked(case, runs, out, census, template_header, *, audit_dir=None):
     photo_id = case["id"]
     root = runs / photo_id
     req = read_json(root / "request/request.json")
@@ -140,8 +140,7 @@ def checked(case, runs, out, census, template_header):
     )
     shutil.copyfile(raw, out / "photos" / (photo_id + ".jpg"))
     shutil.copyfile(
-        runs
-        / "audit"
+        (audit_dir or runs / "audit")
         / (
             "F3-p09-headers.jpg"
             if photo_id == "F3_p09_img1"

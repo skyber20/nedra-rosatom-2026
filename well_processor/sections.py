@@ -176,7 +176,7 @@ def horizontal_overlap(a, b):
     return overlap((a[0], a[2]), (b[0], b[2])) / max(1, min(a[2]-a[0], b[2]-b[0]))
 
 
-def _crosses_gutter(ink, gutter, y0, y1, width):
+def _crosses_gutter(ink, gutter, y0, y1, width, *, separation=0):
     l, r = gutter
     flank = max(5, round(.042*width))
     if l < flank or r+flank > ink.shape[1] or y1 <= y0:
@@ -185,7 +185,8 @@ def _crosses_gutter(ink, gutter, y0, y1, width):
     bridge = sample[:, l:r].mean(1) > .78
     left = sample[:, l-flank:l].mean(1) > .75
     right = sample[:, r:r+flank].mean(1) > .75
-    return bool(np.any(bridge & left & right))
+    rows = np.flatnonzero(bridge & left & right)
+    return bool(rows.size and rows[-1] - rows[0] >= separation)
 
 
 def _panels_from_heads(drawing, mask, heads, bodies):
@@ -213,7 +214,18 @@ def _panels_from_heads(drawing, mask, heads, bodies):
             connected_body = any(bx0 <= left+.014*w and bx1 >= right-.014*w
                                  and top-.045*h <= by0 < bottom and by1 > top
                                  for bx0, by0, bx1, by1 in bodies)
-            if connected_body or _crosses_gutter(mask, (l, r), top, min(y1, next_top), w):
+            # A common plan or survey rule below the geology can join independent frames.
+            # Look for separated geological bodies at the elevation of the collars.
+            region = mask[top:min(next_top, round(base + .20*h))]
+            flank = max(8, round(.045*w))
+            bridges = intervals(region[:, l:r].mean(1) > .24) if region.size else []
+            separate = (r-l >= .04*w and l >= flank and r+flank < mask.shape[1]
+                        and len(bridges) <= 1 and sum(b-a for a,b in bridges) <= 3
+                        and region[:,l-flank:l].mean() > .008 and region[:,r:r+flank].mean() > .008)
+            if separate and _crosses_gutter(mask, (l,r), top, min(y1,next_top), w, separation=round(.06*h)):
+                # Multiple shared elevation rules connect two fragments of one profile.
+                separate = False
+            if not separate and (connected_body or _crosses_gutter(mask, (l, r), top, min(y1, next_top), w)):
                 continue
             cuts.append((j, (l+r)//2))
         cuts.append((len(row), x1))
@@ -284,6 +296,8 @@ def _graphic_groups(mask, boxes, bounds):
 
 
 _HEADING = re.compile(r"лини[ияюей]|палеодолин|разрез|профил|сечени|продолжени", re.I)
+_SITE_PROFILE = re.compile(r"""[А-ЯЁ][а-яё]{4,}(?:[ -][А-Яа-яЁё]{2,}){0,2}\s*[-–—]\s*\d+(?:["'«“”]?[А-Яа-яЁё]["'»“”]?)?""",
+                           re.IGNORECASE)
 _DIRECTION = re.compile(r"^(?:СЗ|СВ|ЮЗ|ЮВ|С-З|С-В|Ю-З|Ю-В|NW|NE|SW|SE)$", re.I)
 
 
@@ -299,6 +313,24 @@ def _read_heading(image, drawing, panel, ocr):
     panel.title = text
     panel.title_box = box
     panel.line_ids = line_ids(text)
+    if len(panel.heads) == 1 and len(panel.line_ids) == 1:
+        # A singleton panel can be narrower than its printed heading. Only reread
+        # a number touching the crop edge and require the printed line heading again.
+        original = panel.line_ids[0]
+        for word in words:
+            if word.text != original or box[2]-word.box[2] > word.height*1.3:
+                continue
+            margin = max(8,word.height)
+            wide = drawing.native((x0,y0,x1,y1))
+            line_box = (box[0],max(wide[1],word.box[1]-margin),
+                        min(wide[2],box[2]+5*margin),min(wide[3],word.box[3]+margin))
+            line_text,_ = ocr.read(image,line_box,psm=7,zoom=2)
+            complete = line_ids(line_text)
+            if len(complete) == 1 and len(complete[0]) > len(original) and complete[0].startswith(original):
+                panel.line_ids = complete
+                panel.title = text + "\n" + line_text
+                panel.title_box = union([box,line_box])
+                break
     panel.scales = read_scales(text)
     if any(panel.scales.values()):
         panel.scale_text, panel.scale_box = text, box
@@ -561,7 +593,8 @@ def collect_sections(panels, drawing, stamp_lines, stamp_text=""):
         previous = groups[-1][-1] if groups else None
         continuation = False
         if previous is not None:
-            named = any(_HEADING.search(word) for word in p.title.split())
+            named = (bool(_HEADING.search(p.title))
+                     or any(_SITE_PROFILE.fullmatch(line.strip()) for line in p.title.splitlines()))
             explicit = bool(re.search(r"продолжени[ея]|окончани[ея]", p.title, re.I))
             prior_ids = {identifier for part in groups[-1] for identifier in part.line_ids}
             compatible = not p.line_ids or not prior_ids or bool(prior_ids.intersection(p.line_ids))

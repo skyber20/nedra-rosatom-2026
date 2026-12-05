@@ -1,6 +1,7 @@
 """Признаки чертежа и привязка распознанных надписей к стволам."""
 
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
 from PIL import Image
@@ -277,6 +278,12 @@ def header_evidence(source, frame, heads, ocr):
     return word_pairs
 
 
+@lru_cache(maxsize=1)
+def _header_templates():
+    from find_wellheads import triangle_templates
+    return tuple(triangle_templates())
+
+
 def nearby_stem(source, label):
     _, top, lower = label
     if min(top.confidence, lower.confidence) < 52:
@@ -284,7 +291,32 @@ def nearby_stem(source, label):
     h = max(5, top.height, lower.height)
     x, y = lower.cx, lower.box[3]
     box = clamp((x-2.4*h, y, x+2.4*h, y+7*h), source.size)
-    ink = np.asarray(source.crop(box).convert("L")) < 165
+    native = np.asarray(source.crop(box).convert("L"))
+    ink = native < 165
+    # A dashed borehole may have no continuous dark run underneath the label.
+    # Anchor its axis to the printed triangle and check support across several dashes.
+    hits = []
+    try:
+        import cv2
+    except ImportError:
+        templates = ()
+    else:
+        templates = _header_templates()
+    native_float = native.astype(np.float32)
+    for template in templates:
+        th, tw = template.shape
+        if th > native.shape[0] or tw > native.shape[1]:
+            continue
+        scores = cv2.matchTemplate(native_float, template, cv2.TM_CCOEFF_NORMED)
+        _, score, _, (ix,iy) = cv2.minMaxLoc(scores)
+        xx, yy = ix+tw//2, iy+th
+        below = ink[yy:min(len(ink), yy+3*h), max(0,xx-2):xx+3]
+        if (score >= .77 and abs(xx+box[0]-x) <= 1.65*h and len(below) >= h
+                and below.any(1).mean() >= .52):
+            hits.append((score, xx, yy, th))
+    if hits:
+        score, xx, yy, th = max(hits)
+        return Head(box[0]+xx,box[1]+yy,th,score,label)
     length = max(10, round(1.8*h))
     if ink.shape[0] <= length:
         return None
@@ -329,4 +361,38 @@ def match_headers(source, heads, labels, ocr):
         head = nearby_stem(source, label)
         if head and not any(abs(p.x-head.x) < .8*head.size and abs(p.y-head.y) < 3*head.size for p in heads):
             heads.append(head)
+    # Only reopen missing or unusually short IDs. A complete shorter well number
+    # is retained unless a longer local reading corroborates its suffix.
+    lengths = [len(p.label[0]) for p in heads if p.label and p.label[0].isdigit()]
+    typical = int(np.median(lengths)) if lengths else 0
+    for p in heads:
+        old = p.label[0] if p.label else None
+        if old and (not old.isdigit() or len(old) >= typical):
+            continue
+        taken = {q.label[0] for q in heads if q is not p and q.label and abs(q.x-p.x)<7*p.size
+                 and abs(q.y-p.y)<5*p.size}
+        h = p.size
+        box = clamp((p.x-5*h,p.y-10*h,p.x+5*h,p.y+1),source.size)
+        readings = {}
+        for psm in (11,6):
+            _, words = ocr.read(source,box,lang="eng",psm=psm,zoom=2)
+            possible = []
+            for entry in well_labels(words):
+                ident, upper, lower = entry
+                if ident in taken or (old and len(ident)<=len(old)):
+                    continue
+                dx, dy = abs(lower.cx-p.x)/h, (p.y-lower.box[3])/h
+                if upper.confidence >= 66 and lower.confidence >= 50 and dx <= 2.4 and -.35 <= dy <= 5:
+                    if old and not ident.endswith(old):
+                        # A single recognised interior digit needs agreement of two
+                        # block-segmentation modes on the full ID and the elevation.
+                        signature = (ident, lower.text.replace(",", "."))
+                        observations = readings.setdefault(signature, set())
+                        observations.add(psm)
+                        if len(old)>2 or old not in ident or len(observations)<2:
+                            continue
+                    possible.append((dx+.16*abs(dy-1.6), entry))
+            if possible:
+                p.label = min(possible,key=lambda v:v[0])[1]
+                break
     return sorted(heads, key=lambda p: (p.x, p.y))

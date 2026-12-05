@@ -289,13 +289,14 @@ async function scene(workbook, output) {
 }
 
 async function single(input, output, preview) {
-  const {request, labels, photo, seconds, ore_seconds} = JSON.parse(await fs.readFile(input, 'utf8'));
+  const {request, labels, photo, seconds, ore_seconds, reader} = JSON.parse(await fs.readFile(input, 'utf8'));
   const byInterval = new Map(labels.labels.map(item => [item.interval_id, item]));
   const parts = new Map(request.parts.map(item => [item.id, item]));
   const wb = Workbook.create();
   const sheet = wb.worksheets.add('Sheet1');
   const head = officialHeaders();
   const meta = ['ID фото','Исходный PDF','Страница','Объект PDF','Разрез','Часть','Линия','Найдено интервалов','Типов определено','Проверить границы','Вертикальный масштаб, м/px','Источник масштаба','Извлечение растра и проверка, с','OCR, с','Геометрия, разделение и калибровка без OCR, с','U-Net и трассировка, с','Подготовка фрагментов, с','Подготовка просмотра, с','Чтение Codex, с','Проверка ответов, с','Запись Excel, с','Сумма этапов, с','От старта до готового Excel с ожиданием, с','Чтение оруднения, с','Все интервалы оруднения, глубины от–до, м'];
+  if (reader) meta[meta.indexOf('Чтение Codex, с')] = `Чтение ${reader}, с`;
   head.push(...meta);
   const overflow = Math.max(layerLimit,...request.wells.map(w => w.intervals.length));
   for(let i=layerLimit+1;i<=overflow;i++) head.push(`Абсолютная отметка подошвы слоя ${i}`,`Описание слоя ${i}`);

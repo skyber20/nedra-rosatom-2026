@@ -25,7 +25,10 @@ def export(root, target, preview=None):
     cached = read_json(batch_record) if batch_record.exists() else {}
     detail_path = review / "full-height.json"
     detail_hash = sha256(detail_path) if detail_path.exists() else None
-    if (
+    live = bool(cached.get("provider"))
+    if live and (cached["request_sha256"] != photo["request_sha256"] or cached["labels_sha256"] != sha256(root / "labels.json")):
+        raise ValueError("Ответ сервиса относится к другой геометрии или был изменён")
+    if not live and (
         not (root / "labels.json").exists()
         or cached.get("answers_sha256") != sha256(review / "answers.txt")
         or cached.get("full_height_sha256") != detail_hash
@@ -47,7 +50,7 @@ def export(root, target, preview=None):
         write_json(ore_file, assays)
     for w in req["wells"]:
         w["ore"] = assays.get(w["id"], [])
-    profile["visual"] = float((review / "stop").read_text()) - float(
+    profile["visual"] = cached["seconds"] if live else float((review / "stop").read_text()) - float(
         (review / "start").read_text()
     )
     initial_reader = root / "initial-modifiers" / "times.json"
@@ -92,6 +95,7 @@ def export(root, target, preview=None):
                 request=req,
                 labels=labels,
                 photo=photo,
+                reader=cached.get("provider"),
                 seconds=table + markers,
                 ore_seconds=profile["ore"],
             ),
@@ -127,6 +131,7 @@ def export(root, target, preview=None):
                     request=req,
                     labels=labels,
                     photo=photo,
+                    reader=cached.get("provider"),
                     seconds=table + vals,
                     ore_seconds=profile["ore"],
                 ),

@@ -1,6 +1,7 @@
 """Версия develop от исходного чертежа до рабочих интервалов, Excel и 3D."""
 
 from contextlib import contextmanager
+from argparse import BooleanOptionalAction
 import json
 from math import ceil, isfinite
 import os
@@ -104,12 +105,17 @@ def _well_geometry(well, trace, part, scale, evidence):
     if water_depth is not None and not (0 <= water_depth and (printed_depth is None or water_depth <= printed_depth)):
         raise ValueError(f"{well_id}: проверьте напечатанную глубину уровня воды")
 
+    track_index = {tuple(c["point_in_source_px"]): c["track"] for c in trace["candidates"] if "track" in c}
+
     def endpoint(point_px, status):
         depth = None if vertical is None else (point_px[1] - collar[1]) * vertical
         elevation = None if collar_z is None or depth is None else collar_z - depth
         along = None if scale["horizontal"] is None else (point_px[0] - left) * scale["horizontal"]
-        return {"source_px": point_px, "depth_m": depth, "elevation_m": elevation,
-                "along_m": along, "status": status}
+        value = {"source_px": point_px, "depth_m": depth, "elevation_m": elevation,
+                 "along_m": along, "status": status}
+        if tuple(point_px) in track_index:
+            value["track"] = track_index[tuple(point_px)]
+        return value
 
     points = [(collar, "collar")]
     discarded_review = []
@@ -121,7 +127,7 @@ def _well_geometry(well, trace, part, scale, evidence):
                 abs((y-collar[1])*vertical-water_depth) <= max(.22, 3.5*vertical)):
             discarded_review.append(candidate)
             continue
-        if toe is not None and y >= toe[1]:
+        if y >= evidence.get("geometry_limit_y_px", bottom) or (toe is not None and y >= toe[1]):
             continue
         if any(abs(y - review) <= .25 for review in rejected_points):
             discarded_review.append(candidate)
@@ -179,7 +185,7 @@ def _interval_strips(strip, left, top, intervals, root, name, font):
     return {"image": name, "sha256": sha256(root / name), "source_boxes_px": boxes}
 
 
-def _well_panels(image, part, well, root):
+def _well_panels(image, part, well, root, tracks=None):
     """Preserve native pixels from inside each interval, both sides of the shaft."""
     from PIL import Image, ImageDraw, ImageFont
 
@@ -268,6 +274,9 @@ def _well_panels(image, part, well, root):
         name = f"panels/{stem}-{offset//batch_size+1:02d}.png"
         canvas.save(root / name)
         descriptor = {"image": name, "sha256": sha256(root / name), "interval_ids": [r["id"] for r in batch]}
+        if tracks is not None:
+            from .interval_crops import make_board
+            descriptor["adaptive"] = make_board(image,part,well,batch,tracks,root,name.replace(".png","-adaptive.png"))
         descriptor["interval_strips"] = _interval_strips(
             strip, left, top, batch, root, name.replace(".png", "-strips.png"), font
         )
@@ -336,6 +345,9 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
                               "source_bbox_px": part["source_bbox_px"], "image_origin_px": part["image_origin_px"],
                               "scale": _part_scale(section, number)}
                 request["parts"].append(descriptor)
+                from .interval_crops import load_tracks
+                tracks = load_tracks(traces,part) if part.get("trace_file") else None
+                axes = [(f"{descriptor['id']}:w{t['well_index']:03}", t["axis_in_part_px"]) for t in part["wells"]]
                 for trace in part["wells"]:
                     well = section["wells"][trace["well_index"]-1]
                     key = f"{descriptor['id']}:w{trace['well_index']:03}"
@@ -343,8 +355,7 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
                     if trace["well_id"] != well["id"] or (key in checked and evidence["number"] != well["id"]):
                         raise ValueError(f"{key}: номер скважины расходится с паспортом")
                     record = _well_geometry(well, trace, descriptor, descriptor["scale"], evidence)
-                    axes = [(f"{descriptor['id']}:w{t['well_index']:03}", t["axis_in_part_px"]) for t in part["wells"]]
-                    record["panels"] = _well_panels(image, dict(descriptor, sampling_axes=axes), record, root)
+                    record["panels"] = _well_panels(image, dict(descriptor, sampling_axes=axes), record, root, tracks)
                     request["wells"].append(record)
                     used.add(key)
     if set(checked) - used:
@@ -444,8 +455,21 @@ def refresh(args):
 
 def register_parser(parser):
     from .legend_vlm import label
+    from .trial import single
 
     stage = parser.add_subparsers(dest="develop_stage", required=True)
+    single_sheet = stage.add_parser("single", help="Из растра в XLSX с одним листом, ID фото и замерами")
+    single_sheet.add_argument("input", type=Path)
+    single_sheet.add_argument("output", type=Path)
+    single_sheet.add_argument("--series", type=int, choices=(1, 2, 3), required=True,
+                              help="Номер папки с печатной легендой входного чертежа")
+    single_sheet.add_argument("--page", type=int, default=1)
+    single_sheet.add_argument("--raster", type=int, default=1, help="Номер растра на странице PDF, начиная с 1")
+    single_sheet.add_argument("--threads", type=int, default=4)
+    single_sheet.add_argument("--workers", type=int, default=3)
+    single_sheet.add_argument("--env-file", type=Path)
+    single_sheet.add_argument("--run-dir", type=Path, help="Сохранить растры, трассы, ответы модели и замеры")
+    single_sheet.set_defaults(action=single)
     prepared = stage.add_parser("prepare", help="Нарезка, скважины, U-Net и материалы для VLM")
     prepared.add_argument("input", type=Path)
     prepared.add_argument("output", type=Path)
@@ -473,8 +497,10 @@ def register_parser(parser):
     labels.add_argument("output", type=Path)
     labels.add_argument("--endpoint", required=True, help="Явный базовый URL OpenAI-совместимого VLM, включая /v1")
     labels.add_argument("--model", required=True)
+    labels.add_argument("--visual-ids", action=BooleanOptionalAction,
+                        help="Responses API, ID-коллаж, вырезки по контактам и reasoning none. Автовыбор для Selectel DeepSeek")
     labels.add_argument("--timeout", type=int, default=180)
-    labels.add_argument("--workers", type=int, default=1, help="Число одновременных запросов к VLM")
+    labels.add_argument("--workers", type=int, help="Число одновременных запросов к VLM, для визуальных ID по умолчанию 3")
     labels.add_argument("--reasoning-effort", help="Режим рассуждений провайдера, например none")
     labels.set_defaults(action=label)
 

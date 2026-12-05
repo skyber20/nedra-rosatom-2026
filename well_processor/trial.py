@@ -16,7 +16,7 @@ LEGENDS = Path(__file__).with_name("develop_assets") / "legends"
 SERIES = {1: "folder1-page9", 2: "folder2-page24", 3: "folder3-page1"}
 
 
-def prepare(source, root, folder, page, raster, expected, threads):
+def prepare(source, root, folder, page, raster, expected, threads, *, live=False):
     from pypdf import PdfReader
     from .pipeline import process_upload
     from .contacts import trace_extraction
@@ -62,6 +62,12 @@ def prepare(source, root, folder, page, raster, expected, threads):
             read_well_marks=True,
         ),
     )
+    if is_pdf:
+        series_by_hash = {read_json(LEGENDS / (stem + ".json"))["source"]["source_sha256"]: n
+                          for n, stem in SERIES.items()}
+        original_hash = read_json(root / "extraction/manifest.json")["source"]["sha256"]
+        if original_hash in series_by_hash and folder != series_by_hash[original_hash]:
+            raise ValueError(f"Исходный PDF соответствует печатной легенде папки {series_by_hash[original_hash]}")
     phase(
         "contacts",
         lambda: trace_extraction(
@@ -83,7 +89,10 @@ def prepare(source, root, folder, page, raster, expected, threads):
             )
 
     phase("panels", panels)
-    phase("boards", lambda: boards(root / "request", root / "review"))
+    if live:
+        (root / "review").mkdir(exist_ok=True)
+    else:
+        phase("boards", lambda: boards(root / "request", root / "review"))
     write_json(
         root / "source.json",
         {
@@ -97,6 +106,41 @@ def prepare(source, root, folder, page, raster, expected, threads):
             "request_sha256": sha256(root / "request/request.json"),
         },
     )
+
+
+def live_workbook(source, root, target, folder, page, raster, expected, threads, config, workers=3):
+    """Run the same observed raster-to-single-sheet path on a PDF member or a standalone image."""
+    from .trial_export import export
+    from .visual_reader import label_request
+
+    if not (root / "source.json").exists():
+        prepare(source, root, folder, page, raster, expected, threads, live=True)
+    else:
+        metadata = read_json(root / "source.json")
+        original = read_json(root / "extraction/manifest.json")["source"]
+        if (metadata["folder"], metadata["page"], metadata["object_index"]) != (folder, page, raster):
+            raise ValueError("Каталог прогона относится к другому растру или серии")
+        if sha256(source) != original["sha256"] or (expected and metadata["sha256"] != expected):
+            raise ValueError("Исходный файл изменился")
+    if not (root / "labels.json").exists():
+        label_request(root / "request", root / "labels.json", config, workers=workers, audit=root / "review")
+    elif read_json(root / "review/batches.json").get("provider") != config["VLM_MODEL"]:
+        raise ValueError("Имеющиеся ответы относятся к другому визуальному читателю")
+    return export(root, target)
+
+
+def single(args):
+    from .visual_reader import load_config
+
+    if args.output.exists():
+        raise FileExistsError(args.output)
+    config = load_config(args.env_file)
+    if args.run_dir is not None:
+        return live_workbook(args.input, args.run_dir, args.output, args.series, args.page,
+                             args.raster, None, args.threads, config, args.workers)
+    with TemporaryDirectory() as work:
+        return live_workbook(args.input, Path(work), args.output, args.series, args.page,
+                             args.raster, None, args.threads, config, args.workers)
 
 
 def match_token(token, folder):

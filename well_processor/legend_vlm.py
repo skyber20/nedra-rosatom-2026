@@ -173,8 +173,23 @@ def _review_internal_lines(root, request, rows):
 
 
 def label(args, *, chat=None):
-    chat = _chat if chat is None else chat
     endpoint = urlsplit(args.endpoint)
+    mode = getattr(args, "visual_ids", None)
+    effort = getattr(args, "reasoning_effort", None)
+    if mode is None and chat is None and endpoint.hostname == "api.tf.selcloud.ru" and effort in (None, "none"):
+        from .legend_reference import SERIES_CATALOGS
+        portal = read_json(args.request / "request.json")["legend"]
+        catalog = SERIES_CATALOGS.get((portal.get("source_sha256"), portal.get("page")))
+        mode = (args.model.replace(".", "-") == "deepseek-v4-1-flash-1017" and catalog is not None
+                and portal.get("swatches", {}).get("sha256") == read_json(catalog)["swatches"]["sha256"])
+    if mode:
+        if effort not in (None, "none"):
+            raise ValueError("Для визуальных ID используется reasoning none")
+        from .visual_reader import label_request
+        workers = getattr(args, "workers", None)
+        return label_request(args.request,args.output,{"VLM_BASE_URL":args.endpoint,"VLM_MODEL":args.model,
+                            "VLM_API_KEY":os.environ["VLM_API_KEY"]},workers=3 if workers is None else workers,timeout=args.timeout)
+    chat = _chat if chat is None else chat
     if endpoint.scheme not in ("http", "https") or not endpoint.hostname or endpoint.query or endpoint.fragment:
         raise ValueError("Укажите базовый HTTP(S) URL VLM, обычно с /v1")
     if args.timeout <= 0:
@@ -185,7 +200,6 @@ def label(args, *, chat=None):
     request = read_json(path)
     portal = request["legend"]
     key = os.environ.get("VLM_API_KEY")
-    effort = getattr(args, "reasoning_effort", None)
     legend, swatch = request_reference(args.request, portal)
     reference_images = []
     reference_hint = ""
@@ -253,7 +267,9 @@ def label(args, *, chat=None):
         return rows
 
     jobs = [(well, batch) for well in request["wells"] for batch in well["panels"]["batches"]]
-    workers = getattr(args, "workers", 1)
+    workers = getattr(args, "workers", None)
+    if workers is None:
+        workers = 1
     if workers < 1:
         raise ValueError("Число параллельных батчей должно быть положительным")
     if workers == 1 or len(jobs) < 2:
