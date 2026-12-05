@@ -17,10 +17,10 @@ class VisionClient:
         self.http = http
         self.settings = settings
         self.catalog = catalog
-        self.legend_part = self._image_part(legend)
+        self.legend_part = self.image_part(legend)
         self.schema = SheetExtraction.model_json_schema()
 
-    def _image_part(self, image: Raster) -> dict:
+    def image_part(self, image: Raster) -> dict:
         url = {"url": image.data_url()}
         if self.settings.image_detail:
             url["detail"] = self.settings.image_detail
@@ -29,21 +29,25 @@ class VisionClient:
     def request(self, image: Raster) -> httpx.Response:
         mode = self.settings.response_mode
         text = task_text(image.width, image.height, self.catalog, inline_schema=mode != "json_schema")
-        payload = {
-            "model": self.settings.model,
-            "messages": [
-                {"role": "system", "content": INSTRUCTIONS},
-                {"role": "user", "content": [
-                    {"type": "text", "text": text}, self._image_part(image), self.legend_part,
-                ]},
-            ],
-        }
+        messages = [
+            {"role": "system", "content": INSTRUCTIONS},
+            {"role": "user", "content": [
+                {"type": "text", "text": text}, self.image_part(image), self.legend_part,
+            ]},
+        ]
+        response_format = None
         if mode == "json_schema":
-            payload["response_format"] = {"type": mode, "json_schema": {
+            response_format = {"type": mode, "json_schema": {
                 "name": "sheet_extraction", "strict": True, "schema": self.schema,
             }}
         elif mode == "json_object":
-            payload["response_format"] = {"type": mode}
+            response_format = {"type": mode}
+        return self.complete(messages, response_format)
+
+    def complete(self, messages: list[dict], response_format: dict | None = None) -> httpx.Response:
+        payload = {"model": self.settings.model, "messages": messages}
+        if response_format is not None:
+            payload["response_format"] = response_format
         if self.settings.max_output_tokens is not None:
             payload[self.settings.token_limit_field] = self.settings.max_output_tokens
         if self.settings.temperature is not None:

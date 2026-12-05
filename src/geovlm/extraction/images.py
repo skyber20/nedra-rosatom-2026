@@ -42,7 +42,8 @@ class Raster:
                 "sha256": hashlib.sha256(self.data).hexdigest()}
 
 
-def _raster(data: bytes) -> Raster:
+def raster_from_bytes(data: bytes) -> Raster:
+    """Return one upright raster, compositing transparent pixels on white paper."""
     with Image.open(io.BytesIO(data)) as original:
         if getattr(original, "n_frames", 1) != 1:
             raise ValueError("Ожидается один кадр в растровом файле")
@@ -130,7 +131,7 @@ class ImageSources:
 
     def read(self, source: Source) -> Raster:
         if source.page is None:
-            return _raster(source.path.read_bytes())
+            return raster_from_bytes(source.path.read_bytes())
         if source.image is None:
             raise ValueError("На странице нет встроенного растра. Передайте растровый экспорт страницы")
         page = self.pdf(source.path).pages[source.page - 1]
@@ -149,5 +150,5 @@ class ImageSources:
                 )
                 if (obj.get("/Filter") == "/DCTDecode" and direct_color and
                         not any(k in obj for k in ("/Decode", "/SMask", "/Mask"))):
-                    return _raster(obj.get_data())
-        return _raster(page.images[key].data)
+                    return raster_from_bytes(obj.get_data())
+        return raster_from_bytes(page.images[key].data)
