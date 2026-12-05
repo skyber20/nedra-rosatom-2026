@@ -19,7 +19,7 @@ MODEL = 'deepseek-v4.1-flash-1017'
 DISABLE_REASONING = 'none'
 
 
-def load_pairs(directory, pair_count=2):
+def load_registration(directory):
     frozen = directory/'ground-truth.json'
     data = frozen.read_bytes()
     expected = (directory/'ground-truth.sha256').read_text().split()[0]
@@ -29,6 +29,11 @@ def load_pairs(directory, pair_count=2):
     prompt = Path(__file__).with_name('prompt.txt').read_text().strip()
     if sha256(prompt.encode()).hexdigest() != truth['prompt_sha256']:
         raise ValueError('Prompt differs from the frozen prompt')
+    return truth, prompt
+
+
+def load_pairs(directory, pair_count=2):
+    truth, prompt = load_registration(directory)
     assets = {}
     for name, metadata in truth['assets'].items():
         raw = (directory/name).read_bytes()
@@ -104,7 +109,8 @@ def record_pair(client, directory, pair, prompt, reference, target):
             except ValueError as exc:
                 record['error'] = str(exc)
             else:
-                record.update(answer=value, correct=value['match'] == pair['expected'])
+                expected = pair['expected']
+                record.update(answer=value, correct=None if expected is None else value['match'] == expected)
         else:
             record['error'] = body.get('error', body.get('detail', raw))
     (directory/f'response-{tag}.txt').write_text(raw)
