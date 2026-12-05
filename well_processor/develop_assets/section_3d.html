@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Геологический разрез · 3D</title>
+<style>
+  :root{font:15px system-ui,sans-serif;color:#202d34;background:#f4f6f6;color-scheme:light}
+  *{box-sizing:border-box}body{margin:0}.bar{background:#fff;border-bottom:1px solid #d7dedf;padding:19px 3vw}
+  h1{font-size:22px;margin:0 0 10px}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  label{display:flex;align-items:center;gap:7px;color:#394b50}select,a.file{font:inherit;min-height:36px;padding:6px 9px}
+  select{max-width: min(350px,75vw);border:1px solid #b9c8c6;border-radius:5px;background:white;color:#202d34}
+  a.file{color:#fff;background:#195e58;text-decoration:none;border-radius:5px}a.file:hover{background:#124640}
+  main{padding:18px 3vw;display:grid;grid-template-columns:minmax(0,2.4fr) minmax(280px,1fr);gap:16px}
+  section,aside{background:#fff;border:1px solid #d7dedf;border-radius:8px;overflow:hidden}
+  #plot{height:clamp(460px,75vh,1000px)}#note,#detail{padding:12px 14px;border-top:1px solid #d7dedf;line-height:1.45}
+  #note{color:#52646b}.list{height:clamp(320px,63vh,860px);overflow:auto}
+  h2{font-size:16px;margin:0;padding:13px 14px;border-bottom:1px solid #d7dedf}
+  button{font:inherit;color:inherit;cursor:pointer}.record{text-align:left;display:grid;width:100%;grid-template-columns:8px 1fr;gap:10px;
+    background:#fff;border:0;border-bottom:1px solid #e4ebea;padding:8px 12px}.record:hover,.record.selected{background:#eaf3f1}
+  .key{width:7px;border-radius:2px;min-height:28px}.small{display:block;color:#52646b;font-size:12px;line-height:1.35}
+  .side-title{display:flex;justify-content:space-between;align-items:center}.side-title span{font-size:13px;color:#52646b}
+  @media(max-width:840px){main{grid-template-columns:1fr}#plot{height:60vh}.list{height:41vh}}
+</style>
+__NEDRA_PLOTLY__
+</head>
+<body>
+<header class="bar">
+  <h1>Геологический разрез · 3D</h1>
+  <div class="controls">
+    <label>Часть <select id="part"></select></label>
+    <label>Скважина <select id="well"></select></label>
+    <a class="file" id="workbook" download>Открыть Excel</a>
+  </div>
+</header>
+<main>
+  <section aria-label="Интерактивная модель разреза">
+    <div id="plot"></div>
+    <div id="note"></div>
+  </section>
+  <aside>
+    <h2 class="side-title">Интервалы <span id="count"></span></h2>
+    <div class="list" id="list"></div>
+    <div id="detail" aria-live="polite">Выберите интервал на сцене или в списке.</div>
+  </aside>
+</main>
+<script type="application/json" id="scene">__NEDRA_SCENE__</script>
+<script>
+"use strict";
+const scene = JSON.parse(document.getElementById("scene").textContent);
+const $ = (id) => document.getElementById(id);
+$("workbook").href = scene.workbook_link;
+$("workbook").title = scene.workbook_name;
+const palette = ["#0f766e","#bb6a26","#326ca0","#98579d","#a55348","#6b7930","#a34272","#356962",
+  "#82432b","#345eb1","#a08828","#347c86","#835f37","#5a57a0","#537753","#ac5143"];
+const colors = new Map(scene.legend.map(({id}, n) => [id, palette[n % palette.length]]));
+const color = (item) => colors.get(item.code) || "#89959e";
+const fmt = (v) => typeof v === "number" ? v.toLocaleString("ru-RU", {maximumFractionDigits:2}) : "—";
+const escapeHTML = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => (
+  {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]
+));
+const add = (list, value, text) => list.add(new Option(text, value));
+for (const part of scene.parts) add($("part"), part.id,
+  `Разрез ${part.section.replace("section-", "")}${part.line ? " · " + part.line : ""} · часть ${part.part}`);
+let selected = null;
+let activeIntervals = [];
+let drawSequence = 0;
+
+function choose(id, bringIntoView) {
+  const match = activeIntervals.find((i) => i.id === id);
+  if (!match) return;
+  selected = match.id;
+  for (const button of $("list").children) {
+    button.classList.toggle("selected", button.dataset.id === id);
+    if (bringIntoView && button.dataset.id === id) button.scrollIntoView({block:"nearest"});
+  }
+  $("detail").replaceChildren();
+  const title = document.createElement("strong");
+  title.textContent = match.name;
+  const details = document.createElement("span");
+  details.className = "small";
+  details.textContent = `${match.status} · ${match.evidence} · Excel, «Интервалы», строка ${match.row}`;
+  $("detail").append(title, details);
+}
+
+async function draw() {
+  const revision = ++drawSequence;
+  const part = scene.parts.find(({id}) => id === $("part").value);
+  if (!part) {
+    $("plot").textContent = "В книге нет разрезов.";
+    return;
+  }
+  const activeWells = part.wells.filter((w) => !$("well").value || w.id === $("well").value);
+  activeIntervals = [];
+  $("list").replaceChildren();
+  $("detail").textContent = "Выберите интервал на сцене или в списке.";
+  const traces = [];
+  const picks = {x:[],y:[],z:[],text:[],customdata:[],sizes:[],color:[]};
+  const units = part.metres ? "м" : "px";
+  for (const w of activeWells) {
+    for (const i of w.intervals) {
+      activeIntervals.push(i);
+      const x = part.metres ? [i.s1, i.s2] : [i.x1 - part.x0, i.x2 - part.x0];
+      const z = part.metres ? [i.z1, i.z2] : [part.y0 - i.y1, part.y0 - i.y2];
+      const title = (w.number || w.id) + " · слой " + i.order + " · " + i.name;
+      const values = typeof i.d1 === "number" && typeof i.d2 === "number"
+        ? `Глубина ${fmt(i.d1)}–${fmt(i.d2)} м`
+        : `Y ${fmt(i.y1)}–${fmt(i.y2)} px`;
+      const text = escapeHTML(title) + "<br>" + escapeHTML(values);
+      traces.push({type:"scatter3d",mode:"lines",x,y:[0,0],z,line:{color:color(i),width:9},
+        text:[text,text],customdata:[i.id,i.id],hovertemplate:"%{text}<extra></extra>",showlegend:false});
+      picks.x.push((x[0]+x[1])/2);picks.y.push(0);picks.z.push((z[0]+z[1])/2);
+      picks.text.push(text);picks.customdata.push(i.id);picks.sizes.push(i.id === selected ? 9 : 4);picks.color.push(color(i));
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "record";
+      button.dataset.id = i.id;
+      const swatch = document.createElement("span");
+      swatch.className = "key";
+      swatch.style.backgroundColor = color(i);
+      const desc = document.createElement("span");
+      desc.textContent = title;
+      const small = document.createElement("span");
+      small.className = "small";
+      small.textContent = values + (i.status === "Проверить границу" ? " · проверить границу" : "");
+      desc.append(small);
+      button.append(swatch, desc);
+      button.addEventListener("click", () => {
+        choose(i.id, false);
+        const index = $("plot").data?.findIndex(({name}) => name === "Интервалы") ?? -1;
+        if (index >= 0) Plotly.restyle($("plot"), {"marker.size":[picks.customdata.map((id) => id === selected ? 9 : 4)]},[index]);
+      });
+      $("list").append(button);
+    }
+  }
+  if (picks.x.length) traces.push({
+    type:"scatter3d",mode:"markers",name:"Интервалы",x:picks.x,y:picks.y,z:picks.z,text:picks.text,
+    customdata:picks.customdata,marker:{size:picks.sizes,color:picks.color,line:{width:1,color:"#fff"}},
+    hovertemplate:"%{text}<extra></extra>",showlegend:false,
+  });
+  traces.push({
+    type:"scatter3d",mode:"markers+text",name:"Устья",x:activeWells.map((w) => part.metres ? w.along : w.x-part.x0),
+    y:activeWells.map(() => 0),z:activeWells.map((w) => part.metres ? w.z : part.y0-w.y),
+    text:activeWells.map((w) => escapeHTML(w.number || "Без номера")),textposition:"top center",
+    textfont:{size:12,color:"#203139"},marker:{size:4,color:"#203139"},hovertemplate:"Скважина %{text}<extra></extra>",
+  });
+  if (part.metres) {
+    const wet = activeWells.filter((w) => typeof w.water === "number");
+    if (wet.length) traces.push({type:"scatter3d",mode:"markers",name:"Уровень воды",
+      x:wet.map((w) => w.along),y:wet.map(() => 0),z:wet.map((w) => w.water),
+      marker:{size:5,color:"#157bb5",symbol:"diamond"},hovertemplate:"Уровень воды %{z:.2f} м<extra></extra>"});
+  }
+  $("count").textContent = activeIntervals.length;
+  const along = activeWells.map((w) => part.metres ? w.along : w.x-part.x0);
+  const margin = along.length > 1 ? (Math.max(...along)-Math.min(...along)) / 35 : 5;
+  const explanation = `Лист ${part.page}, ${part.id}. X отсчитывается от края части. Скважины лежат в плоскости разреза Y = 0.`;
+  $("note").textContent = part.metres ? explanation : explanation + " Координаты сцены в пикселях исходника.";
+  if (!globalThis.Plotly) {
+    $("plot").textContent = "Для открытия сцены требуется Plotly.";
+    return;
+  }
+  const visibleRatio = $("plot").clientWidth / $("plot").clientHeight;
+  const view = await Plotly.react($("plot"),traces,{
+    margin:{l:0,r:0,b:0,t:5},paper_bgcolor:"#fff",showlegend:true,legend:{orientation:"h",x:.02,y:.01},
+    scene:{xaxis:{title:{text:`Вдоль разреза, ${units}`},gridcolor:"#d9e4e4"},
+      yaxis:{title:{text:"Плоскость разреза"},range:[-Math.max(1,margin), Math.max(1,margin)],showticklabels:false},
+      zaxis:{title:{text:part.metres ? "Абсолютная отметка, м" : "−Y от верха части, px"},gridcolor:"#d9e4e4"},
+      aspectmode:"manual",aspectratio:{x:Math.min(2.4, 1.6*visibleRatio),y:.5,z:1},
+      camera:{eye:{x:.15,y:-2.35,z:.34},projection:{type:"orthographic"}}},
+    uirevision:part.id,
+  },{responsive:true,displaylogo:false,scrollZoom:true});
+  if (revision !== drawSequence) return;
+  view.removeAllListeners("plotly_click");
+  view.on("plotly_click", ({points}) => {
+    const id = points[0]?.customdata;
+    if (!id) return;
+    choose(id, true);
+    const index = view.data.findIndex(({name}) => name === "Интервалы");
+    if (index >= 0) Plotly.restyle(view, {"marker.size":[picks.customdata.map((key) => key === id ? 9 : 4)]},[index]);
+  });
+}
+
+function changePart() {
+  const part = scene.parts.find(({id}) => id === $("part").value);
+  $("well").replaceChildren(new Option("Все скважины",""));
+  for (const w of part?.wells || []) add($("well"),w.id,w.number || w.id);
+  selected = null;
+  draw();
+}
+$("part").addEventListener("change",changePart);
+$("well").addEventListener("change",() => {selected=null;draw()});
+changePart();
+</script>
+</body>
+</html>

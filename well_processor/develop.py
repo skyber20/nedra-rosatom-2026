@@ -1,0 +1,389 @@
+"""Версия develop от исходного чертежа до рабочих интервалов, Excel и 3D."""
+
+from contextlib import contextmanager
+import json
+from math import ceil, isfinite
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+from .records import read_json, sha256, write_json
+
+
+ASSETS = Path(__file__).with_name("develop_assets")
+REQUEST_SCHEMA = "nedra/develop-request-v1"
+WELL_EVIDENCE_SCHEMA = "nedra/reviewed-wells-v1"
+
+
+@contextmanager
+def new_directory(destination):
+    """Publish an entire stage only after all its files have been written."""
+    if destination.exists():
+        raise FileExistsError(f"Каталог уже существует: {destination}")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as staging:
+        folder = Path(staging) / "result"
+        folder.mkdir()
+        yield folder
+        folder.rename(destination)
+
+
+def _part_scale(section, number):
+    from .calibration import _vertical_rate
+
+    data = section["pixel_scale"]
+    values = data["metres_per_pixel"]
+    methods = data["sources"]
+    marks = next((group["marks"] for group in data["elevation_marks_in_source"]
+                  if group["part"] == number), [])
+    h, v = values["horizontal"], values["vertical"]
+    hm, vm = methods["horizontal"], methods["vertical"]
+    denominators = section["scale_denominators"]
+    if denominators["horizontal"] == 1 and hm != "scale_bar":
+        h, hm = None, None
+    rate, conflict = _vertical_rate(marks)
+    if rate is not None:
+        v, vm = rate, "part_elevation_lines"
+    elif len(section["parts"]) > 1 or conflict:
+        v, vm = None, None
+    if denominators["vertical"] == 1 and vm not in {"elevation_marks", "part_elevation_lines"}:
+        v, vm = None, None
+    return {"horizontal": h, "vertical": v, "horizontal_source": hm, "vertical_source": vm,
+            "elevation_marks": marks, "warnings": data["warnings"]}
+
+
+def _reviewed_wells(path, source):
+    if path is None:
+        return {}
+    data = read_json(path)
+    if (data.get("schema") != WELL_EVIDENCE_SCHEMA or data.get("source_sha256") != source["sha256"]
+            or data.get("page") != source["page"]):
+        raise ValueError("Паспорт ручных наблюдений должен относиться к этому файлу и странице")
+    return data["wells"]
+
+
+def _well_geometry(well, trace, part, scale, evidence):
+    from experiments.well_contacts.extract import axis_x
+
+    well_id = f"{part['id']}:w{trace['well_index']:03}"
+    collar = well["mouth_px"]
+    left, top, right, bottom = part["source_bbox_px"]
+    toe = evidence.get("toe_px")
+    printed_depth = evidence.get("printed_depth_m")
+    water_depth = evidence.get("water_depth_m")
+    water_depth = None if water_depth is None else float(water_depth)
+    rejected_points = evidence.get("excluded_contacts_y_px", [])
+    collar_z = well["printed_collar_elevation_m"]
+    vertical, vertical_source = scale["vertical"], scale["vertical_source"]
+    if evidence:
+        reference = evidence["collar_px"]
+        if max(abs(a - b) for a, b in zip(reference, collar, strict=True)) > 6:
+            raise ValueError(f"{well_id}: ручное наблюдение относится к другому устью")
+    if toe is not None:
+        if not (left <= toe[0] < right and collar[1] < toe[1] < bottom):
+            raise ValueError(f"{well_id}: забой вне своей части или выше устья")
+        if printed_depth is not None:
+            if not isfinite(printed_depth) or printed_depth <= 0:
+                raise ValueError(f"{well_id}: неположительная вертикальная глубина")
+            reviewed = printed_depth / (toe[1] - collar[1])
+            if vertical is not None and abs(reviewed / vertical - 1) > .08:
+                vertical, vertical_source = None, "conflicting_vertical_references"
+            elif vertical_source != "part_elevation_lines":
+                vertical, vertical_source = reviewed, "printed_depth_and_reviewed_toe"
+    ore = evidence.get("ore", [])
+    if any(not (0 <= hit["from_m"] < hit["to_m"] and hit["grade_pct"] >= .01
+                and (printed_depth is None or hit["to_m"] <= printed_depth)) for hit in ore):
+        raise ValueError(f"{well_id}: проверьте глубины и порог 0.01% в наблюдениях оруднения")
+    if water_depth is not None and not (0 <= water_depth and (printed_depth is None or water_depth <= printed_depth)):
+        raise ValueError(f"{well_id}: проверьте напечатанную глубину уровня воды")
+
+    def endpoint(point_px, status):
+        depth = None if vertical is None else (point_px[1] - collar[1]) * vertical
+        elevation = None if collar_z is None or depth is None else collar_z - depth
+        along = None if scale["horizontal"] is None else (point_px[0] - left) * scale["horizontal"]
+        return {"source_px": point_px, "depth_m": depth, "elevation_m": elevation,
+                "along_m": along, "status": status}
+
+    points = [(collar, "collar")]
+    discarded_review = []
+    for candidate in sorted(trace["candidates"], key=lambda item: item["point_in_source_px"][1]):
+        x, y = candidate["point_in_source_px"]
+        if not (left <= x < right and points[-1][0][1] < y < bottom):
+            continue
+        if toe is not None and y >= toe[1]:
+            continue
+        if any(abs(y - review) <= .25 for review in rejected_points):
+            discarded_review.append(candidate)
+            continue
+        points.append(([x, y], candidate["position_status"]))
+    if toe is not None:
+        points.append((toe, "reviewed_toe"))
+
+    intervals = []
+    for i, ((a, a_status), (b, b_status)) in enumerate(zip(points, points[1:]), 1):
+        middle_y = (a[1] + b[1]) / 2
+        middle_x = float(axis_x(trace["axis_in_part_px"], middle_y - top)) + left
+        intervals.append({"id": f"{well_id}:i{i:02}", "well_key": well_id, "part_id": part["id"],
+                          "order": i, "top": endpoint(a, a_status), "bottom": endpoint(b, b_status),
+                          "texture_center_px": [middle_x, middle_y]})
+    water_z = None if collar_z is None or water_depth is None else collar_z - water_depth
+    return {"id": well_id, "number": str(well["id"] or ""), "part_id": part["id"],
+            "collar": endpoint(collar, "collar"), "collar_check": well["collar_check"],
+            "toe": endpoint(toe, "reviewed_toe") if toe is not None else None,
+            "printed_depth_m": printed_depth, "water_m": water_z, "water_depth_m": water_depth,
+            "vertical_metres_per_pixel": vertical, "vertical_source": vertical_source,
+            "ore": ore, "reviewed": bool(evidence), "intervals": intervals,
+            "excluded_contacts": discarded_review, "trace_review_count": len(trace["review"])}
+
+
+def _well_panels(image, part, well, root):
+    """Preserve native pixels from inside each interval, both sides of the shaft."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    a, b, c, d = part["source_bbox_px"]
+    ox, oy = part["image_origin_px"]
+    left = max(a, round(well["collar"]["source_px"][0])-144)
+    right = min(c, left+288)
+    top = max(b, int(well["collar"]["source_px"][1])-70)
+    extent = (well["toe"] or (well["intervals"][-1]["bottom"] if well["intervals"] else well["collar"]))
+    bottom = min(d, ceil(extent["source_px"][1])+28)
+    strip = image.crop((left-a+ox, top-b+oy, right-a+ox, bottom-b+oy))
+    panel = Image.new("RGB", (strip.width+90, strip.height+28), "white")
+    panel.paste(strip, (0, 28))
+    draw = ImageDraw.Draw(panel)
+    font = ImageFont.load_default(size=15)
+    draw.text((6, 5), f"Well {well['number'] or well['id']} / native context", fill="#223237", font=font)
+    for row in well["intervals"]:
+        x, y = row["texture_center_px"]
+        y_at = y - top + 28
+        draw.line((min(strip.width, x-left+12), y_at, strip.width+12, y_at), fill="#af1c60", width=1)
+        draw.text((strip.width+18, y_at-7), f"i{row['order']:02d}", fill="#68103d", font=font)
+    stem = well["id"].replace(":", "-")
+    context_name = f"panels/{stem}-context.png"
+    panel.save(root / context_name)
+    batches = []
+    for offset in range(0, len(well["intervals"]), 16):
+        batch = well["intervals"][offset:offset+16]
+        canvas = Image.new("RGB", (572, 32 + 86*len(batch)), "#f3f6f7")
+        draw = ImageDraw.Draw(canvas)
+        draw.text((12, 7), f"Well {well['number'] or stem}   LEFT  /  RIGHT", fill="#223237", font=font)
+        for i, interval in enumerate(batch):
+            x, y = interval["texture_center_px"]
+            row_y = i*86 + 32
+            draw.text((10, row_y+12), f"i{interval['order']:02d}", fill="#36515a", font=font)
+            draw.text((10, row_y+35), f"y={y:.1f}", fill="#36515a", font=font)
+            y1 = max(b, ceil(interval["top"]["source_px"][1]+1), round(y)-28)
+            y2 = min(d, ceil(interval["bottom"]["source_px"][1]-1), round(y)+29)
+            boxes = []
+            for j, (x1, x2) in enumerate(((round(x)-126, round(x)-12), (round(x)+12, round(x)+126))):
+                x1, x2 = max(a, x1), min(c, x2)
+                if x2 <= x1 or y2 <= y1:
+                    continue
+                boxes.append([x1, y1, x2, y2])
+                patch = image.crop((x1-a+ox, y1-b+oy, x2-a+ox, y2-b+oy))
+                factor = min(2, 72 / patch.height)
+                if factor > 1:
+                    patch = patch.resize((round(patch.width*factor), round(patch.height*factor)),
+                                         Image.Resampling.NEAREST)
+                canvas.paste(patch, (89+j*240, row_y+4))
+            interval["texture_source_boxes_px"] = boxes
+        name = f"panels/{stem}-{offset//16+1:02d}.png"
+        canvas.save(root / name)
+        batches.append({"image": name, "sha256": sha256(root / name), "interval_ids": [r["id"] for r in batch]})
+    return {"context": context_name, "context_sha256": sha256(root / context_name), "batches": batches}
+
+
+def prepare_request(extraction, traces, root, legend, legend_page, well_evidence=None):
+    """Prepare geometry and raster evidence bound to the exact inference run."""
+    from PIL import Image
+
+    from .source import load_source
+
+    manifest = extraction / "manifest.json"
+    contacts = traces / "contacts.json"
+    meta, found = read_json(manifest), read_json(contacts)
+    if found["input_manifest_sha256"] != sha256(manifest):
+        raise ValueError("Трассы рассчитаны для другого паспорта нарезки")
+    original = meta["source"]
+    checked = _reviewed_wells(well_evidence, original)
+    with tempfile.TemporaryDirectory() as directory:
+        sheet = load_source(legend, legend_page, Path(directory))
+        with sheet.image:
+            sheet.image.thumbnail((3600, 3600), Image.Resampling.LANCZOS)
+            sheet.image.save(root / "legend.png")
+    request = {"schema": REQUEST_SCHEMA, "source": {k: original[k] for k in ("filename", "page", "sha256")},
+               "manifest_sha256": sha256(manifest), "contacts_sha256": sha256(contacts),
+               "checkpoint_sha256": found["checkpoint_sha256"], "settings": found["settings"],
+               "legend": {"file": legend.name, "page": legend_page, "source_sha256": sha256(legend),
+                          "image": "legend.png", "sha256": sha256(root / "legend.png")},
+               "well_evidence_sha256": sha256(well_evidence) if well_evidence else None,
+               "parts": [], "wells": [], "unresolved_wells": []}
+    (root / "panels").mkdir()
+    used = set()
+    for section, traced in zip(meta["sections"], found["sections"], strict=True):
+        file = extraction / section["image"]
+        if traced["id"] != section["id"] or traced["image_sha256"] != sha256(file):
+            raise ValueError(f"Трассы или PNG не соответствуют {section['id']}")
+        request["unresolved_wells"].extend(
+            dict(item, section_id=section["id"]) for item in traced["unresolved_wells"]
+        )
+        with Image.open(file) as image:
+            for geometry, part in zip(section["parts"], traced["parts"], strict=True):
+                number = part["part"]
+                if any(geometry[key] != part[key] for key in ("source_bbox_px", "image_origin_px")):
+                    raise ValueError(f"{section['id']}: координаты части изменились")
+                descriptor = {"id": f"{section['id']}:p{number}", "section_id": section["id"],
+                              "line": section["line"], "source_id": section["source_id"],
+                              "page": section["source_page"], "part": number,
+                              "source_bbox_px": part["source_bbox_px"], "image_origin_px": part["image_origin_px"],
+                              "scale": _part_scale(section, number)}
+                request["parts"].append(descriptor)
+                for trace in part["wells"]:
+                    well = section["wells"][trace["well_index"]-1]
+                    key = f"{descriptor['id']}:w{trace['well_index']:03}"
+                    evidence = checked.get(key, {})
+                    if trace["well_id"] != well["id"] or (evidence and evidence["number"] != well["id"]):
+                        raise ValueError(f"{key}: номер скважины расходится с паспортом")
+                    record = _well_geometry(well, trace, descriptor, descriptor["scale"], evidence)
+                    record["panels"] = _well_panels(image, descriptor, record, root)
+                    request["wells"].append(record)
+                    used.add(key)
+    if set(checked) - used:
+        raise ValueError(f"Нет скважин из ручных наблюдений: {', '.join(sorted(set(checked)-used))}")
+    write_json(root / "request.json", request)
+    return request
+
+
+def prepare(args):
+    from .pipeline import process_upload
+    from .contacts import trace_extraction
+
+    with new_directory(args.output) as root:
+        process_upload(args.input, root / "extraction", page=args.page, include_wells=False)
+        traces = trace_extraction(root / "extraction", root / "traces", args.checkpoint,
+                                  threshold=args.threshold, threads=args.threads)
+        traces["input_directory"] = str((args.output / "extraction").resolve())
+        write_json(root / "traces" / "contacts.json", traces)
+        (root / "vlm").mkdir()
+        prepare_request(root / "extraction", root / "traces", root / "vlm",
+                        args.legend or args.input, args.legend_page, args.well_evidence)
+    print(f"Материалы VLM  {args.output / 'vlm' / 'request.json'}")
+
+
+def request_from_saved(args):
+    with new_directory(args.output) as root:
+        prepare_request(args.extraction, args.traces, root, args.legend, args.legend_page, args.well_evidence)
+    print(f"Материалы VLM  {args.output / 'request.json'}")
+
+
+def _node(args, arguments):
+    modules = args.artifact_modules or os.environ.get("NEDRA_ARTIFACT_MODULES")
+    node = args.node or os.environ.get("NEDRA_NODE") or "node"
+    if not modules:
+        cache = (Path.home() / ".cache" / "codex-runtimes" / "codex-primary-runtime"
+                 / "dependencies" / "node")
+        if (cache / "node_modules" / "@oai" / "artifact-tool").exists():
+            modules = cache / "node_modules"
+            node = args.node or os.environ.get("NEDRA_NODE") or str(cache / "bin" / "node")
+    if not modules:
+        raise ValueError("Укажите каталог node_modules с @oai/artifact-tool через --artifact-modules")
+    with tempfile.TemporaryDirectory() as directory:
+        staging = Path(directory)
+        (staging / "node_modules").symlink_to(Path(modules).resolve(), target_is_directory=True)
+        shutil.copyfile(ASSETS / "workbook.mjs", staging / "workbook.mjs")
+        subprocess.run([node, str(staging / "workbook.mjs"), *map(str, arguments)], check=True)
+
+
+def export(args):
+    from .legend_vlm import validate_result
+
+    request = read_json(args.request / "request.json")
+    labels = validate_result(args.request, read_json(args.labels))
+    with new_directory(args.output) as root:
+        bundle = root / "workbook-input.json"
+        write_json(bundle, {"request": request, "labels": labels})
+        _node(args, ["export", bundle, root, "preview" if args.preview else "plain"])
+        bundle.unlink()
+        _build_scene(args, root / "Разрез.xlsx", root / "Разрез-3D.html")
+    print(f"Excel и 3D  {args.output}")
+
+
+def _build_scene(args, workbook, output):
+    from urllib.parse import quote
+
+    if output.exists():
+        raise FileExistsError(f"Файл уже существует: {output}")
+    if args.plotly_js:
+        library = Path(args.plotly_js).read_text(encoding="utf-8")
+        library = "<script>" + library.replace("</script", "<\\/script") + "</script>"
+    else:
+        library = '<script src="https://cdn.plot.ly/plotly-3.3.0.min.js"></script>'
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "scene.json"
+        _node(args, ["scene", workbook.resolve(), path])
+        scene = read_json(path)
+    scene["workbook_sha256"] = sha256(workbook)
+    scene["workbook_name"] = workbook.name
+    scene["workbook_link"] = quote(os.path.relpath(workbook.resolve(), output.parent.resolve()), safe="/")
+    payload = json.dumps(scene, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
+    template = (ASSETS / "section_3d.html").read_text(encoding="utf-8")
+    content = template.replace("__NEDRA_SCENE__", payload).replace("__NEDRA_PLOTLY__", library)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("x", encoding="utf-8") as file:
+        file.write(content)
+
+
+def refresh(args):
+    _build_scene(args, args.workbook, args.output)
+    print(f"3D из книги  {args.output}")
+
+
+def register_parser(parser):
+    from .legend_vlm import label
+
+    stage = parser.add_subparsers(dest="develop_stage", required=True)
+    prepared = stage.add_parser("prepare", help="Нарезка, скважины, U-Net и материалы для VLM")
+    prepared.add_argument("input", type=Path)
+    prepared.add_argument("output", type=Path)
+    prepared.add_argument("--page", type=int, default=1)
+    prepared.add_argument("--checkpoint", type=Path, required=True)
+    prepared.add_argument("--threshold", type=float)
+    prepared.add_argument("--threads", type=int, default=4)
+    prepared.add_argument("--legend", type=Path, help="Файл с легендой, по умолчанию исходный PDF")
+    prepared.set_defaults(action=prepare)
+
+    request = stage.add_parser("request", help="Материалы VLM из уже рассчитанной нарезки и трасс")
+    request.add_argument("extraction", type=Path)
+    request.add_argument("traces", type=Path)
+    request.add_argument("output", type=Path)
+    request.add_argument("--legend", type=Path, required=True)
+    request.set_defaults(action=request_from_saved)
+    for command in (prepared, request):
+        command.add_argument("--legend-page", type=int, required=True)
+        command.add_argument("--well-evidence", type=Path, help="Проверенные координаты забоев и печатные отметки")
+
+    labels = stage.add_parser("label", help="Прочитать легенду и сопоставить интервалы через VLM")
+    labels.add_argument("request", type=Path)
+    labels.add_argument("output", type=Path)
+    labels.add_argument("--endpoint", required=True, help="Явный базовый URL OpenAI-совместимого VLM, включая /v1")
+    labels.add_argument("--model", required=True)
+    labels.add_argument("--timeout", type=int, default=180)
+    labels.set_defaults(action=label)
+
+    workbook = stage.add_parser("export", help="Собрать целевой Excel и связанный с ним 3D")
+    workbook.add_argument("request", type=Path)
+    workbook.add_argument("labels", type=Path)
+    workbook.add_argument("output", type=Path)
+    workbook.add_argument("--preview", action="store_true", help="Рендер предпросмотра каждого листа Excel")
+    workbook.set_defaults(action=export)
+
+    scene = stage.add_parser("refresh-3d", help="Обновить 3D из отредактированного Excel")
+    scene.add_argument("workbook", type=Path)
+    scene.add_argument("output", type=Path)
+    scene.set_defaults(action=refresh)
+    for command in (workbook, scene):
+        command.add_argument("--node", help="Путь к Node.js")
+        command.add_argument("--artifact-modules", help="Каталог node_modules с @oai/artifact-tool")
+        command.add_argument("--plotly-js", type=Path, help="Локальный Plotly.js для автономного HTML")

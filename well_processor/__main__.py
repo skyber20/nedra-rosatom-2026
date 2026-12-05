@@ -1,8 +1,6 @@
 import argparse
 from pathlib import Path
 
-from .pipeline import process_upload
-
 
 def main():
     parser = argparse.ArgumentParser(description="Вырезка целых геологических разрезов с чертежа")
@@ -16,11 +14,29 @@ def main():
     extract.add_argument("output", type=Path, help="Новый каталог для результата")
     extract.add_argument("--page", type=int, default=1)
     extract.add_argument("--no-wells", action="store_true", help="Сохранить только полные разрезы")
+    contacts = commands.add_parser("contacts", help="Найти кандидаты границ по разрезам из готового manifest.json")
+    contacts.add_argument("input", type=Path, help="Каталог результата extract")
+    contacts.add_argument("output", type=Path, help="Новый каталог для трасс и точек")
+    contacts.add_argument("--checkpoint", type=Path, required=True, help="Веса ContactNet")
+    contacts.add_argument("--threshold", type=float, help="Порог опоры на границу (по умолчанию из весов)")
+    contacts.add_argument("--threads", type=int, default=4)
+    from .develop import register_parser
+    register_parser(commands.add_parser("develop", help="От чертежа к Excel и 3D"))
     args = parser.parse_args()
-    if args.command == "serve":
+    if args.command == "develop":
+        try:
+            args.action(args)
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
+    elif args.command == "serve":
         from .web import serve
         serve(args.host, args.port, args.example)
+    elif args.command == "contacts":
+        from .contacts import trace_extraction
+        trace_extraction(args.input, args.output, args.checkpoint, threshold=args.threshold, threads=args.threads)
+        print(f"Координаты пересечений: {args.output / 'contacts.json'}")
     else:
+        from .pipeline import process_upload
         result = process_upload(args.input, args.output, page=args.page, include_wells=not args.no_wells)
         print(f"Полных разрезов {len(result['sections'])}. Вырезок скважин {len(result['wells'])}. Каталог {args.output}")
         if result["warnings"]:

@@ -1,0 +1,4 @@
+-r requirements.txt
+Pillow>=10.1
+scipy>=1.10,<2
+torch>=2.2,<3
