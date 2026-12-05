@@ -1,6 +1,7 @@
 .idea/
 .venv/
 __pycache__/
+/well_processor/node_modules/
 *.py[cod]
 .DS_Store
 
@@ -10,3 +11,4 @@ outputs/synthetic-wells/plotly-*.min.js
 outputs/synthetic-wells/preview-desktop.png
 outputs/synthetic-wells/preview-mobile.png
 outputs/synthetic-wells/source/
+dataset/

@@ -1,0 +1,4 @@
+numpy>=1.24,<3
+Pillow>=10,<14
+pypdf>=5,<7
+pypdfium2>=4,<6
