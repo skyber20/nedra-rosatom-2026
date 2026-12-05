@@ -108,11 +108,13 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
     )
 
 
-def live_workbook(source, root, target, folder, page, raster, expected, threads, config, workers=3):
+def live_workbook(source, root, target, folder, page, raster, expected, threads, config, workers=3, *, canny_report=None):
     """Run the same observed raster-to-single-sheet path on a PDF member or a standalone image."""
     from .trial_export import export
     from .visual_reader import label_request
 
+    if canny_report is not None and canny_report.resolve() == target.resolve():
+        raise ValueError("Для отчёта Canny и для Excel нужны разные пути")
     if not (root / "source.json").exists():
         prepare(source, root, folder, page, raster, expected, threads, live=True)
     else:
@@ -126,6 +128,10 @@ def live_workbook(source, root, target, folder, page, raster, expected, threads,
         label_request(root / "request", root / "labels.json", config, workers=workers, audit=root / "review")
     elif read_json(root / "review/batches.json").get("provider") != config["VLM_MODEL"]:
         raise ValueError("Имеющиеся ответы относятся к другому визуальному читателю")
+    if canny_report is not None:
+        from .canny_lithology import write_report
+
+        write_report(root / "request", root / "labels.json", canny_report)
     return export(root, target)
 
 
@@ -137,10 +143,10 @@ def single(args):
     config = load_config(args.env_file)
     if args.run_dir is not None:
         return live_workbook(args.input, args.run_dir, args.output, args.series, args.page,
-                             args.raster, None, args.threads, config, args.workers)
+                             args.raster, None, args.threads, config, args.workers, canny_report=getattr(args, "canny_report", None))
     with TemporaryDirectory() as work:
         return live_workbook(args.input, Path(work), args.output, args.series, args.page,
-                             args.raster, None, args.threads, config, args.workers)
+                             args.raster, None, args.threads, config, args.workers, canny_report=getattr(args, "canny_report", None))
 
 
 def match_token(token, folder):

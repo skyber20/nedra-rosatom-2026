@@ -453,6 +453,13 @@ def refresh(args):
     print(f"3D из книги  {args.output}")
 
 
+def check_canny(args):
+    from .canny_lithology import write_report
+
+    report = write_report(args.request, args.labels, args.output)
+    print(f"Проверено интервалов {len(report['rows'])}, расхождений {report['counts'].get('disagree', 0)}. {args.output}")
+
+
 def register_parser(parser):
     from .legend_vlm import label
     from .trial import single
@@ -469,7 +476,14 @@ def register_parser(parser):
     single_sheet.add_argument("--workers", type=int, default=3)
     single_sheet.add_argument("--env-file", type=Path)
     single_sheet.add_argument("--run-dir", type=Path, help="Сохранить растры, трассы, ответы модели и замеры")
+    single_sheet.add_argument("--canny-report", type=Path, metavar="JSON",
+                              help="Сравнить ID DeepSeek с контурами штриховок и сохранить отчёт для проверки")
     single_sheet.set_defaults(action=single)
+    check = stage.add_parser("check-canny", help="Сверить готовые ответы с контурами штриховок на сохранённых панелях")
+    check.add_argument("request", type=Path, help="Каталог с request.json и панелями")
+    check.add_argument("labels", type=Path, help="Готовые labels.json для этого запроса")
+    check.add_argument("output", type=Path, help="Путь к отчёту JSON")
+    check.set_defaults(action=check_canny)
     prepared = stage.add_parser("prepare", help="Нарезка, скважины, U-Net и материалы для VLM")
     prepared.add_argument("input", type=Path)
     prepared.add_argument("output", type=Path)

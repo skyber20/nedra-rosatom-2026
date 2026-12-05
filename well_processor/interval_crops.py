@@ -4,8 +4,19 @@ from math import ceil, floor
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from experiments.well_contacts.extract import axis_x
 from .records import sha256
+
+BOARD_WIDTH = 552
+ROW_HEIGHT = 91
+
+
+def patch_cell(row, side, width, height):
+    """Bounds of the actual hatch pixels on the board, excluding its labels and padding."""
+    if side not in (0, 1) or width <= 0 or height <= 0:
+        raise ValueError("Некорректные размеры или позиция фрагмента штриховки")
+    scale = min(2.0, 238 / width, 80 / height)
+    x, y = 58 + side * 246, row * ROW_HEIGHT + 4
+    return x, y, x + max(1, round(width * scale)), y + max(1, round(height * scale))
 
 
 def load_tracks(directory, part):
@@ -60,6 +71,8 @@ def texture_score(pixels):
 
 
 def pick_patches(image, part, well, interval, tracks):
+    from experiments.well_contacts.extract import axis_x
+
     a, b, c, d = part["source_bbox_px"]
     ox, oy = part["image_origin_px"]
     others = [
@@ -125,23 +138,16 @@ def pick_patches(image, part, well, interval, tracks):
 
 
 def make_board(image, part, well, batch, tracks, root, filename):
-    board = Image.new("RGB", (552, len(batch) * 91), "#f3f6f7")
+    board = Image.new("RGB", (BOARD_WIDTH, len(batch) * ROW_HEIGHT), "#f3f6f7")
     draw = ImageDraw.Draw(board)
     font = ImageFont.load_default(size=17)
     for n, interval in enumerate(batch):
-        y = n * 91
+        y = n * ROW_HEIGHT
         draw.text((8, y + 13), f"i{interval['order']:02}", font=font, fill="#36515a")
         patches = pick_patches(image, part, well, interval, tracks)
         interval["adaptive_texture_boxes_px"] = [box for _, box, _ in patches]
         for j, (_, _, patch) in enumerate(patches):
-            scale = min(2.0, 238 / patch.width, 80 / patch.height)
-            patch = patch.resize(
-                (
-                    max(1, round(scale * patch.width)),
-                    max(1, round(scale * patch.height)),
-                ),
-                Image.Resampling.NEAREST,
-            )
-            board.paste(patch, (58 + j * 246, y + 4))
+            x0, y0, x1, y1 = patch_cell(n, j, *patch.size)
+            board.paste(patch.resize((x1 - x0, y1 - y0), Image.Resampling.NEAREST), (x0, y0))
     board.save(root / filename, compress_level=2)
     return {"image": filename, "sha256": sha256(root / filename)}
