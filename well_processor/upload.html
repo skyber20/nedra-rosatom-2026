@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f1">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/workbench.css">
+  <script src="/viewer.js" defer></script>
+  <title>Недра · Геологические разрезы</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Недра, на главную"><span class="logomark" aria-hidden="true"><i></i><i></i><i></i></span>Недра</a>
+      <nav aria-label="Этапы обработки" class="steps">
+        <button type="button" data-step="upload" aria-current="step">Чертёж</button><span aria-hidden="true">/</span>
+        <button type="button" data-step="sections" disabled>Разрезы</button><span aria-hidden="true">/</span>
+        <button type="button" data-step="wells" disabled>Скважины</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="upload-view" aria-labelledby="upload-title">
+      <header class="page-head">
+        <h1 id="upload-title" tabindex="-1">Геологические разрезы</h1>
+        <p>Загрузите чертёж и выберите его легенду, чтобы скачать таблицу скважин и слоёв.</p>
+      </header>
+      <div class="entry-grid">
+        <form id="upload" class="upload-panel">
+          <h2>Загрузка чертежа</h2>
+          <div class="upload-body">
+            <div class="drop" id="drop">
+              <span class="sheet-icon" aria-hidden="true"><i></i></span>
+              <strong id="file-title">Перетащите файл сюда</strong>
+              <span id="file-info">PNG, JPEG, TIFF или PDF · до 512 МиБ</span>
+              <label class="file-button" for="drawing"><span id="file-action">Выбрать файл</span>
+                <input id="drawing" type="file" accept=".jpg,.jpeg,.png,.tif,.tiff,.pdf,image/jpeg,image/png,image/tiff,application/pdf">
+              </label>
+            </div>
+            <div class="upload-settings">
+              <h3>Параметры обработки</h3>
+              <div id="page-field" class="page-field" hidden>
+                <label for="page">Страница файла</label><input type="number" min="1" value="1" step="1" id="page" required>
+              </div>
+              <div id="raster-field" class="page-field" hidden>
+                <label for="raster">Номер изображения на странице PDF</label>
+                <input type="number" min="1" placeholder="Вся страница" step="1" id="raster">
+              </div>
+              <div id="series-field" class="page-field" hidden>
+                <label for="series">Легенда чертежа</label>
+                <select id="series">
+                  <option value="0">Определить автоматически</option>
+                  <option value="1">Папка 1</option><option value="2">Папка 2</option><option value="3">Папка 3</option>
+                </select>
+              </div>
+              <button id="workbook" class="primary" type="submit" hidden>Скачать Excel</button>
+              <label class="check"><input id="include-wells" type="checkbox" checked> Включить в архив отдельные PNG скважин</label>
+              <button id="run" class="secondary" type="submit" hidden>Посмотреть разрезы</button>
+            </div>
+          </div>
+          <div id="page-field" class="page-field" hidden>
+            <label for="page">Страница листа</label><input type="number" min="1" value="1" step="1" id="page" required>
+          </div>
+          <label class="check"><input id="include-wells" type="checkbox" checked> Сохранить отдельные PNG скважин в архиве</label>
+          <button id="run" class="primary" type="submit" hidden>Обработать чертёж <span aria-hidden="true">→</span></button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+        <article class="example-panel" id="example-card" hidden>
+          <div class="example-picture"><img id="example-image" alt="Фрагмент обработанного геологического разреза"></div>
+          <div class="example-caption">
+            <div><h2>Пример обработки</h2><p id="example-info"></p></div>
+            <button id="open-example" class="secondary" type="button">Открыть пример <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sections-view" aria-labelledby="sections-title" hidden>
+      <header class="page-head with-actions">
+        <div><div class="origin" id="overview-file"></div><h1 id="sections-title" tabindex="-1">Разрезы листа</h1><p id="overview-summary"></p></div>
+        <a class="secondary archive" id="download" download="sections.zip">Скачать архив <span aria-hidden="true">↓</span></a>
+      </header>
+      <div class="section-grid" id="sections"></div>
+      <div class="empty-card" id="no-sections" hidden></div>
+    </section>
+
+    <section id="wells-view" aria-labelledby="well-title" hidden>
+      <header class="page-head with-actions compact">
+        <div><button type="button" class="back" id="back-sections">← Все разрезы</button><h1 id="well-title" tabindex="-1"></h1><p id="well-subtitle"></p></div>
+        <a class="secondary archive" download="sections.zip">Скачать архив <span aria-hidden="true">↓</span></a>
+      </header>
+      <div class="inspector">
+        <section class="plate" aria-label="Чертёж выбранного разреза">
+          <div class="tools">
+            <label class="check overlay-check"><input id="show-marks" type="checkbox" checked> Метки устьев</label>
+            <div class="zoom" aria-label="Увеличение чертежа">
+              <button type="button" id="zoom-out" aria-label="Уменьшить">−</button>
+              <output id="zoom-level" title="Доля от исходного размера"></output>
+              <button type="button" id="zoom-in" aria-label="Увеличить">+</button>
+              <button type="button" id="fit" title="Показать весь разрез">Вписать</button>
+              <button type="button" id="native" title="Один пиксель чертежа на один пиксель экрана">1:1</button>
+            </div>
+          </div>
+          <div class="frame">
+            <div class="viewport" id="viewport" tabindex="0" aria-label="Изображение разреза, при увеличении доступна прокрутка">
+              <div id="mat"><div id="scene"><img id="profile" alt=""><div id="markers"></div></div></div>
+            </div>
+            <div id="render-status" class="render-status" role="status" hidden></div>
+          </div>
+          <div class="plate-foot"><span id="pixel-size" class="mono"></span><a id="section-image" download>Скачать PNG разреза ↓</a></div>
+        </section>
+        <aside class="well-panel">
+          <h2>Скважины <span class="count" id="well-count"></span></h2>
+          <div id="well-list" aria-label="Скважины выбранного разреза"></div>
+          <div id="well-detail" aria-live="polite"></div>
+        </aside>
+      </div>
+      <dl id="scales" class="scales"></dl>
+    </section>
+  </main>
+</body>
+</html>

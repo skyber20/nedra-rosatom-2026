@@ -1,0 +1,23 @@
+{
+  "schema": "legend-glyph-crops/v1",
+  "source_pdf": "dataset/полная 1 папка .pdf",
+  "page": 9,
+  "image_index": 0,
+  "expected_size_px": [7741, 4854],
+  "coordinate_system": "native embedded raster, top-left origin, exclusive xyxy",
+  "status": "visually selected glyphs, not a complete or expert-labelled lithology atlas",
+  "glyphs": [
+    {"id": "corner", "legend_ids": ["L01"], "bbox": [242, 354, 286, 412], "spacing_px": [117, 110]},
+    {"id": "pore_corner", "legend_ids": ["L02"], "bbox": [242, 504, 289, 563], "spacing_px": [117, 110]},
+    {"id": "open_arc", "legend_ids": ["L03"], "bbox": [256, 641, 300, 680], "spacing_px": [110, 95]},
+    {"id": "triangle", "legend_ids": ["L03"], "bbox": [331, 640, 381, 692], "spacing_px": [110, 95]},
+    {"id": "double_ring", "legend_ids": ["L04"], "bbox": [249, 820, 299, 872], "spacing_px": [117, 100]},
+    {"id": "dot", "legend_ids": ["L06"], "bbox": [260, 950, 269, 961], "spacing_px": [42, 60]},
+    {"id": "dash", "legend_ids": ["L07"], "bbox": [285, 1118, 327, 1136], "spacing_px": [94, 72]},
+    {"id": "split_cross", "legend_ids": ["L27"], "bbox": [2324, 1894, 2386, 1958], "spacing_px": [120, 130]},
+    {"id": "diagonal_cross", "legend_ids": ["L28"], "bbox": [2334, 2075, 2378, 2120], "spacing_px": [122, 120]},
+    {"id": "fork", "legend_ids": ["L29"], "bbox": [2337, 2228, 2379, 2286], "spacing_px": [122, 125]},
+    {"id": "cross", "legend_ids": ["L30"], "bbox": [2333, 2382, 2392, 2440], "spacing_px": [117, 115]},
+    {"id": "weathering_curve", "legend_ids": ["L32"], "bbox": [2338, 2721, 2371, 2773], "spacing_px": [122, 120]}
+  ]
+}

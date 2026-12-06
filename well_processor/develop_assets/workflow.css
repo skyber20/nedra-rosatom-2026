@@ -1,0 +1,21 @@
+.workflow-entry{display:grid;grid-template-columns:minmax(380px,680px) minmax(240px,1fr);gap:48px;align-items:start}
+.steps{gap:16px}.method-options input{margin-right:7px}.method-options span{padding-left:38px}
+.workflow-entry .upload-panel{width:100%;max-width:none}.workflow-progress{padding:24px 0}.workflow-progress h2{margin-bottom:20px}
+.method-field{border:0;padding:0;margin:24px 0 16px}.method-field legend{font-weight:600;margin-bottom:12px}.method-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.method-options label{position:relative;cursor:pointer}.method-options input{position:absolute;left:12px;top:15px;accent-color:var(--ink)}
+.method-options span{display:block;padding:12px 8px 12px 34px;border:1px solid var(--line);border-radius:8px;min-height:78px}
+.method-options input:checked+span{border-color:var(--green-ink);background:var(--green-field)}.method-options input:focus-visible+span{outline:2px solid var(--green-ink);outline-offset:2px}
+.method-options input:disabled+span{opacity:.5}.method-options small{display:block;font-size:12px;color:var(--muted);margin-top:5px}
+.hint,.included{font-size:13px;color:var(--muted);line-height:1.55}.hint:empty{display:none}.method-field .hint{margin-top:8px}.included{margin:12px 0}.vlm-control{align-items:flex-start!important;margin-top:18px}.vlm-control input{margin-top:5px}
+#vlm-note,#legend-note{margin:7px 0 12px}#run{margin-top:14px}.workflow-progress ol{list-style:none;padding:0;margin:0 0 24px;counter-reset:stage}
+.workflow-progress li{counter-increment:stage;display:flex;align-items:center;gap:14px;min-height:43px;color:var(--muted)}
+.workflow-progress li:before{content:counter(stage,decimal-leading-zero);font:12px ui-monospace,monospace;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%}
+.workflow-progress li[data-state=running]{color:var(--ink);font-weight:600}.workflow-progress li[data-state=running]:before{background:var(--green-field);border-color:var(--green-ink)}
+.workflow-progress li[data-state=done]:before{content:'✓';color:var(--green-ink)}.workflow-progress li[data-state=error]:before{content:'!';color:var(--danger)}.workflow-progress li[data-state=skipped]:before{content:'—'}
+.workflow-result{margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}.result-links{display:flex;gap:12px;flex-wrap:wrap}.result-links a{text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+.review-note{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:13px 18px;margin:18px 0;font-size:14px}.review-note summary{cursor:pointer}.review-note ul{padding-left:20px;margin:10px 0 0}.review-note li{margin:5px 0}
+.result-controls{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:20px 0 14px}.result-controls label{display:flex;gap:9px;align-items:center;font-size:14px}.result-controls select{font:inherit;padding:8px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:6px;max-width:260px}
+.source-view{overflow:auto;max-height:70vh;min-height:220px;border:1px solid var(--line);border-radius:8px;background:white}.source-view #source-scene{position:relative;width:100%;line-height:0}.source-view img{width:100%;display:block}.source-view svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.overlay-key{display:flex;gap:24px;font-size:12px;margin:10px 0 18px;color:#206a52}.overlay-key .blue{color:#057ab4}.overlay-key .red{color:#b9292a}
+.table-scroll{overflow:auto;margin-top:12px}.interval-table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}.interval-table th{background:var(--field);font-weight:500;white-space:nowrap}.interval-table th,.interval-table td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}.interval-table td:last-child{min-width:260px;color:var(--muted)}
+@media(max-width:850px){.workflow-entry{grid-template-columns:1fr;gap:12px}.workflow-progress{padding:0}.workflow-progress ol{display:grid;grid-template-columns:1fr 1fr}.method-options span{padding-left:30px}.result-controls{gap:12px}.steps a{font-size:12px}}

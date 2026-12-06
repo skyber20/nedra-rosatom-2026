@@ -1,0 +1,811 @@
+{
+  "selection_seed": 235648533029243,
+  "device": "CPU",
+  "torch_threads": 4,
+  "reasoning_effort": "none",
+  "max_batch": 16,
+  "concurrent_requests": 3,
+  "sample": [
+    {
+      "id": "F1_p35_img1",
+      "difficulty": "Лёгкий",
+      "printed_wells": 4,
+      "exact_ids": 4,
+      "detected_rows": 4,
+      "parts": 1,
+      "exact_sections": true,
+      "rerun": false,
+      "exact_groups": true,
+      "intervals": 32,
+      "named": 16,
+      "primary_batches": 4,
+      "retry_batches": 1,
+      "input_tokens": 5481,
+      "output_tokens": 1621,
+      "reasoning_tokens": 0,
+      "crop_geometry": {
+        "patches": 40,
+        "contact_crossings": 0,
+        "own_shaft_crossings": 0,
+        "other_shaft_crossings": 0,
+        "intervals_without_primary_pixels": 8,
+        "named_without_pixels": 0
+      },
+      "book_sha256": "bd3e0a3e6087a8e09d242758adc129b17fbc99912103098e79f30086d169bf07",
+      "checkpoint_sha256": "a138048436528b6f35eab87760196cd71ca36d2a2bc3c824d761451ab4711140",
+      "catalog_sha256": "48bace10440097c6d9f36d2e462236a2024e43d9e7b6d04982d5bf9abb8990a9",
+      "id_montage_sha256": "aac36291c37dcdf44250667c74dabe00ec00fda0e2fba8bcf0eadcbc648f1cb9",
+      "model_ids": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "times_s": {
+        "ocr": 19.2148,
+        "geometry": 1.1202,
+        "contacts": 28.1732,
+        "panels": 0.4311,
+        "visual": 4.3632,
+        "ore": 0.0946,
+        "xlsx": 0.7277,
+        "active_total": 54.1714,
+        "wall_to_publication": 54.176
+      }
+    },
+    {
+      "id": "F2_p12_img1",
+      "difficulty": "Средний",
+      "printed_wells": 3,
+      "exact_ids": 3,
+      "detected_rows": 3,
+      "parts": 1,
+      "exact_sections": true,
+      "rerun": false,
+      "exact_groups": true,
+      "intervals": 46,
+      "named": 25,
+      "primary_batches": 4,
+      "retry_batches": 1,
+      "input_tokens": 6228,
+      "output_tokens": 2067,
+      "reasoning_tokens": 0,
+      "crop_geometry": {
+        "patches": 67,
+        "contact_crossings": 0,
+        "own_shaft_crossings": 0,
+        "other_shaft_crossings": 0,
+        "intervals_without_primary_pixels": 11,
+        "named_without_pixels": 0
+      },
+      "book_sha256": "db1cf91b687d9cb7715edd747cf9deee0a2327bf2f8535aaad7088d53223a012",
+      "checkpoint_sha256": "a138048436528b6f35eab87760196cd71ca36d2a2bc3c824d761451ab4711140",
+      "catalog_sha256": "dbf67beac766f4f8d32878ace32cfc7202a728d4f382e8b5e3bb014354e83399",
+      "id_montage_sha256": "6d4ad2e309d9223a70ae11264d11622d65eb268bb89078c7fdc4b77af996e3ec",
+      "model_ids": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "times_s": {
+        "ocr": 27.9146,
+        "geometry": 1.2519,
+        "contacts": 35.4602,
+        "panels": 0.8241,
+        "visual": 3.9236,
+        "ore": 6.0875,
+        "xlsx": 0.7172,
+        "active_total": 76.2045,
+        "wall_to_publication": 76.1695
+      }
+    },
+    {
+      "id": "F1_p23_img1",
+      "difficulty": "Средний",
+      "printed_wells": 4,
+      "exact_ids": 4,
+      "detected_rows": 4,
+      "parts": 1,
+      "exact_sections": true,
+      "rerun": false,
+      "exact_groups": true,
+      "intervals": 42,
+      "named": 22,
+      "primary_batches": 4,
+      "retry_batches": 3,
+      "input_tokens": 7688,
+      "output_tokens": 2245,
+      "reasoning_tokens": 0,
+      "crop_geometry": {
+        "patches": 62,
+        "contact_crossings": 0,
+        "own_shaft_crossings": 0,
+        "other_shaft_crossings": 0,
+        "intervals_without_primary_pixels": 9,
+        "named_without_pixels": 0
+      },
+      "book_sha256": "747f02feb7f732f025fe0365138bf1f9e125d9b5efe33cc02417e9ccf259ad17",
+      "checkpoint_sha256": "a138048436528b6f35eab87760196cd71ca36d2a2bc3c824d761451ab4711140",
+      "catalog_sha256": "48bace10440097c6d9f36d2e462236a2024e43d9e7b6d04982d5bf9abb8990a9",
+      "id_montage_sha256": "aac36291c37dcdf44250667c74dabe00ec00fda0e2fba8bcf0eadcbc648f1cb9",
+      "model_ids": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "times_s": {
+        "ocr": 22.5229,
+        "geometry": 1.1625,
+        "contacts": 27.7008,
+        "panels": 0.798,
+        "visual": 6.0686,
+        "ore": 0.0936,
+        "xlsx": 0.6084,
+        "active_total": 59.0033,
+        "wall_to_publication": 59.0072
+      }
+    },
+    {
+      "id": "F3_p09_img1",
+      "difficulty": "Сложный",
+      "printed_wells": 11,
+      "exact_ids": 11,
+      "detected_rows": 11,
+      "parts": 1,
+      "exact_sections": true,
+      "rerun": false,
+      "exact_groups": true,
+      "intervals": 66,
+      "named": 33,
+      "primary_batches": 11,
+      "retry_batches": 1,
+      "input_tokens": 13036,
+      "output_tokens": 3338,
+      "reasoning_tokens": 0,
+      "crop_geometry": {
+        "patches": 99,
+        "contact_crossings": 0,
+        "own_shaft_crossings": 0,
+        "other_shaft_crossings": 0,
+        "intervals_without_primary_pixels": 13,
+        "named_without_pixels": 0
+      },
+      "book_sha256": "bd987280df05412f2ea4075c513dbbe6b63da8e187e3b996d4e956f010f144a6",
+      "checkpoint_sha256": "a138048436528b6f35eab87760196cd71ca36d2a2bc3c824d761451ab4711140",
+      "catalog_sha256": "e7a275c17be77d672158d18cde96fa91f830b94ecf2ac5e2dd080b24c604288b",
+      "id_montage_sha256": "9e60ab037b33f01555773daaf9b6a2c09d7c457db6dbaf7f14bef7c46f5ca89d",
+      "model_ids": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "times_s": {
+        "ocr": 8.9425,
+        "geometry": 1.2398,
+        "contacts": 24.8179,
+        "panels": 0.8568,
+        "visual": 8.0591,
+        "ore": 0.0829,
+        "xlsx": 0.6371,
+        "active_total": 44.649,
+        "wall_to_publication": 44.653
+      }
+    },
+    {
+      "id": "F3_p24_img1",
+      "difficulty": "Сложный",
+      "printed_wells": 9,
+      "exact_ids": 9,
+      "detected_rows": 9,
+      "parts": 1,
+      "exact_sections": true,
+      "rerun": false,
+      "exact_groups": true,
+      "intervals": 63,
+      "named": 38,
+      "primary_batches": 9,
+      "retry_batches": 2,
+      "input_tokens": 12139,
+      "output_tokens": 3342,
+      "reasoning_tokens": 0,
+      "crop_geometry": {
+        "patches": 98,
+        "contact_crossings": 0,
+        "own_shaft_crossings": 0,
+        "other_shaft_crossings": 0,
+        "intervals_without_primary_pixels": 8,
+        "named_without_pixels": 0
+      },
+      "book_sha256": "7689f5f2be96611f2a4c7e4d8f2e1df41a0cfbbdd2a8c066c11595715d36d090",
+      "checkpoint_sha256": "a138048436528b6f35eab87760196cd71ca36d2a2bc3c824d761451ab4711140",
+      "catalog_sha256": "e7a275c17be77d672158d18cde96fa91f830b94ecf2ac5e2dd080b24c604288b",
+      "id_montage_sha256": "9e60ab037b33f01555773daaf9b6a2c09d7c457db6dbaf7f14bef7c46f5ca89d",
+      "model_ids": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "times_s": {
+        "ocr": 5.8035,
+        "geometry": 1.2269,
+        "contacts": 26.6035,
+        "panels": 0.7466,
+        "visual": 6.5659,
+        "ore": 0.077,
+        "xlsx": 0.6214,
+        "active_total": 41.6573,
+        "wall_to_publication": 41.6623
+      }
+    },
+    {
+      "id": "F1_p41_img1",
+      "difficulty": "Сложный",
+      "printed_wells": 6,
+      "exact_ids": 6,
+      "detected_rows": 6,
+      "parts": 2,
+      "exact_sections": true,
+      "rerun": false,
+      "exact_groups": true,
+      "intervals": 81,
+      "named": 50,
+      "primary_batches": 8,
+      "retry_batches": 3,
+      "input_tokens": 12436,
+      "output_tokens": 4003,
+      "reasoning_tokens": 0,
+      "crop_geometry": {
+        "patches": 131,
+        "contact_crossings": 0,
+        "own_shaft_crossings": 0,
+        "other_shaft_crossings": 0,
+        "intervals_without_primary_pixels": 9,
+        "named_without_pixels": 0
+      },
+      "book_sha256": "cd814e2188277bc53db4b6a1b65724e656dee24655c0671512654411ecca7908",
+      "checkpoint_sha256": "a138048436528b6f35eab87760196cd71ca36d2a2bc3c824d761451ab4711140",
+      "catalog_sha256": "48bace10440097c6d9f36d2e462236a2024e43d9e7b6d04982d5bf9abb8990a9",
+      "id_montage_sha256": "aac36291c37dcdf44250667c74dabe00ec00fda0e2fba8bcf0eadcbc648f1cb9",
+      "model_ids": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "times_s": {
+        "ocr": 29.6835,
+        "geometry": 1.525,
+        "contacts": 29.567,
+        "panels": 1.1283,
+        "visual": 10.5222,
+        "ore": 0.1188,
+        "xlsx": 0.7519,
+        "active_total": 73.3452,
+        "wall_to_publication": 73.3499
+      }
+    },
+    {
+      "id": "F3_p17_img1",
+      "difficulty": "Сложный",
+      "printed_wells": 8,
+      "exact_ids": 8,
+      "detected_rows": 8,
+      "parts": 1,
+      "exact_sections": true,
+      "rerun": true,
+      "exact_groups": true,
+      "intervals": 63,
+      "named": 43,
+      "primary_batches": 8,
+      "retry_batches": 2,
+      "input_tokens": 11311,
+      "output_tokens": 3397,
+      "reasoning_tokens": 0,
+      "crop_geometry": {
+        "patches": 88,
+        "contact_crossings": 0,
+        "own_shaft_crossings": 0,
+        "other_shaft_crossings": 0,
+        "intervals_without_primary_pixels": 12,
+        "named_without_pixels": 0
+      },
+      "book_sha256": "0cd6e011ce0bb15e13d1c976ed49a24cee53a54d96874afa3fb03ec68408b9e5",
+      "checkpoint_sha256": "a138048436528b6f35eab87760196cd71ca36d2a2bc3c824d761451ab4711140",
+      "catalog_sha256": "e7a275c17be77d672158d18cde96fa91f830b94ecf2ac5e2dd080b24c604288b",
+      "id_montage_sha256": "9e60ab037b33f01555773daaf9b6a2c09d7c457db6dbaf7f14bef7c46f5ca89d",
+      "model_ids": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "times_s": {
+        "ocr": 25.4051,
+        "geometry": 1.2583,
+        "contacts": 24.2844,
+        "panels": 0.7539,
+        "visual": 5.4986,
+        "ore": 0.0775,
+        "xlsx": 0.6269,
+        "active_total": 57.9171,
+        "wall_to_publication": 57.9216
+      }
+    },
+    {
+      "id": "F1_p43_img1",
+      "difficulty": "Сложный",
+      "printed_wells": 6,
+      "exact_ids": 6,
+      "detected_rows": 6,
+      "parts": 2,
+      "exact_sections": true,
+      "rerun": false,
+      "exact_groups": true,
+      "intervals": 46,
+      "named": 27,
+      "primary_batches": 6,
+      "retry_batches": 3,
+      "input_tokens": 9438,
+      "output_tokens": 2547,
+      "reasoning_tokens": 0,
+      "crop_geometry": {
+        "patches": 71,
+        "contact_crossings": 0,
+        "own_shaft_crossings": 0,
+        "other_shaft_crossings": 0,
+        "intervals_without_primary_pixels": 5,
+        "named_without_pixels": 0
+      },
+      "book_sha256": "f5972e95428af6766659cb13241bd6ca75e10677c736eb9219f45c8246ff7742",
+      "checkpoint_sha256": "a138048436528b6f35eab87760196cd71ca36d2a2bc3c824d761451ab4711140",
+      "catalog_sha256": "48bace10440097c6d9f36d2e462236a2024e43d9e7b6d04982d5bf9abb8990a9",
+      "id_montage_sha256": "aac36291c37dcdf44250667c74dabe00ec00fda0e2fba8bcf0eadcbc648f1cb9",
+      "model_ids": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "times_s": {
+        "ocr": 17.9807,
+        "geometry": 1.0216,
+        "contacts": 15.1699,
+        "panels": 0.6696,
+        "visual": 5.5106,
+        "ore": 0.0811,
+        "xlsx": 0.6093,
+        "active_total": 41.0897,
+        "wall_to_publication": 41.0934
+      }
+    },
+    {
+      "id": "F2_p14_img1",
+      "difficulty": "Сложный",
+      "printed_wells": 2,
+      "exact_ids": 2,
+      "detected_rows": 2,
+      "parts": 1,
+      "exact_sections": true,
+      "rerun": true,
+      "exact_groups": true,
+      "intervals": 36,
+      "named": 13,
+      "primary_batches": 4,
+      "retry_batches": 0,
+      "input_tokens": 4948,
+      "output_tokens": 1700,
+      "reasoning_tokens": 0,
+      "crop_geometry": {
+        "patches": 47,
+        "contact_crossings": 0,
+        "own_shaft_crossings": 0,
+        "other_shaft_crossings": 0,
+        "intervals_without_primary_pixels": 11,
+        "named_without_pixels": 0
+      },
+      "book_sha256": "5d49d0da9d8e4a36fa0a96a5b13025f164dd3e2547ddbbfefb78e07a320eb56b",
+      "checkpoint_sha256": "a138048436528b6f35eab87760196cd71ca36d2a2bc3c824d761451ab4711140",
+      "catalog_sha256": "dbf67beac766f4f8d32878ace32cfc7202a728d4f382e8b5e3bb014354e83399",
+      "id_montage_sha256": "6d4ad2e309d9223a70ae11264d11622d65eb268bb89078c7fdc4b77af996e3ec",
+      "model_ids": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "times_s": {
+        "ocr": 12.141,
+        "geometry": 1.0891,
+        "contacts": 24.9429,
+        "panels": 0.5738,
+        "visual": 2.7111,
+        "ore": 1.5264,
+        "xlsx": 0.5751,
+        "active_total": 43.5749,
+        "wall_to_publication": 43.5793
+      }
+    },
+    {
+      "id": "F1_p48_img1",
+      "difficulty": "Крайне сложный",
+      "printed_wells": 9,
+      "exact_ids": 9,
+      "detected_rows": 9,
+      "parts": 3,
+      "exact_sections": true,
+      "rerun": false,
+      "exact_groups": true,
+      "intervals": 71,
+      "named": 39,
+      "primary_batches": 9,
+      "retry_batches": 4,
+      "input_tokens": 13911,
+      "output_tokens": 3788,
+      "reasoning_tokens": 0,
+      "crop_geometry": {
+        "patches": 104,
+        "contact_crossings": 0,
+        "own_shaft_crossings": 0,
+        "other_shaft_crossings": 0,
+        "intervals_without_primary_pixels": 13,
+        "named_without_pixels": 0
+      },
+      "book_sha256": "94fff4e270c9e272c7114d187b511dc804af87595cbd6d851dc9ed1b13bdb71f",
+      "checkpoint_sha256": "a138048436528b6f35eab87760196cd71ca36d2a2bc3c824d761451ab4711140",
+      "catalog_sha256": "48bace10440097c6d9f36d2e462236a2024e43d9e7b6d04982d5bf9abb8990a9",
+      "id_montage_sha256": "aac36291c37dcdf44250667c74dabe00ec00fda0e2fba8bcf0eadcbc648f1cb9",
+      "model_ids": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "times_s": {
+        "ocr": 16.8227,
+        "geometry": 1.5766,
+        "contacts": 31.5978,
+        "panels": 0.9512,
+        "visual": 7.3608,
+        "ore": 0.1326,
+        "xlsx": 0.7803,
+        "active_total": 59.2725,
+        "wall_to_publication": 59.2761
+      }
+    },
+    {
+      "id": "F1_p14_img1",
+      "difficulty": "Крайне сложный",
+      "printed_wells": 11,
+      "exact_ids": 11,
+      "detected_rows": 11,
+      "parts": 4,
+      "exact_sections": true,
+      "rerun": true,
+      "exact_groups": true,
+      "intervals": 155,
+      "named": 93,
+      "primary_batches": 14,
+      "retry_batches": 6,
+      "input_tokens": 23082,
+      "output_tokens": 7759,
+      "reasoning_tokens": 0,
+      "crop_geometry": {
+        "patches": 214,
+        "contact_crossings": 0,
+        "own_shaft_crossings": 0,
+        "other_shaft_crossings": 0,
+        "intervals_without_primary_pixels": 28,
+        "named_without_pixels": 0
+      },
+      "book_sha256": "eb063f92facff9dd138865de31754762de80ab8a6e44396785bcd0a4b4c0ed7a",
+      "checkpoint_sha256": "a138048436528b6f35eab87760196cd71ca36d2a2bc3c824d761451ab4711140",
+      "catalog_sha256": "48bace10440097c6d9f36d2e462236a2024e43d9e7b6d04982d5bf9abb8990a9",
+      "id_montage_sha256": "aac36291c37dcdf44250667c74dabe00ec00fda0e2fba8bcf0eadcbc648f1cb9",
+      "model_ids": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "times_s": {
+        "ocr": 55.1552,
+        "geometry": 1.77,
+        "contacts": 29.1542,
+        "panels": 1.5246,
+        "visual": 10.0708,
+        "ore": 0.1352,
+        "xlsx": 0.6724,
+        "active_total": 98.518,
+        "wall_to_publication": 98.5074
+      }
+    },
+    {
+      "id": "F1_p05_img1",
+      "difficulty": "Крайне сложный",
+      "printed_wells": 17,
+      "exact_ids": 17,
+      "detected_rows": 17,
+      "parts": 1,
+      "exact_sections": true,
+      "rerun": false,
+      "exact_groups": true,
+      "intervals": 130,
+      "named": 44,
+      "primary_batches": 18,
+      "retry_batches": 9,
+      "input_tokens": 28804,
+      "output_tokens": 7076,
+      "reasoning_tokens": 0,
+      "crop_geometry": {
+        "patches": 146,
+        "contact_crossings": 0,
+        "own_shaft_crossings": 0,
+        "other_shaft_crossings": 0,
+        "intervals_without_primary_pixels": 30,
+        "named_without_pixels": 0
+      },
+      "book_sha256": "94ef13b5e263c5003924a27102db0f59e6eacc91463561d3466e19ce9f11a36d",
+      "checkpoint_sha256": "a138048436528b6f35eab87760196cd71ca36d2a2bc3c824d761451ab4711140",
+      "catalog_sha256": "48bace10440097c6d9f36d2e462236a2024e43d9e7b6d04982d5bf9abb8990a9",
+      "id_montage_sha256": "aac36291c37dcdf44250667c74dabe00ec00fda0e2fba8bcf0eadcbc648f1cb9",
+      "model_ids": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "times_s": {
+        "ocr": 13.3111,
+        "geometry": 1.397,
+        "contacts": 25.8108,
+        "panels": 1.5369,
+        "visual": 13.2307,
+        "ore": 0.1049,
+        "xlsx": 0.7271,
+        "active_total": 56.1658,
+        "wall_to_publication": 56.1706
+      }
+    },
+    {
+      "id": "F2_p13_img2",
+      "difficulty": "Крайне сложный",
+      "printed_wells": 4,
+      "exact_ids": 4,
+      "detected_rows": 4,
+      "parts": 2,
+      "exact_sections": true,
+      "rerun": true,
+      "exact_groups": true,
+      "intervals": 61,
+      "named": 34,
+      "primary_batches": 5,
+      "retry_batches": 2,
+      "input_tokens": 8714,
+      "output_tokens": 2815,
+      "reasoning_tokens": 0,
+      "crop_geometry": {
+        "patches": 77,
+        "contact_crossings": 0,
+        "own_shaft_crossings": 0,
+        "other_shaft_crossings": 0,
+        "intervals_without_primary_pixels": 14,
+        "named_without_pixels": 0
+      },
+      "book_sha256": "a517b9f2e4c10d582821c8ab095c77f3e56bdfd19961dd56d372715abcc8f726",
+      "checkpoint_sha256": "a138048436528b6f35eab87760196cd71ca36d2a2bc3c824d761451ab4711140",
+      "catalog_sha256": "dbf67beac766f4f8d32878ace32cfc7202a728d4f382e8b5e3bb014354e83399",
+      "id_montage_sha256": "6d4ad2e309d9223a70ae11264d11622d65eb268bb89078c7fdc4b77af996e3ec",
+      "model_ids": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "times_s": {
+        "ocr": 31.1939,
+        "geometry": 1.5291,
+        "contacts": 27.8318,
+        "panels": 0.8672,
+        "visual": 4.1383,
+        "ore": 3.5975,
+        "xlsx": 0.5832,
+        "active_total": 69.7674,
+        "wall_to_publication": 69.7726
+      }
+    },
+    {
+      "id": "F1_p38_img1",
+      "difficulty": "Крайне сложный",
+      "printed_wells": 9,
+      "exact_ids": 9,
+      "detected_rows": 9,
+      "parts": 1,
+      "exact_sections": true,
+      "rerun": false,
+      "exact_groups": true,
+      "intervals": 97,
+      "named": 28,
+      "primary_batches": 10,
+      "retry_batches": 1,
+      "input_tokens": 12585,
+      "output_tokens": 4026,
+      "reasoning_tokens": 0,
+      "crop_geometry": {
+        "patches": 73,
+        "contact_crossings": 0,
+        "own_shaft_crossings": 0,
+        "other_shaft_crossings": 0,
+        "intervals_without_primary_pixels": 44,
+        "named_without_pixels": 0
+      },
+      "book_sha256": "b377fd36c76d633c12af4d1f49dc35d0cb83f527bbd827ba6dacdf3dab36b68a",
+      "checkpoint_sha256": "a138048436528b6f35eab87760196cd71ca36d2a2bc3c824d761451ab4711140",
+      "catalog_sha256": "48bace10440097c6d9f36d2e462236a2024e43d9e7b6d04982d5bf9abb8990a9",
+      "id_montage_sha256": "aac36291c37dcdf44250667c74dabe00ec00fda0e2fba8bcf0eadcbc648f1cb9",
+      "model_ids": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "times_s": {
+        "ocr": 17.9962,
+        "geometry": 1.1545,
+        "contacts": 31.8507,
+        "panels": 0.7087,
+        "visual": 14.5763,
+        "ore": 0.0959,
+        "xlsx": 0.7788,
+        "active_total": 67.209,
+        "wall_to_publication": 67.2127
+      }
+    },
+    {
+      "id": "F1_p52_img1",
+      "difficulty": "Крайне сложный",
+      "printed_wells": 4,
+      "exact_ids": 4,
+      "detected_rows": 4,
+      "parts": 1,
+      "exact_sections": true,
+      "rerun": false,
+      "exact_groups": true,
+      "intervals": 82,
+      "named": 47,
+      "primary_batches": 7,
+      "retry_batches": 1,
+      "input_tokens": 9513,
+      "output_tokens": 3857,
+      "reasoning_tokens": 0,
+      "crop_geometry": {
+        "patches": 131,
+        "contact_crossings": 0,
+        "own_shaft_crossings": 0,
+        "other_shaft_crossings": 0,
+        "intervals_without_primary_pixels": 8,
+        "named_without_pixels": 0
+      },
+      "book_sha256": "14223ce754b53e22305580028f47e05f6d7ca355316fd421aa637aa4e9b3f2f5",
+      "checkpoint_sha256": "a138048436528b6f35eab87760196cd71ca36d2a2bc3c824d761451ab4711140",
+      "catalog_sha256": "48bace10440097c6d9f36d2e462236a2024e43d9e7b6d04982d5bf9abb8990a9",
+      "id_montage_sha256": "aac36291c37dcdf44250667c74dabe00ec00fda0e2fba8bcf0eadcbc648f1cb9",
+      "model_ids": [
+        "deepseek-v4-1-flash-1017"
+      ],
+      "times_s": {
+        "ocr": 15.5479,
+        "geometry": 1.2058,
+        "contacts": 23.9625,
+        "panels": 0.8376,
+        "visual": 7.2393,
+        "ore": 0.0915,
+        "xlsx": 0.6172,
+        "active_total": 49.5457,
+        "wall_to_publication": 49.5497
+      }
+    }
+  ],
+  "control": [
+    {
+      "gold_wells": 6,
+      "found_ids": 6,
+      "missed_ids": [],
+      "extra_ids": [],
+      "gold_named_slots": 78,
+      "pred_names_on_those_slots": 44,
+      "exact_names": 0,
+      "matched_numeric_slots": 58,
+      "mae_m": 13.448508206561272,
+      "rmse_m": 19.532891293590335,
+      "collars_read": 6,
+      "collars_exact": 6,
+      "water_read": 5,
+      "water_exact": 5,
+      "reference": "Разрез_1.xlsx",
+      "control_times_s": {
+        "started": 1796504372.095341,
+        "source": 0.007760416949167848,
+        "extract": 5.924063333077356,
+        "contacts": 8.597531249979511,
+        "panels": 0.6253234999021515,
+        "validate": 0.0013737919507548213,
+        "ore": 0.06238154100719839,
+        "visual": 8.326312292017974,
+        "ocr": 4.885458915145136,
+        "xlsx": 0.7182628749869764,
+        "active_total": 24.26300899987109,
+        "wall_to_xlsx": 53.08564305305481,
+        "wall_to_publication": 53.08717107772827
+      },
+      "within_half_m": 42,
+      "exact_names_within_half_m": 1,
+      "literal_unique": 10,
+      "literal_absent": [],
+      "slots_outside_dictionary": 0,
+      "contacts_profile_s": {
+        "predict": 7.7181529169902205,
+        "trace_fragments": 0.2167387920198962,
+        "join_fragments": 0.005103958072140813,
+        "_well_record": 0.404176166979596,
+        "_save_tracks": 0.01356458303052932,
+        "_preview": 0.07379808300174773,
+        "total": 8.516996916034259
+      }
+    },
+    {
+      "gold_wells": 3,
+      "found_ids": 3,
+      "missed_ids": [],
+      "gold_named_slots": 34,
+      "pred_names_on_those_slots": 25,
+      "exact_names": 3,
+      "matched_numeric_slots": 30,
+      "mae_m": 7.461161127556238,
+      "rmse_m": 10.587016270630064,
+      "collars_read": 3,
+      "collars_exact": 3,
+      "water_read": 3,
+      "water_exact": 3,
+      "reference": "Разрез_1_ред.xlsx",
+      "control_times_s": {
+        "started": 1796504372.095341,
+        "source": 0.007760416949167848,
+        "extract": 5.924063333077356,
+        "contacts": 8.597531249979511,
+        "panels": 0.6253234999021515,
+        "validate": 0.0013737919507548213,
+        "ore": 0.06238154100719839,
+        "visual": 8.326312292017974,
+        "ocr": 4.885458915145136,
+        "xlsx": 0.7182628749869764,
+        "active_total": 24.26300899987109,
+        "wall_to_xlsx": 53.08564305305481,
+        "wall_to_publication": 53.08717107772827
+      },
+      "within_half_m": 19,
+      "exact_names_within_half_m": 5,
+      "literal_unique": 17,
+      "literal_absent": [
+        "Базальты плотные тонкозернистые массивные с редкими мелкими порами",
+        "Пески алевритистые, слабосвязанные",
+        "Пески дресвянистые, хлидолиты, слобосвязанные",
+        "Диориты ",
+        "Алевриты песчанистые",
+        "глины",
+        "Пески глинистые, слабосвязанные",
+        "Пески разнозернистые, слабосвязанные"
+      ],
+      "slots_outside_dictionary": 19,
+      "wells_outside_partial_reference": [
+        "7322",
+        "7323",
+        "7350"
+      ]
+    }
+  ],
+  "photo20": [
+    {
+      "line": "600",
+      "wells": [
+        "8534",
+        "8671",
+        "8672"
+      ],
+      "parts": 1
+    },
+    {
+      "line": "596",
+      "wells": [
+        "8675"
+      ],
+      "parts": 1
+    },
+    {
+      "line": "596",
+      "wells": [
+        "8674",
+        "8673",
+        "3823"
+      ],
+      "parts": 1
+    },
+    {
+      "line": "613",
+      "wells": [
+        "8568",
+        "8566",
+        "8567",
+        "8669",
+        "8670"
+      ],
+      "parts": 1
+    }
+  ],
+  "ab_total": 24,
+  "ab_correct": {
+    "A": 13,
+    "B": 16
+  }
+}

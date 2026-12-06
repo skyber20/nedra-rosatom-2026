@@ -1,0 +1,17 @@
+{
+  "jobs": "../outputs/workbench-jobs",
+  "models": {
+    "unet": {"checkpoint": "../weights/unet.pt", "threshold": 0.35},
+    "nvidia": {"checkpoint": "../weights/segformer-b2.pt", "threshold": 0.35}
+  },
+  "env_file": "../.env",
+  "vlm": {
+    "endpoint": "https://api.tf.selcloud.ru/v1",
+    "model": "deepseek-v4.1-flash-1017",
+    "timeout": 30,
+    "reasoning_effort": "none"
+  },
+  "threads": 4,
+  "device": "auto",
+  "max_jobs": 3
+}

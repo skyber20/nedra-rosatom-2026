@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Синтетические скважины — 3D</title>
+  <style>
+    :root { color-scheme:light; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:#183b38; background:#f4f7f5; }
+    * { box-sizing:border-box; }
+    body { margin:0; }
+    main { max-width:1500px; margin:auto; padding:26px; }
+    header { display:flex; gap:20px; align-items:flex-start; justify-content:space-between; margin-bottom:22px; }
+    h1 { margin:0 0 6px; font-size:28px; font-weight:650; letter-spacing:-.7px; }
+    p { margin:0; color:#536d68; font-size:14px; line-height:1.5; }
+    .badge { display:inline-block; background:#dcebe6; color:#234e45; padding:7px 12px; border-radius:6px; font-size:12px; white-space:nowrap; }
+    .controls { display:flex; align-items:end; flex-wrap:wrap; gap:16px; margin-bottom:16px; }
+    label { display:flex; flex-direction:column; gap:6px; font-size:12px; color:#425f59; }
+    select { width:100%; min-height:38px; padding:7px 10px; border:1px solid #c8d6d1; border-radius:6px; font:inherit; font-size:14px; color:#183b38; background:white; }
+    #well-choice { min-width:150px; }
+    .rock-control { flex:1; max-width:540px; min-width:200px; }
+    input[type=range] { width:150px; height:30px; accent-color:#2a7165; }
+    .workspace { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:20px; align-items:start; }
+    .scene-wrap { min-width:0; background:white; border:1px solid #dce5e1; border-radius:10px; overflow:hidden; }
+    #scene { width:100%; height:650px; }
+    .scene-caption { padding:0 18px 15px; font-size:12px; color:#536d68; }
+    aside { background:white; border:1px solid #dce5e1; border-radius:10px; padding:19px; }
+    h2 { margin:0 0 14px; font-size:16px; font-weight:600; }
+    #interval-name { margin:10px 0 18px; font-size:16px; line-height:1.45; }
+    .rock-swatch { display:inline-block; width:13px; height:13px; border-radius:3px; margin-right:7px; }
+    dl { display:grid; grid-template-columns:1fr auto; gap:12px 10px; font-size:13px; }
+    dt { color:#536d68; } dd { margin:0; font-variant-numeric:tabular-nums; text-align:right; }
+    .source-note { margin-top:20px; padding-top:16px; border-top:1px solid #e2eae6; font-size:12px; }
+    #status { margin-top:13px; font-size:13px; }
+    #error { padding:16px; background:#fbe6df; color:#7d281d; }
+    .table-wrap { margin-top:23px; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    caption { text-align:left; font-size:16px; font-weight:600; padding-bottom:12px; }
+    th,td { padding:10px 12px; text-align:left; border-bottom:1px solid #dde6e1; }
+    th { color:#536d68; font-weight:500; }
+    td.num,th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    tr.selected { background:#e1eee8; }
+    button { border:0; padding:0; background:none; text-align:left; font:inherit; color:#205f51; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+    button:focus-visible,select:focus-visible { outline:2px solid #2a7165; outline-offset:3px; }
+    @media(max-width:900px) { main{padding:16px;} .workspace{grid-template-columns:1fr;} #scene{height:520px;} aside{padding:16px;} }
+    @media(max-width:500px) { h1{font-size:23px;} header{flex-direction:column;gap:10px;} #scene{height:430px;} .controls{gap:12px;} .rock-control{min-width:100%;} .modebar{max-width:100%;} }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Скважины в пространстве</h1><p id="summary"></p></div>
+    <span class="badge">СИНТЕТИЧЕСКИЕ ДАННЫЕ</span>
+  </header>
+  <div class="controls">
+    <label>Скважина<select id="well-choice"><option value="">Все скважины</option></select></label>
+    <label class="rock-control">Порода<select id="rock-choice"><option value="">Все породы</option></select></label>
+    <label>Вертикальный масштаб: <span id="scale-value">1,5×</span><input id="z-scale" type="range" min="1" max="4" step="0.5" value="1.5"></label>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <div class="workspace">
+    <div class="scene-wrap">
+      <div id="scene" role="img" aria-label="Интерактивная 3D-модель отдельных вертикальных скважин, разделённых на интервалы пород"></div>
+      <div class="scene-caption">Перетаскивание — вращение · колесо — масштаб · нажатие на слой — его параметры.<br>Диаметр столбиков условный: 8 м. Синие кольца — уровень воды. X/Y и высоты вымышлены.</div>
+    </div>
+    <aside aria-label="Параметры выбранного интервала">
+      <h2 id="selection-title">Выбранный интервал</h2>
+      <div id="interval-name"></div>
+      <dl id="interval-details"></dl>
+      <p class="source-note">Названия пород: легенда исходного PDF, страница 9. Цвета назначены для просмотра. Порядок и мощности слоёв сгенерированы.</p>
+      <p id="status" aria-live="polite"></p>
+      <p class="source-note"><!-- CONNECTION_MODE --></p>
+    </aside>
+  </div>
+  <div class="table-wrap"><table>
+    <caption id="table-caption"></caption>
+    <thead><tr><th>Интервал</th><th>Порода</th><th class="num">Глубина от–до, м</th><th class="num">Мощность, м</th></tr></thead>
+    <tbody id="interval-table"></tbody>
+  </table></div>
+</main>
+<!-- PLOTLY_BUNDLE -->
+<script>
+(() => {
+  'use strict';
+  const data = /* DATASET_JSON */ null;
+  const byId = Object.fromEntries(data.legend.lithologies.map(rock => [rock.id,rock]));
+  const scene = document.getElementById('scene');
+  const wellChoice = document.getElementById('well-choice');
+  const rockChoice = document.getElementById('rock-choice');
+  const scale = document.getElementById('z-scale');
+  const number = n => n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const allIntervals = data.wells.flatMap(well => well.intervals.map(interval => ({well,interval})));
+  let selected = allIntervals[0];
+  let activeTraces = [];
+  let rendering = Promise.resolve();
+  const options = (select,items) => items.forEach(([value,label]) => select.add(new Option(label,value)));
+  options(wellChoice,data.wells.map(w => [w.id,w.id]));
+  options(rockChoice,data.legend.lithologies.map(r => [r.id,`${r.id} · ${r.name}`]));
+  document.getElementById('summary').textContent = `${data.wells.length} скважины · ${allIntervals.length} интервалов · ${data.legend.lithologies.length} пород из легенды`;
+
+  function cylinder(well,interval) {
+    const n=16, x=[],y=[],z=[],i=[],j=[],k=[],r=data.display.well_radius_m;
+    for(const height of [interval.z_bottom_m,interval.z_top_m]) {
+      for(let s=0;s<n;s++) { const angle=2*Math.PI*s/n; x.push(well.x_m+r*Math.cos(angle));y.push(well.y_m+r*Math.sin(angle));z.push(height); }
+    }
+    x.push(well.x_m,well.x_m);y.push(well.y_m,well.y_m);z.push(interval.z_bottom_m,interval.z_top_m);
+    for(let s=0;s<n;s++) {
+      const next=(s+1)%n;
+      i.push(s,s,2*n,2*n+1);j.push(next,next+n,next,s+n);k.push(next+n,s+n,s,next+n);
+    }
+    const rock=byId[interval.lithology_id];
+    return {type:'mesh3d',x,y,z,i,j,k,color:rock.color,flatshading:false,showlegend:false,
+      name:rock.name,meta:{wellId:well.id,intervalId:interval.id},
+      lighting:{ambient:.7,diffuse:.8,specular:.12,roughness:.8},
+      hovertemplate:`<b>${well.id} · интервал ${interval.order}</b><br>${rock.id} · ${rock.name}<br>Глубина: ${number(interval.depth_top_m)}–${number(interval.depth_bottom_m)} м<br>Мощность: ${number(interval.depth_bottom_m-interval.depth_top_m)} м<extra></extra>`};
+  }
+  const meshes=allIntervals.map(({well,interval})=>({well,interval,trace:cylinder(well,interval)}));
+  const limits={x:[Math.min(...data.wells.map(w=>w.x_m))-16,Math.max(...data.wells.map(w=>w.x_m))+16],
+                y:[Math.min(...data.wells.map(w=>w.y_m))-16,Math.max(...data.wells.map(w=>w.y_m))+16],
+                z:[Math.min(...data.wells.map(w=>w.collar_z_m-w.total_depth_m))-5,Math.max(...data.wells.map(w=>w.collar_z_m))+10]};
+  const range=axis=>limits[axis][1]-limits[axis][0];
+  function aspect() {
+    const z=range('z')*Number(scale.value),maximum=Math.max(range('x'),range('y'),z);
+    const size=scene.clientWidth<500?1.05:1.4;
+    return {x:size*range('x')/maximum,y:size*range('y')/maximum,z:size*z/maximum};
+  }
+  function table(well,selectedId) {
+    document.getElementById('table-caption').textContent=`Интервалы скважины ${well.id}`;
+    const tbody=document.getElementById('interval-table');tbody.replaceChildren();
+    for(const interval of well.intervals) {
+      const tr=document.createElement('tr');
+      if(interval.id===selectedId)tr.className='selected';
+      const td=document.createElement('td'),button=document.createElement('button');
+      button.type='button';button.textContent=String(interval.order);
+      button.addEventListener('click',()=>{
+        selectInterval(well,interval);
+        if(rockChoice.value && rockChoice.value!==interval.lithology_id){rockChoice.value='';requestRender();}
+      });td.append(button);tr.append(td);
+      for(const [value,isNumber] of [[`${interval.lithology_id} · ${byId[interval.lithology_id].name}`,false],[`${number(interval.depth_top_m)}–${number(interval.depth_bottom_m)}`,true],[number(interval.depth_bottom_m-interval.depth_top_m),true]]) {
+        const cell=document.createElement('td');cell.textContent=value;if(isNumber)cell.className='num';tr.append(cell);
+      }
+      tbody.append(tr);
+    }
+  }
+  function selectInterval(well,interval) {
+    selected={well,interval};const rock=byId[interval.lithology_id];
+    document.getElementById('selection-title').textContent=`${well.id} · интервал ${interval.order}`;
+    const name=document.getElementById('interval-name');name.replaceChildren();
+    const swatch=document.createElement('span');swatch.className='rock-swatch';swatch.style.background=rock.color;name.append(swatch,`${rock.id} · ${rock.name}`);
+    const pairs=[['X, м',well.x_m],['Y, м',well.y_m],['Устье Z, м',well.collar_z_m],['Глубина от, м',interval.depth_top_m],['Глубина до, м',interval.depth_bottom_m],['Мощность, м',interval.depth_bottom_m-interval.depth_top_m],['Верх Z, м',interval.z_top_m],['Низ Z, м',interval.z_bottom_m]];
+    const details=document.getElementById('interval-details');details.replaceChildren();
+    for(const [label,value] of pairs){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=number(value);details.append(dt,dd);}
+    table(well,interval.id);
+  }
+  const axis=title=>({title:{text:title,font:{size:12}},gridcolor:'#e1e9e5',zeroline:false,tickfont:{size:11},showspikes:false});
+  const layout={paper_bgcolor:'#ffffff',font:{family:'system-ui,sans-serif',color:'#23463d'},margin:{l:26,r:12,t:20,b:18},
+    showlegend:false,uirevision:'synthetic-wells',scene:{
+      xaxis:{...axis('X, м'),range:limits.x},yaxis:{...axis('Y, м'),range:limits.y},zaxis:{...axis('Z, м'),range:limits.z},
+      aspectmode:'manual',aspectratio:aspect(),camera:{eye:{x:1.55,y:1.65,z:.85}},dragmode:'orbit'}};
+  const config={responsive:true,displaylogo:false,scrollZoom:true,modeBarButtonsToRemove:['toImage','hoverClosest3d'],showTips:false};
+
+  async function render() {
+    const visible=meshes.filter(m=>(!wellChoice.value||m.well.id===wellChoice.value)&&(!rockChoice.value||m.interval.lithology_id===rockChoice.value));
+    const wellIds=new Set(visible.map(m=>m.well.id));
+    const wells=data.wells.filter(w=>wellIds.has(w.id));
+    activeTraces=visible.map(m=>m.trace);
+    activeTraces.push({type:'scatter3d',mode:'text',x:wells.map(w=>w.x_m),y:wells.map(w=>w.y_m),z:wells.map(w=>w.collar_z_m+4),text:wells.map(w=>wells.length<=8?w.id:''),textfont:{size:11,color:'#294e43'},hoverinfo:'skip',showlegend:false});
+    const water={x:[],y:[],z:[],text:[]};
+    for(const well of wells){
+      for(let step=0;step<=24;step++){
+        const angle=2*Math.PI*step/24;
+        water.x.push(well.x_m+5.2*Math.cos(angle));water.y.push(well.y_m+5.2*Math.sin(angle));water.z.push(well.groundwater_z_m);
+        water.text.push(`${well.id}<br>Уровень воды: ${number(well.groundwater_z_m)} м<br>Глубина: ${number(well.groundwater_depth_m)} м`);
+      }
+      water.x.push(null);water.y.push(null);water.z.push(null);water.text.push('');
+    }
+    activeTraces.push({type:'scatter3d',mode:'lines',...water,line:{width:4,color:'#0b75b7'},hovertemplate:'%{text}<extra></extra>',showlegend:false});
+    document.getElementById('status').textContent=`Показано: ${wells.length} скважин, ${visible.length} интервалов.`;
+    if(visible.length) {
+      const keep=visible.find(m=>m.interval.id===selected.interval.id)||visible[0];selectInterval(keep.well,keep.interval);
+    } else {
+      document.getElementById('selection-title').textContent='Нет подходящих интервалов';
+      document.getElementById('interval-name').textContent='Измените выбранную скважину или породу.';
+      document.getElementById('interval-details').replaceChildren();document.getElementById('interval-table').replaceChildren();document.getElementById('table-caption').textContent='';
+    }
+    layout.scene.aspectratio=aspect();
+    await Plotly.react(scene,activeTraces,layout,config);
+    scene.dataset.ready='true';
+  }
+  function requestRender(){rendering=rendering.then(render).catch(showError);}
+  function showError(error){const el=document.getElementById('error');el.hidden=false;el.textContent=`Не удалось отобразить 3D: ${error.message||error}`;}
+  wellChoice.addEventListener('change',requestRender);rockChoice.addEventListener('change',requestRender);
+  scale.addEventListener('input',()=>{document.getElementById('scale-value').textContent=Number(scale.value).toLocaleString('ru-RU')+'×';if(window.Plotly)Plotly.relayout(scene,{'scene.aspectratio':aspect()}).catch(showError);});
+  if(!window.Plotly){showError(new Error('Библиотека Plotly не загрузилась.'));return;}
+  let resizeFrame;
+  new ResizeObserver(()=>{
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame=requestAnimationFrame(()=>{
+      if(scene.dataset.ready==='true')Plotly.Plots.resize(scene).then(()=>Plotly.relayout(scene,{'scene.aspectratio':aspect()})).catch(showError);
+    });
+  }).observe(scene);
+  rendering=render().then(()=>{
+    scene.on('plotly_click',event=>{
+      const point=event.points?.[0];if(!point)return;
+      const meta=point.data?.meta;if(!meta)return;
+      const match=allIntervals.find(item=>item.interval.id===meta.intervalId);
+      if(match)selectInterval(match.well,match.interval);
+    });
+  }).catch(showError);
+})();
+</script>
+</body>
+</html>
