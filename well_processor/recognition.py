@@ -1,6 +1,7 @@
 """Локальный OCR. Все прямоугольники возвращаются в пикселях исходного листа."""
 
 import json
+from hashlib import blake2b
 import re
 import shutil
 import subprocess
@@ -30,6 +31,8 @@ class LocalOCR:
     def __init__(self, directory):
         self.seconds = 0.0
         self.calls = 0
+        self.cache_hits = 0
+        self.cache = {}
         self.directory = Path(directory)
         self.file = self.directory / "ocr.png"
 
@@ -53,7 +56,7 @@ class LocalOCR:
             self.process.wait()
         self.process.stdout.close()
 
-    def read(self, source, box, *, lang="rus+eng", psm=11, max_side=1900, zoom=1, exclude=()):
+    def read(self, source, box, *, lang="rus+eng", psm=11, max_side=1900, zoom=1, exclude=(), whitelist=""):
         from time import perf_counter
         started = perf_counter()
         x0, y0, x1, y1 = box
@@ -68,14 +71,23 @@ class LocalOCR:
             cut = cut.resize((max(1, round(cut.width * scale)), max(1, round(cut.height * scale))),
                              Image.Resampling.LANCZOS)
         cut.info.clear()
-        cut.save(self.file, compress_level=1)
-        job = {"file": str(self.file), "lang": lang, "psm": psm}
-        self.process.stdin.write(json.dumps(job) + "\n")
-        self.process.stdin.flush()
-        line = self.process.stdout.readline()
-        if not line:
-            raise RuntimeError("Процесс OCR завершился до выдачи результата.")
-        reply = json.loads(line)
+        key = (cut.size, lang, psm, whitelist, blake2b(cut.tobytes(), digest_size=16).digest())
+        reply = self.cache.get(key)
+        if reply is None:
+            cut.save(self.file, compress_level=1)
+            job = {"file": str(self.file), "lang": lang, "psm": psm, "whitelist": whitelist}
+            self.process.stdin.write(json.dumps(job) + "\n")
+            self.process.stdin.flush()
+            line = self.process.stdout.readline()
+            if not line:
+                raise RuntimeError("Процесс OCR завершился до выдачи результата.")
+            reply = json.loads(line)
+            if len(self.cache) >= 128:
+                self.cache.pop(next(iter(self.cache)))
+            self.cache[key] = reply
+            self.calls += 1
+        else:
+            self.cache_hits += 1
         sx, sy = (x1 - x0) / cut.width, (y1 - y0) / cut.height
         words = []
         for row in reply["tsv"].splitlines():
@@ -87,7 +99,6 @@ class LocalOCR:
                       x0 + round((x+w)*sx), y0 + round((y+h)*sy))
             words.append(Word(fields[-1].strip(), bounds, float(fields[10]), tuple(fields[1:5])))
         self.seconds += perf_counter() - started
-        self.calls += 1
         return reply["text"].strip(), words
 
 

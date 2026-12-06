@@ -6,7 +6,7 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image
 
-from find_wellheads import detect
+from find_wellheads import detect, downward_collars
 from .recognition import is_elevation, well_identifier, well_labels
 
 
@@ -17,6 +17,7 @@ class Head:
     size: int
     similarity: float | None = None
     label: tuple | None = None
+    triangle_orientation: str | None = None
 
 
 def runs(indices, gap=1):
@@ -159,7 +160,8 @@ def geometric_heads(source, frame):
     for p in detect(crop):
         box = p["triangle_bbox_px"]
         result.append(Head(x0+round(p["x_px"]/scale), y0+round(p["y_px"]/scale),
-                           max(3, round((box[3]-box[1])/scale)), float(p["similarity"])))
+                           max(3, round((box[3]-box[1])/scale)), float(p["similarity"]),
+                           triangle_orientation=p["triangle_orientation"]))
     return result
 
 
@@ -226,7 +228,9 @@ def same_word(word, others):
 def header_evidence(source, frame, heads, ocr):
     x0, y0, x1, y1 = frame
     height = y1-y0
-    rows = surface_rows(heads, height)
+    # A steep or disconnected surface can expose only a subset of the downward
+    # signs. Preserve the sheet-wide label search on these drawings.
+    rows = surface_rows(heads, height) if any(p.triangle_orientation != "down" for p in heads) else []
     if rows:
         bands = []
         for row in rows:
@@ -290,6 +294,15 @@ def nearby_stem(source, label):
         return None
     h = max(5, top.height, lower.height)
     x, y = lower.cx, lower.box[3]
+    context = clamp((x-4.5*h, y-.2*h, x+4.5*h, y+9*h), source.size)
+    gray = np.asarray(source.crop(context).convert("L"))
+    center = x-context[0]
+    box = clamp((center-2.4*h, y-context[1], center+2.4*h, y-context[1]+4.5*h), (gray.shape[1], gray.shape[0]))
+    matches = [m for m, _ in downward_collars(gray, box) if abs(m.x_px-center) <= 1.25*h]
+    if matches:
+        match = min(matches, key=lambda m: (abs(m.x_px-center)/h + .15*m.bbox_px[1]/h, -m.similarity))
+        return Head(context[0]+match.x_px, context[1]+match.base_y_px, match.bbox_px[3]-match.bbox_px[1],
+                    match.similarity, label, "down")
     box = clamp((x-2.4*h, y, x+2.4*h, y+7*h), source.size)
     native = np.asarray(source.crop(box).convert("L"))
     ink = native < 165

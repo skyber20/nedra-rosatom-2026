@@ -13,7 +13,7 @@ from .records import read_json, sha256, write_json
 from .trial import replay
 
 
-def export(root, target, preview=None):
+def export(root, target, preview=None, *, node=None, artifact_modules=None):
     root, target = map(Path, (root, target))
     review = root / "review"
     profile = read_json(root / "times.json")
@@ -36,6 +36,8 @@ def export(root, target, preview=None):
     ):
         replay(root, photo["folder"])
     req = read_json(root / "request/request.json")
+    from .validation import validate_geometry
+    validate_geometry(req)
     labels = validate_result(root / "request", read_json(root / "labels.json"))
     profile["validate"] = max(previous, time.perf_counter() - t)
     from .ore_observations import measure
@@ -101,8 +103,8 @@ def export(root, target, preview=None):
             ),
         )
         args = SimpleNamespace(
-            node=os.getenv("NEDRA_NODE"),
-            artifact_modules=os.getenv("NEDRA_ARTIFACT_MODULES"),
+            node=node or os.getenv("NEDRA_NODE"),
+            artifact_modules=artifact_modules or os.getenv("NEDRA_ARTIFACT_MODULES"),
         )
         _node(args, ["single", bundle, out])
         profile["xlsx"] = time.perf_counter() - start
@@ -121,6 +123,13 @@ def export(root, target, preview=None):
                         assert old in content, marker
                         content = content.replace(old, f">{value:.6f}<".encode())
                 dst.writestr(info, content)
+        with ZipFile(final) as check:
+            import xml.etree.ElementTree as ET
+            ns = {"s": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+            sheets = ET.fromstring(check.read("xl/workbook.xml")).findall("s:sheets/s:sheet", ns)
+            sheet = ET.fromstring(check.read("xl/worksheets/sheet1.xml"))
+            if len(sheets) != 1 or sheets[0].get("name") != "Sheet1" or sheet.findall(".//s:c[@t='e']", ns):
+                raise ValueError("Excel не прошёл проверку единственного листа и значений ячеек")
         os.replace(final, target)
         profile["wall_to_publication"] = time.time() - profile["started"]
         write_json(root / "times.json", profile)

@@ -61,6 +61,8 @@ def id_legend(directory, legend):
     if not resource or entries is None:
         raise ValueError("Для сравнения по ID нужен проверенный коллаж")
     path, digest = resource
+    if file_hash(path) != digest:
+        raise ValueError("Изменились печатные образцы легенды")
     if legend.get("kind") == "combined-id-atlas":
         return path.read_bytes(), [e["code"] for e in entries]
     packaged = SERIES_CATALOGS.get((legend["source_sha256"], legend["page"]))
@@ -202,7 +204,7 @@ def responses(config, content, schema, name, timeout, parse):
     }
 
 
-def label_request(directory, output, config, *, workers=3, timeout=90, audit=None):
+def label_request(directory, output, config, *, workers=4, timeout=30, audit=None):
     from concurrent.futures import ThreadPoolExecutor
     from .legend_vlm import (
         RESULT_SCHEMA,
@@ -279,7 +281,20 @@ def label_request(directory, output, config, *, workers=3, timeout=90, audit=Non
         path = directory / primary["image"]
         if file_hash(path) != primary["sha256"]:
             raise ValueError("Изменились фрагменты")
-        ans = ask("primary", list(keys), path.read_bytes(), OVERVIEW_PROMPT if batch.get("overview") else PROMPT)
+        try:
+            ans = ask("primary", list(keys), path.read_bytes(), OVERVIEW_PROMPT if batch.get("overview") else PROMPT)
+        except (URLError, TimeoutError, ValueError, KeyError) as error:
+            if not batch.get("overview"):
+                raise
+            from .alternate_readers import local_rows, saved_stroke_board
+            from .canny_lithology import legend_strokes
+            png, observed = saved_stroke_board(directory, request, well, ids)
+            rows = local_rows(png, observed, codes, legend_strokes(reference, tuple(codes)))
+            failure = type(error).__name__
+            for row in rows:
+                row["provider_error"] = failure
+            return rows, [{"well": well["number"], "ids": ids, "fallback": LOCAL_MODEL,
+                           "error": failure, "status": getattr(error, "code", None)}]
         if "adaptive" in batch:
             blank = {
                 i["id"]

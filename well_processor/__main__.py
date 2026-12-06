@@ -10,6 +10,8 @@ def main():
     upload.add_argument("--port", type=int, default=8765)
     upload.add_argument("--example", type=Path, help="Каталог обработанного листа для кнопки «Открыть пример»")
     upload.add_argument("--env-file", type=Path, help="Настройки серверной VLM для выдачи Excel")
+    upload.add_argument("--workflow-config", type=Path, help="JSON с путями весов, легендой и настройками VLM")
+    upload.add_argument("--legacy", action="store_true", help="Только прежний просмотр нарезки")
     extract = commands.add_parser("extract", help="Обработать лист из командной строки")
     extract.add_argument("input", type=Path)
     extract.add_argument("output", type=Path, help="Новый каталог для результата")
@@ -18,7 +20,7 @@ def main():
     contacts = commands.add_parser("contacts", help="Найти кандидаты границ по разрезам из готового manifest.json")
     contacts.add_argument("input", type=Path, help="Каталог результата extract")
     contacts.add_argument("output", type=Path, help="Новый каталог для трасс и точек")
-    contacts.add_argument("--checkpoint", type=Path, required=True, help="Веса ContactNet")
+    contacts.add_argument("--checkpoint", type=Path, required=True, help="Веса модели пересечений из well_contacts")
     contacts.add_argument("--threshold", type=float, help="Порог опоры на границу (по умолчанию из весов)")
     contacts.add_argument("--threads", type=int, default=4)
     from .develop import register_parser, workbook_args
@@ -32,7 +34,7 @@ def main():
             parser.error(str(error))
     elif args.command == "serve":
         from .web import serve
-        serve(args.host, args.port, args.example, env_file=args.env_file)
+        serve(args.host, args.port, args.example, env_file=args.env_file, workflow_config=args.workflow_config, legacy=args.legacy)
     elif args.command == "contacts":
         from .contacts import trace_extraction
         trace_extraction(args.input, args.output, args.checkpoint, threshold=args.threshold, threads=args.threads)

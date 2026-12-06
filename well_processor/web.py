@@ -80,6 +80,10 @@ class Handler(BaseHTTPRequestHandler):
             page = int(args.get("page", ["1"])[0])
             if target.path == "/api/workbook":
                 series = int(args.get("series", ["0"])[0])
+                method = args.get("method", ["unet"])[0]
+                reader = args.get("reader", ["auto"])[0]
+                if method not in {"unet", "nvidia", "cv"} or reader not in {"auto", "local", "overview", "develop"}:
+                    raise ValueError("Неизвестный детектор или способ определения породы.")
                 raster = int(args["raster"][0]) if "raster" in args else None
                 if raster is None and Path(args.get("name", [""])[0]).suffix.lower() in {".jpg", ".jpeg", ".tif", ".tiff", ".png"}:
                     raster = 1
@@ -104,7 +108,12 @@ class Handler(BaseHTTPRequestHandler):
             return
         if target.path == "/api/workbook":
             try:
-                config = load_config(getattr(self.server, "vlm_env_file", None))
+                env_file = getattr(self.server, "vlm_env_file", None)
+                config = load_config(env_file, offline=True) if reader == "local" else load_config(env_file)
+                if reader not in {"local", "auto"}:
+                    if config.get("reader") == "local":
+                        raise ValueError("Для выбранного способа нужен настроенный API")
+                    config["reader"] = reader
             except (OSError, ValueError):
                 self.error_json(503, "На сервере не настроена модель для распознавания пород.")
                 return
@@ -124,7 +133,12 @@ class Handler(BaseHTTPRequestHandler):
                         remaining -= len(block)
                 if target.path == "/api/workbook":
                     book = work / "section.xlsx"
-                    live_workbook(path, work / "run", book, series, page, raster, None, 4, config)
+                    workflow = getattr(self.server, "workflow", None)
+                    options = {"detector": method} if method != "unet" else {}
+                    if workflow:
+                        options.update(detector=method, checkpoint=workflow.checkpoints.get(method),
+                                       threshold=workflow.thresholds.get(method), catalog=workflow.catalog, device=workflow.device)
+                    live_workbook(path, work / "run", book, series, page, raster, None, 4, config, **options)
                     self.send_archive(book, {}, workbook_name=Path(name).stem + ".xlsx")
                     return
                 result = process_upload(path, work / "result", original_name=name, page=page,
@@ -150,9 +164,16 @@ class Handler(BaseHTTPRequestHandler):
             self.send_archive(archive, headers)
 
 
-def serve(host, port, example=None, *, env_file=None):
-    with tempfile.TemporaryDirectory(prefix="section-example-") as work, ThreadingHTTPServer((host, port), Handler) as server:
-        server.vlm_env_file = env_file
+def serve(host, port, example=None, *, workflow_config=None, legacy=False, env_file=None):
+    handler = Handler
+    workflow = None
+    if not legacy:
+        from .workflow import Workflow
+        from .workflow_web import WorkflowHandler
+        workflow, handler = Workflow(workflow_config, env_file=env_file), WorkflowHandler
+    with tempfile.TemporaryDirectory(prefix="section-example-") as work, ThreadingHTTPServer((host, port), handler) as server:
+        server.workflow = workflow
+        server.vlm_env_file = env_file or (workflow.env_file if workflow and workflow.env_file.is_file() else None)
         if example is not None:
             manifest = json.loads((Path(example)/"manifest.json").read_text(encoding="utf-8"))
             if not manifest["sections"]:

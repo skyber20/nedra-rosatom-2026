@@ -12,3 +12,5 @@ outputs/synthetic-wells/preview-desktop.png
 outputs/synthetic-wells/preview-mobile.png
 outputs/synthetic-wells/source/
 dataset/
+.env
+/outputs/workbench-jobs/

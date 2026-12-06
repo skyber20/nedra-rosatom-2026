@@ -147,6 +147,12 @@ def measure(root, request, folder):
                         for w in group:
                             hits = list(printed.get(w["id"], ()))
                             if folder in (1, 3):
+                                for zone in w.get("red_ore_intervals", []):
+                                    start, end = zone["from_m"], zone["to_m"]
+                                    if (start is not None and end is not None and 0 <= start < end
+                                            and zone["axis_supported"] and zone["mark_evidence"] == "mark_confirmed"
+                                            and not any(h["from_m"] < end and start < h["to_m"] for h in hits)):
+                                        hits.append(dict(from_m=start, to_m=end, grade_min_pct=.01, method="confirmed_red_zone"))
                                 for below in (False, True):
                                     for bar in _bars(image, w, below=below):
                                         if not any(h["from_m"] < bar["to_m"] and bar["from_m"] < h["to_m"] for h in hits):

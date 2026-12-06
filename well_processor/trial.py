@@ -16,7 +16,8 @@ LEGENDS = Path(__file__).with_name("develop_assets") / "legends"
 SERIES = {1: "folder1-page9", 2: "folder2-page24", 3: "folder3-page1"}
 
 
-def prepare(source, root, folder, page, raster, expected, threads, *, live=False, reader="overview"):
+def prepare(source, root, folder, page, raster, expected, threads, *, live=False, reader="overview",
+            detector="unet", checkpoint=None, threshold=None, progress=None, catalog=None, device="auto"):
     from pypdf import PdfReader
     from .pipeline import process_upload
     from .contacts import trace_extraction
@@ -62,6 +63,8 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
         seconds[name] = time.perf_counter() - start
         write_json(root / "times.json", seconds)
 
+    if progress:
+        progress("sections", "Разделяем лист, ищем устья и читаем подписи.")
     phase(
         "extract",
         lambda: process_upload(
@@ -79,15 +82,25 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
     if folder and matched and folder != matched:
         raise ValueError(f"Исходный растр соответствует печатной легенде папки {matched}")
     folder = folder or matched
+    if progress:
+        progress("scale", "Проверяем масштаб каждой панели.")
+        progress("wells", "Устья привязаны к панелям.")
+        progress("contacts", "Находим пересечения по осям скважин.")
+    from .workflow import detector_weights
+    checkpoint = checkpoint or detector_weights(detector)
+    if detector != "cv" and not checkpoint.is_file():
+        raise ValueError(f"Нет весов для {detector}: {checkpoint}")
     phase(
         "contacts",
         lambda: trace_extraction(
             root / "extraction",
             root / "traces",
-            Path(__file__).resolve().parents[1] / "weights/unet.pt",
-            threshold=0.35,
+            checkpoint,
+            method={"nvidia": "segformer-b2", "unet": "unet", "cv": "cv"}[detector],
+            threshold=threshold if threshold is not None else (.35 if detector == "unet" else None),
             threads=threads,
             focused=live,
+            device=device,
         ),
     )
 
@@ -97,10 +110,12 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
                 root / "extraction",
                 root / "traces",
                 out,
-                legend_catalog=LEGENDS / (SERIES[folder] + ".json") if folder else None,
-                combined=not folder, reader=reader if live else None,
+                legend_catalog=catalog or (LEGENDS / (SERIES[folder] + ".json") if folder else None),
+                combined=not folder and not catalog, reader=reader if live else None, progress=progress,
             )
 
+    if progress:
+        progress("water", "Проверяем воду, забои и границы интервалов.")
     phase("panels", panels)
     if live:
         (root / "review").mkdir(exist_ok=True)
@@ -115,6 +130,11 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
             "requested_folder": requested_folder,
             "requested_raster": requested_raster,
             "reader": reader if live else "replay",
+            "detector": detector,
+            "device": device,
+            "checkpoint_sha256": sha256(checkpoint) if checkpoint else None,
+            "threshold": threshold,
+            "catalog_sha256": sha256(catalog) if catalog else None,
             "page": page,
             "object_index": raster,
             "object": str(key) if key is not None else None,
@@ -125,34 +145,46 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
     )
 
 
-def live_workbook(source, root, target, folder, page, raster, expected, threads, config, workers=3, *, canny_report=None):
+def live_workbook(source, root, target, folder, page, raster, expected, threads, config, workers=4, *, canny_report=None,
+                  detector="unet", checkpoint=None, threshold=None, progress=None, catalog=None, device="auto"):
     """Run the same observed raster-to-single-sheet path on a PDF member or a standalone image."""
     from .trial_export import export
     from .visual_reader import label_request
 
     if canny_report is not None and canny_report.resolve() == target.resolve():
         raise ValueError("Для отчёта Canny и для Excel нужны разные пути")
-    reader = config.get("reader", "overview")
+    reader = config.get("reader", "develop")
+    options = dict(live=True, reader=reader, detector=detector, checkpoint=checkpoint, threshold=threshold,
+                   progress=progress, catalog=catalog, device=device)
     if not (root / "source.json").exists():
         from .develop import new_directory
         if root.is_dir() and not any(root.iterdir()):
             # Support an existing empty destination without replacing its permissions.
             with TemporaryDirectory(dir=root) as work:
                 staged = Path(work)/"prepared"
-                prepare(source, staged, folder, page, raster, expected, threads, live=True, reader=reader)
+                prepare(source, staged, folder, page, raster, expected, threads, **options)
                 for item in sorted(staged.iterdir(), key=lambda p: p.name == "source.json"):
                     item.rename(root/item.name)
         else:
             with new_directory(root) as staged:
-                prepare(source, staged, folder, page, raster, expected, threads, live=True, reader=reader)
+                prepare(source, staged, folder, page, raster, expected, threads, **options)
     else:
         metadata = read_json(root / "source.json")
         original = read_json(root / "extraction/manifest.json")["source"]
         if ((metadata.get("requested_folder", metadata["folder"]), metadata["page"], metadata.get("requested_raster", metadata["object_index"])) != (folder, page, raster)
-                or metadata.get("reader", reader) != reader):
+                or metadata.get("reader", reader) != reader or metadata.get("detector", "unet") != detector
+                or metadata.get("device", "auto") != device
+                or metadata.get("threshold") != threshold or metadata.get("catalog_sha256") != (sha256(catalog) if catalog else None)):
             raise ValueError("Каталог прогона относится к другому растру или серии")
         if sha256(source) != original["sha256"] or (expected and metadata["sha256"] != expected):
             raise ValueError("Исходный файл изменился")
+        if "checkpoint_sha256" in metadata:
+            from .workflow import detector_weights
+            weights = checkpoint or detector_weights(detector)
+            if metadata["checkpoint_sha256"] != (sha256(weights) if weights else None):
+                raise ValueError("Сохранённые пересечения рассчитаны другими весами")
+    if progress:
+        progress("vlm", "Сопоставляем интервалы с печатными образцами.")
     if not (root / "labels.json").exists():
         if reader == "local":
             from .alternate_readers import label_local
@@ -168,7 +200,10 @@ def live_workbook(source, root, target, folder, page, raster, expected, threads,
         from .canny_lithology import write_report
 
         write_report(root / "request", root / "labels.json", canny_report)
-    return export(root, target)
+    if progress:
+        progress("excel", "Проверяем привязки и записываем один лист Excel.")
+    runtime = {k:config[k] for k in ("node", "artifact_modules") if config.get(k)}
+    return export(root, target, **runtime)
 
 
 def single(args):
@@ -181,12 +216,14 @@ def single(args):
         if config.get("reader") == "local" and args.reader != "local":
             raise ValueError("Для выбранного DeepSeek укажите --env-file или переменные VLM_*")
         config["reader"] = args.reader
+    options = dict(canny_report=getattr(args, "canny_report", None), detector=args.detector,
+                   checkpoint=args.checkpoint, device=args.device)
     if args.run_dir is not None:
         return live_workbook(args.input, args.run_dir, args.output, args.series, args.page,
-                             args.raster, None, args.threads, config, args.workers, canny_report=getattr(args, "canny_report", None))
+                             args.raster, None, args.threads, config, args.workers, **options)
     with TemporaryDirectory() as work:
         return live_workbook(args.input, Path(work), args.output, args.series, args.page,
-                             args.raster, None, args.threads, config, args.workers, canny_report=getattr(args, "canny_report", None))
+                             args.raster, None, args.threads, config, args.workers, **options)
 
 
 def match_token(token, folder):

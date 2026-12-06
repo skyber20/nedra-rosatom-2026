@@ -5,7 +5,7 @@ from io import BytesIO
 import json
 from math import ceil
 import os
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
@@ -14,6 +14,13 @@ from .records import read_json, sha256
 
 
 RESULT_SCHEMA = "nedra/develop-labels-v1"
+
+
+class VLMError(ValueError):
+    def __init__(self, kind, message):
+        super().__init__(message)
+        self.kind = kind
+
 LEGEND_PROMPT = """Прочитай условные обозначения геологического разреза.
 Перепиши только литологии, у которых видны знак и надпись. Сохрани составные названия.
 Для разных знаков заведи разные коды L01, L02 и т.д. В поле pattern опиши штриховку
@@ -48,17 +55,36 @@ def _chat(endpoint, model, key, content, timeout, *, reasoning_effort=None):
     headers = {"Content-Type": "application/json"}
     if key:
         headers["Authorization"] = "Bearer " + key
-    request = Request(endpoint.rstrip("/") + "/chat/completions",
+    responses = urlsplit(endpoint).hostname == "api.tf.selcloud.ru"
+    if responses:
+        converted = [{"type": "input_text", "text": item["text"]} if item["type"] == "text" else
+                     {"type": "input_image", "image_url": item["image_url"]["url"]} for item in content]
+        body = {"model": model, "input": [{"role": "user", "content": converted}], "temperature": 0,
+                "reasoning": {"effort": reasoning_effort or "none"}, "max_output_tokens": 8192,
+                "text": {"format": {"type": "json_object"}}}
+    request = Request(endpoint.rstrip("/") + ("/responses" if responses else "/chat/completions"),
                       data=json.dumps(body, ensure_ascii=False).encode(), headers=headers, method="POST")
     try:
         with urlopen(request, timeout=timeout) as response:
             result = json.load(response)
     except HTTPError as error:
-        raise ValueError(f"VLM вернул HTTP {error.code}") from error
+        raise VLMError("http_error", f"Сервер VLM вернул HTTP {error.code}.") from error
+    except (TimeoutError, URLError, ConnectionError) as error:
+        raise VLMError("connection_failed", "Соединение с сервером VLM не установлено или прервано по тайм-ауту.") from error
     try:
+        if responses:
+            aliases = {"deepseek-v4.1-flash-1017", "deepseek-v4-1-flash-1017"} if model in {
+                "deepseek-v4.1-flash-1017", "deepseek-v4-1-flash-1017"} else {model}
+            if result.get("status") != "completed" or result.get("model") not in aliases:
+                raise ValueError("VLM не завершила ответ или вернула другую модель")
+            texts = [p["text"] for m in result.get("output", []) if m.get("type") == "message"
+                     for p in m.get("content", []) if p.get("type") == "output_text"]
+            if len(texts) != 1:
+                raise ValueError("Ожидался один JSON-ответ VLM")
+            return _object(texts[0])
         return _object(result["choices"][0]["message"]["content"])
     except (IndexError, KeyError, TypeError, AttributeError, ValueError) as error:
-        raise ValueError("VLM должен вернуть JSON в choices[0].message.content") from error
+        raise VLMError("invalid_response", "VLM вернула неполный или некорректный JSON-ответ.") from error
 
 
 def _labels(rows, allowed_ids, codes):
@@ -188,7 +214,7 @@ def label(args, *, chat=None):
         from .visual_reader import label_request
         workers = getattr(args, "workers", None)
         return label_request(args.request,args.output,{"VLM_BASE_URL":args.endpoint,"VLM_MODEL":args.model,
-                            "VLM_API_KEY":os.environ["VLM_API_KEY"]},workers=3 if workers is None else workers,timeout=args.timeout)
+                            "VLM_API_KEY":getattr(args,"api_key",None) or os.environ.get("VLM_API_KEY") or os.environ["SELECTEL_API_KEY"]},workers=3 if workers is None else workers,timeout=args.timeout)
     chat = _chat if chat is None else chat
     if endpoint.scheme not in ("http", "https") or not endpoint.hostname or endpoint.query or endpoint.fragment:
         raise ValueError("Укажите базовый HTTP(S) URL VLM, обычно с /v1")
@@ -199,7 +225,8 @@ def label(args, *, chat=None):
     path = args.request / "request.json"
     request = read_json(path)
     portal = request["legend"]
-    key = os.environ.get("VLM_API_KEY")
+    key = getattr(args, "api_key", None) or os.environ.get("VLM_API_KEY") or os.environ.get("SELECTEL_API_KEY")
+    effort = getattr(args, "reasoning_effort", None)
     legend, swatch = request_reference(args.request, portal)
     reference_images = []
     reference_hint = ""
@@ -252,6 +279,8 @@ def label(args, *, chat=None):
             result = chat(args.endpoint, args.model, key,
                            [{"type": "text", "text": prompt}, *reference_images, overview, patches], args.timeout,
                            reasoning_effort=effort)
+        except VLMError:
+            raise
         except (OSError, ValueError) as error:
             raise ValueError(f"VLM, скважина {well['number'] or well['id']}: {error}") from error
         rows = _model_labels(result["labels"], ids, codes)
@@ -266,6 +295,15 @@ def label(args, *, chat=None):
                                           rows, pending, legend, codes, chat=chat)
         return rows
 
+    def run_batch(job):
+        try:
+            return read_batch(job)
+        except (OSError, ValueError, KeyError) as error:
+            recover = getattr(args, "on_batch_error", None)
+            if recover is None:
+                raise
+            return recover(*job, error)
+
     jobs = [(well, batch) for well in request["wells"] for batch in well["panels"]["batches"]]
     workers = getattr(args, "workers", None)
     if workers is None:
@@ -273,11 +311,11 @@ def label(args, *, chat=None):
     if workers < 1:
         raise ValueError("Число параллельных батчей должно быть положительным")
     if workers == 1 or len(jobs) < 2:
-        labels = [row for job in jobs for row in read_batch(job)]
+        labels = [row for job in jobs for row in run_batch(job)]
     else:
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(max_workers=min(workers, len(jobs))) as pool:
-            labels = [row for batch_rows in pool.map(read_batch, jobs) for row in batch_rows]
+            labels = [row for batch_rows in pool.map(run_batch, jobs) for row in batch_rows]
     _review_internal_lines(args.request, request, labels)
     result = {"schema": RESULT_SCHEMA, "request_sha256": sha256(path), "producer": args.model,
               "legend": legend, "labels": labels}

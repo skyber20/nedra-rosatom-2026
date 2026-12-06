@@ -140,7 +140,7 @@ def compare_request(directory, labels):
         intervals = {i["id"]: i for i in well["intervals"]}
         for batch in well.get("panels", {}).get("batches", []):
             desc = batch.get("adaptive")
-            if not desc:
+            if not desc and not batch.get("overview"):
                 continue
             if references is None:
                 legend = request["legend"]
@@ -151,13 +151,18 @@ def compare_request(directory, labels):
                 legend_hash = sha256(png).hexdigest()
                 codes = tuple(ordered)
                 references = legend_strokes(png, codes)
-            data = (directory / desc["image"]).read_bytes()
-            if sha256(data).hexdigest() != desc["sha256"]:
-                raise ValueError("Изменились фрагменты штриховок")
             ids = batch["interval_ids"]
             if len(set(ids)) != len(ids) or set(ids).intersection(votes) or not set(ids).issubset(intervals):
                 raise ValueError("Некорректная привязка строк панели к интервалам")
-            votes.update(board_votes(data, [intervals[i] for i in ids], codes, references))
+            if desc:
+                data = (directory / desc["image"]).read_bytes()
+                if sha256(data).hexdigest() != desc["sha256"]:
+                    raise ValueError("Изменились фрагменты штриховок")
+                observed = [intervals[i] for i in ids]
+            else:
+                from .alternate_readers import saved_stroke_board
+                data, observed = saved_stroke_board(directory, request, well, ids)
+            votes.update(board_votes(data, observed, codes, references))
         for key in intervals:
             answer = answers[key]
             vote = votes.get(key)
