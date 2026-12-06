@@ -1,3 +1,4 @@
 # Review the editable viewer and generator in synthetic/.
 /outputs/synthetic-wells/wells_3d_web.html linguist-generated=true
 /outputs/synthetic-wells/synthetic_wells.json linguist-generated=true
+/weights/*.pt filter=lfs diff=lfs merge=lfs -text

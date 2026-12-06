@@ -37,15 +37,12 @@ class NoRedirect(HTTPRedirectHandler):
 def load_config(path, *, offline=False):
     if offline:
         return {"VLM_MODEL": LOCAL_MODEL, "reader": "local"}
-    env = {}
-    if path:
-        for line in Path(path).read_text().splitlines():
-            key, sep, val = line.strip().partition("=")
-            if sep and key in {"VLM_BASE_URL", "VLM_MODEL", "VLM_API_KEY"}:
-                env[key] = val.strip().strip("\"'")
-    for key in ("VLM_BASE_URL", "VLM_MODEL", "VLM_API_KEY"):
-        if os.getenv(key):
-            env[key] = os.environ[key]
+    from .workflow import credentials
+    if path and not Path(path).is_file():
+        raise FileNotFoundError(path)
+    env = credentials(Path(path) if path else None)
+    if not env.get("VLM_API_KEY") and env.get("SELECTEL_API_KEY"):
+        env["VLM_API_KEY"] = env["SELECTEL_API_KEY"]
     missing = [
         key for key in ("VLM_BASE_URL", "VLM_MODEL", "VLM_API_KEY") if not env.get(key)
     ]
@@ -53,7 +50,7 @@ def load_config(path, *, offline=False):
         return {"VLM_MODEL": LOCAL_MODEL, "reader": "local"}
     if missing:
         raise ValueError("Для подключения к VLM задайте " + ", ".join(missing))
-    return env
+    return {k: env[k] for k in ("VLM_BASE_URL", "VLM_API_KEY", "VLM_MODEL")}
 
 
 def id_legend(directory, legend):

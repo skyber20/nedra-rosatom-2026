@@ -241,29 +241,34 @@ def header_evidence(source, frame, heads, ocr):
         bands = [(y0, y1)]
     word_pairs, anchors = [], []
     tile_width = max(220, min(1550, round((x1-x0)*.65)))
+
+    def read_tiles(boxes, **options):
+        if callable(getattr(type(ocr), "read_many", None)):
+            return ocr.read_many(source, boxes, **options)
+        return [ocr.read(source, box, **options) for box in boxes]
+
     for a, b in bands:
-        for ya, yb in tile_ranges(a, b, 880, 140):
-            for xa, xb in tile_ranges(x0, x1, tile_width, max(40, tile_width//8)):
-                _, words = ocr.read(source, (xa, ya, xb, yb), zoom=2)
-                # At an interior tile edge OCR can confidently read only the last
-                # digits of a number. An overlapping tile contains the full word.
-                whole_words = [word for word in words
-                               if (xa == x0 or word.box[0] > xa+2)
-                               and (xb == x1 or word.box[2] < xb-2)
-                               and (ya == a or word.box[1] > ya+2)
-                               and (yb == b or word.box[3] < yb-2)]
-                word_pairs.extend(well_labels(whole_words))
-                anchors.extend(word for word in whole_words if word.confidence >= 75
-                               and (is_elevation(word) or well_identifier(word)))
-    # Search independently of the first surface pass. Overlap preserves complete
-    # two-line headings at tile edges, including parts with no triangle hits.
+        boxes = [(xa, ya, xb, yb) for ya, yb in tile_ranges(a, b, 880, 140)
+                 for xa, xb in tile_ranges(x0, x1, tile_width, max(40, tile_width//8))]
+        for (xa, ya, xb, yb), (_, words) in zip(boxes, read_tiles(boxes, zoom=2), strict=True):
+            # At an interior tile edge OCR can confidently read only the last
+            # digits of a number. An overlapping tile contains the full word.
+            whole_words = [word for word in words
+                           if (xa == x0 or word.box[0] > xa+2)
+                           and (xb == x1 or word.box[2] < xb-2)
+                           and (ya == a or word.box[1] > ya+2)
+                           and (yb == b or word.box[3] < yb-2)]
+            word_pairs.extend(well_labels(whole_words))
+            anchors.extend(word for word in whole_words if word.confidence >= 75
+                           and (is_elevation(word) or well_identifier(word)))
+    # Search all rows even where the geometry pass found no triangles.
     if rows:
-        for ya, yb in tile_ranges(y0, y1, 1500, 170):
-            for xa, xb in tile_ranges(x0, x1, 2250, 200):
-                _, wide = ocr.read(source, (xa, ya, xb, yb), max_side=1550)
-                for pair in well_labels(wide):
-                    if min(pair[1].confidence, pair[2].confidence) >= 55:
-                        word_pairs.append(pair)
+        boxes = [(xa, ya, xb, yb) for ya, yb in tile_ranges(y0, y1, 1500, 170)
+                 for xa, xb in tile_ranges(x0, x1, 2250, 200)]
+        for _, wide in read_tiles(boxes, max_side=1550):
+            for pair in well_labels(wide):
+                if min(pair[1].confidence, pair[2].confidence) >= 55:
+                    word_pairs.append(pair)
     seen = {True: [], False: []}
     for _, upper, lower in word_pairs:
         if min(upper.confidence, lower.confidence) >= 80:

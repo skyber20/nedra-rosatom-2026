@@ -97,7 +97,8 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
             root / "traces",
             checkpoint,
             method={"nvidia": "segformer-b2", "unet": "unet", "cv": "cv"}[detector],
-            threshold=threshold if threshold is not None else (.35 if detector == "unet" else None),
+            threshold=threshold if threshold is not None else (
+                .35 if detector != "cv" and checkpoint.resolve() == detector_weights(detector).resolve() else None),
             threads=threads,
             focused=live,
             device=device,
@@ -217,7 +218,7 @@ def single(args):
             raise ValueError("Для выбранного DeepSeek укажите --env-file или переменные VLM_*")
         config["reader"] = args.reader
     options = dict(canny_report=getattr(args, "canny_report", None), detector=args.detector,
-                   checkpoint=args.checkpoint, device=args.device)
+                   checkpoint=args.checkpoint, device=args.device, threshold=args.threshold)
     if args.run_dir is not None:
         return live_workbook(args.input, args.run_dir, args.output, args.series, args.page,
                              args.raster, None, args.threads, config, args.workers, **options)

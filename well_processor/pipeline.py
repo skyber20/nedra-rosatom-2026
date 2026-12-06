@@ -293,7 +293,8 @@ def process_upload(path, output, *, page=1, original_name=None, include_wells=Tr
                     if pdf_image and sheet.info.get("pdf_image") != pdf_image:
                         continue
                     _process_sheet(sheet, result, root, ocr, include_wells, read_well_marks)
-        result["ocr_timing"] = {"seconds":getattr(ocr,"seconds",0), "reads":getattr(ocr,"calls",0)}
+        result["ocr_timing"] = {"seconds":getattr(ocr,"seconds",0), "reads":getattr(ocr,"calls",0),
+                                "cache_hits":getattr(ocr,"cache_hits",0)}
         if not result["sources"]:
             raise ValueError(f"Растр {pdf_image} отсутствует на странице {page}")
         sources, sections = result["sources"], result["sections"]

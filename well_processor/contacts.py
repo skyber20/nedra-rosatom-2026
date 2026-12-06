@@ -233,6 +233,14 @@ def _section(section, input_dir, destination, model, settings, tile, stride, kin
 def _loaded_network(checkpoint, digest, device, method):
     import torch
     from experiments.well_contacts.models import load_model
+    with checkpoint.open("rb") as stream:
+        if stream.read(80).startswith(b"version https://git-lfs.github.com/spec/v1"):
+            raise ValueError(f"{checkpoint.name} — указатель Git LFS. Загрузите веса командой git lfs pull")
+    weights = Path(__file__).resolve().parents[1]/"weights"
+    if checkpoint.parent == weights and (weights/"manifest.json").is_file():
+        published = next((v for v in read_json(weights/"manifest.json")["models"] if Path(v["file"]).name == checkpoint.name), None)
+        if published and (published["sha256"] != digest or published["bytes"] != checkpoint.stat().st_size):
+            raise ValueError(f"{checkpoint.name} не совпадает с опубликованным манифестом весов")
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     kind = state.get("kind", "unet")
     if method is not None and kind != method:

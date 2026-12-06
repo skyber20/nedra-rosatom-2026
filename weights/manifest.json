@@ -1,0 +1,33 @@
+{
+  "schema": "nedra/model-weights-v1",
+  "models": [
+    {
+      "method": "nvidia",
+      "file": "weights/segformer-b2.pt",
+      "architecture": "segformer-b2",
+      "source_checkpoint": "outputs/segformer-b2-check-20261205/train-003/best.pt",
+      "bytes": 109499585,
+      "sha256": "d37798f2cce28c178664dfce4c52a52c17f39fff83f4d1be3dd4bad1a60152a3",
+      "step": 600,
+      "crossing_target": null,
+      "checkpoint_threshold": 0.5,
+      "workflow_threshold": 0.35,
+      "tile_px": 256,
+      "seed": 3101
+    },
+    {
+      "method": "unet",
+      "file": "weights/unet.pt",
+      "architecture": "unet",
+      "source_checkpoint": "outputs/crossing-targets-20261206/all-lines/last.pt",
+      "bytes": 1125709,
+      "sha256": "3a6cb12ddcfc0fd72d881cd1fe8d72372c069a685d94552cf4e303fd7c2102cd",
+      "step": 96,
+      "crossing_target": "all-lines",
+      "checkpoint_threshold": 0.65,
+      "workflow_threshold": 0.35,
+      "tile_px": 256,
+      "seed": 3101
+    }
+  ]
+}

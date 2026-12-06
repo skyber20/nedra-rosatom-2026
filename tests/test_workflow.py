@@ -24,6 +24,16 @@ from well_processor.workflow_web import WorkflowHandler
 
 
 class WorkflowTest(unittest.TestCase):
+    def test_lfs_pointer_does_not_make_a_model_available(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/"unet.pt").write_text("version https://git-lfs.github.com/spec/v1\noid sha256:" + "a"*64 + "\nsize 100\n")
+            write_json(root/"config.json", {"models": {"unet": {"checkpoint": "unet.pt"}}})
+            app = Workflow(root/"config.json")
+            method = next(m for m in app.capabilities()["methods"] if m["id"] == "unet")
+            self.assertFalse(method["available"])
+            self.assertIn("git lfs pull", method["reason"])
+
     def test_vlm_network_failure_has_a_specific_public_reason(self):
         with patch("well_processor.legend_vlm.urlopen", side_effect=TimeoutError("socket timed out")):
             with self.assertRaises(VLMError) as caught:

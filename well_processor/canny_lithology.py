@@ -138,9 +138,10 @@ def compare_request(directory, labels):
     codes = references = legend_hash = None
     for well in request["wells"]:
         intervals = {i["id"]: i for i in well["intervals"]}
-        for batch in well.get("panels", {}).get("batches", []):
+        panels = well.get("panels", {})
+        for batch in panels.get("batches", []):
             desc = batch.get("adaptive")
-            if not desc and not batch.get("overview"):
+            if not (desc or batch.get("overview") or panels.get("native_source_available")):
                 continue
             if references is None:
                 legend = request["legend"]

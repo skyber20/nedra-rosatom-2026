@@ -19,16 +19,13 @@ STAGES = ["sections", "scale", "wells", "contacts", "water", "uranium", "vlm", "
 METHODS = {"nvidia": ("Nvidia", "segformer-b2"), "unet": ("U-Net", "unet"), "cv": ("CV", "cv")}
 DEFAULT_WEIGHTS = {
     "unet": "weights/unet.pt",
-    "nvidia": "outputs/segformer-b2-check-20261205/train-003/best.pt",
+    "nvidia": "weights/segformer-b2.pt",
 }
 
 
 def detector_weights(method):
     if method == "cv":
         return None
-    packaged = ROOT / "weights/segformer-b2.pt"
-    if method == "nvidia" and packaged.is_file():
-        return packaged
     return ROOT / DEFAULT_WEIGHTS[method]
 
 def credentials(path):
@@ -117,8 +114,14 @@ class Workflow:
             if key == "nvidia":
                 packages.append("transformers")
             missing = [p for p in packages if importlib.util.find_spec(p) is None]
-            if key != "cv" and not self.checkpoints[key].is_file():
-                missing.append("веса модели")
+            if key != "cv":
+                path = self.checkpoints[key]
+                if not path.is_file():
+                    missing.append("веса модели")
+                else:
+                    with path.open("rb") as stream:
+                        if stream.read(80).startswith(b"version https://git-lfs.github.com/spec/v1"):
+                            missing.append("веса Git LFS: выполните git lfs pull")
             methods.append({"id": key, "name": title, "architecture": kind, "available": not missing,
                             "reason": "Нет: " + ", ".join(missing) if missing else None})
         exporter = bool(shutil.which(self.node)) and ((ROOT/"well_processor/node_modules/exceljs").is_dir()

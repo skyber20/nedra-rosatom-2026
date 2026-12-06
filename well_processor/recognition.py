@@ -36,6 +36,37 @@ class LocalOCR:
         self.directory = Path(directory)
         self.file = self.directory / "ocr.png"
 
+    def read_many(self, source, boxes, **options):
+        """Independent OCR tiles. Reassemble in spatial order before deduplicating labels."""
+        from concurrent.futures import ThreadPoolExecutor
+        from contextlib import ExitStack
+        from os import cpu_count
+        from tempfile import TemporaryDirectory
+        from time import perf_counter
+
+        boxes = list(boxes)
+        workers = min(3, cpu_count() or 1, len(boxes))
+        area = sum((x1-x0)*(y1-y0) for x0,y0,x1,y1 in boxes)
+        if workers < 2 or len(boxes) < 5 or area < 2_500_000:
+            return [self.read(source, box, **options) for box in boxes]
+        source.load()
+        previous, started = self.seconds, perf_counter()
+        results = [None] * len(boxes)
+        with ExitStack() as stack:
+            readers = [self]
+            for _ in range(workers-1):
+                folder = stack.enter_context(TemporaryDirectory(dir=self.directory))
+                readers.append(stack.enter_context(LocalOCR(folder)))
+            def batch(index):
+                for pos in range(index, len(boxes), workers):
+                    results[pos] = readers[index].read(source, boxes[pos], **options)
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                list(pool.map(batch, range(workers)))
+            self.calls += sum(worker.calls for worker in readers[1:])
+            self.cache_hits += sum(worker.cache_hits for worker in readers[1:])
+        self.seconds = previous + perf_counter()-started
+        return results
+
     def __enter__(self):
         node = shutil.which("node")
         worker = Path(__file__).with_name("ocr_worker.cjs")

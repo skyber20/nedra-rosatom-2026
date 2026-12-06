@@ -511,6 +511,8 @@ def _prepare_wells(meta, found, checked, request, used, extraction, traces, root
                     else:
                         record["panels"] = _well_panels(image, panel, record, root, tracks if reader != "develop" else None,
                                                        batch_size=4 if reader == "develop" else 16)
+                        if reader == "develop":
+                            record["panels"]["native_source_available"] = True
                     request["wells"].append(record)
                     records.append(record)
                     used.add(key)
@@ -659,6 +661,7 @@ def workbook_args(single_sheet):
     single_sheet.add_argument("--detector", choices=("unet", "nvidia", "cv"), default="unet")
     single_sheet.add_argument("--device", choices=("auto", "cpu", "cuda", "mps"), default="auto")
     single_sheet.add_argument("--checkpoint", type=Path, help="Локальные веса выбранного детектора")
+    single_sheet.add_argument("--threshold", type=float, help="Порог вероятности контакта для нейросетевого детектора")
     single_sheet.add_argument("--page", type=int, default=1)
     single_sheet.add_argument("--raster", type=int, help="Только указанный растр PDF (с 1). По умолчанию вся страница")
     single_sheet.add_argument("--threads", type=int, default=4)

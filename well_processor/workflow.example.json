@@ -2,7 +2,7 @@
   "jobs": "../outputs/workbench-jobs",
   "models": {
     "unet": {"checkpoint": "../weights/unet.pt", "threshold": 0.35},
-    "nvidia": {"checkpoint": "../weights/segformer-b2.pt"}
+    "nvidia": {"checkpoint": "../weights/segformer-b2.pt", "threshold": 0.35}
   },
   "plotly_js": "../outputs/synthetic-wells/plotly-3.3.0.min.js",
   "env_file": "../.env",
