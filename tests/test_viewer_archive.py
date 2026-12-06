@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
@@ -11,6 +12,19 @@ from well_processor.pipeline import viewer_archive
 
 
 class ViewerArchiveTests(unittest.TestCase):
+    def test_extract_form_has_one_control_for_each_upload_option(self):
+        controls = []
+
+        class FormControls(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                if tag in {"input", "button"}:
+                    controls.append(dict(attrs).get("id"))
+
+        page = Path(__file__).resolve().parents[1] / "well_processor" / "upload.html"
+        FormControls().feed(page.read_text(encoding="utf-8"))
+        for field in ("drawing", "page", "raster", "include-wells", "workbook", "run"):
+            self.assertEqual(controls.count(field), 1, field)
+
     def test_index_opens_native_images_and_section_specific_markers(self):
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)/"result"

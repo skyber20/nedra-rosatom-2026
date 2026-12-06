@@ -21,12 +21,20 @@ $("drop").addEventListener("dragover",e=>e.preventDefault());$("drop").addEventL
 document.querySelectorAll('input[name="method"]').forEach(input=>input.addEventListener("change",enabled));
 $("vlm").addEventListener("change",enabled);
 function download(){const link=node("a");link.href=$("excel").href;link.download="Разрез.xlsx";document.body.append(link);link.click();link.remove();}
+function linkJob(id){
+  jobId=id;
+  const anchor="job="+id;
+  $("result").querySelector("header").id=anchor;
+  $("result-link").hash=anchor;
+}
 $("upload").addEventListener("submit",async event=>{
   event.preventDefault();if(!drawing||busy)return;busy=true;enabled();$("result").hidden=true;stages();$("status").textContent="Загружаем чертёж…";
   try{
     const query=new URLSearchParams({name:drawing.name,page:$("page").value,method:selectedMethod(),vlm:$("vlm").checked?"1":"0"});
     if ($("raster").value) query.set("raster",$("raster").value);
-    const sent=await json("/api/jobs?"+query,{method:"POST",body:drawing});jobId=sent.id;history.replaceState(null,"","#job="+jobId);
+    const sent=await json("/api/jobs?"+query,{method:"POST",body:drawing});
+    linkJob(sent.id);
+    history.replaceState(null,"",$("result-link").hash);
     await watch(jobId,true);
   }catch(error){$("status").textContent=error.message;}finally{busy=false;enabled();}
 });
@@ -36,7 +44,7 @@ async function watch(id,automatic){
     if(job.state==="done"){await showResult(id,job);if(automatic)download();return;}await wait(1800);}
 }
 async function showResult(id,job){
-  jobId=id;result=await json(`/api/jobs/${id}/result.json`);const base=`/api/jobs/${id}/`;
+  result=await json(`/api/jobs/${id}/result.json`);const base=`/api/jobs/${id}/`;
   $("excel").href=base+encodeURIComponent("Разрез.xlsx");$("model").href=base+encodeURIComponent("Разрез-3D.html");$("archive").href=base+"sections.zip";
   $("model").hidden=!result.scene;
   const s=result.summary;$("summary").textContent=`${capabilities.methods.find(m=>m.id===s.method)?.name||s.method}: разрезов ${s.sections}, скважин ${s.wells}, интервалов ${s.intervals}, отметок воды ${s.water}, красных интервалов ${s.uranium}.`;
@@ -69,6 +77,8 @@ $("section").addEventListener("change",changeSection);$("well").addEventListener
 $("overlay").addEventListener("change",()=>$("source-overlay").style.display=$("overlay").checked?"":"none");
 $("native").addEventListener("click",()=>{native=!native;$("source-scene").style.width=native?currentSection().image_size_px[0]+"px":"100%";$("native").textContent=native?"Вписать":"1:1";});
 stages();
+const savedJob=location.hash.match(/^#job=([a-f0-9]{32})$/)?.[1];
+if(savedJob)linkJob(savedJob);
 (async()=>{try{capabilities=await json("/api/capabilities");
   $("vlm-note").textContent=capabilities.vlm.available
     ? "Модель получает вырезки слоёв и печатные образцы с ID. Названия в Excel берутся из справочника."
@@ -77,5 +87,5 @@ stages();
   $("method-note").textContent=capabilities.methods.filter(m=>!m.available).map(m=>m.name+": "+m.reason).join(". ");
   if(!capabilities.methods.find(m=>m.id===selectedMethod())?.available){const first=capabilities.methods.find(m=>m.available);if(first)document.querySelector(`input[value="${first.id}"]`).checked=true;}
   $("status").textContent=capabilities.export_available?"":"На сервере требуется настройка экспорта Excel.";enabled();
-  const match=location.hash.match(/^#job=([a-f0-9]{32})$/);if(match){busy=true;enabled();try{await watch(match[1],false);}finally{busy=false;enabled();}}
+  if(savedJob){busy=true;enabled();try{await watch(savedJob,false);}finally{busy=false;enabled();}}
 }catch(error){$("status").textContent=error.message;}})();

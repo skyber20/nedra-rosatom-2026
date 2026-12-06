@@ -154,14 +154,17 @@ async function draw() {
     text:wet.map((w) => part.metres ? `Уровень воды ${fmt(w.water)} м` : `Уровень воды · Y ${fmt(w.water_y)} px`),
     marker:{size:5,color:"#157bb5",symbol:"diamond"},hovertemplate:"%{text}<extra></extra>"});
   for (const w of activeWells) for (const ore of w.ore ?? []) {
-    const metric = part.metres && [ore.d1,ore.d2].every(Number.isFinite);
+    const hasDepth = [ore.d1,ore.d2].every(Number.isFinite);
+    const metric = part.metres && hasDepth;
     if (part.metres && !metric) continue;
     const x = metric ? [(ore.x1-part.x0)*part.horizontal,(ore.x2-part.x0)*part.horizontal]
       : [ore.x1-part.x0,ore.x2-part.x0];
     const z = metric ? [w.z-ore.d1,w.z-ore.d2] : [part.y0-ore.y1,part.y0-ore.y2];
+    const range = hasDepth ? `Глубина ${fmt(ore.d1)}–${fmt(ore.d2)} м` : `Y ${fmt(ore.y1)}–${fmt(ore.y2)} px`;
+    const caption = [`Скважина ${w.number || w.id} · красная зона`, range, ore.evidence].filter(Boolean).map(escapeHTML).join("<br>");
     traces.push({type:"scatter3d",mode:"lines",name:"Уран ≥ 0,01 %",x,y:[0,0],z,
       line:{color:"#c42d32",width:14},showlegend:false,
-      text:[escapeHTML(`${w.number}: красная зона. ${ore.evidence}`),escapeHTML(`${w.number}: красная зона. ${ore.evidence}`)],
+      text:[caption,caption],
       hovertemplate:"%{text}<extra></extra>"});
   }
   $("count").textContent = activeIntervals.length;
