@@ -237,5 +237,6 @@ def well_crossings(rgb, tracks, shaft, settings, *, elevation_marks=()):
         refined.append(dict(hit, y_px=y, status="refined" if fit["status"] == "refined" else "coarse_retained",
                             refinement=fit))
     result = review_crossings(strip, local_axis, paths, refined, elevation_marks=elevation_marks)
+    result["raw_crossings"] = refined
     result["native_strip_bbox_part_px"] = [left, 0, right, rgb.shape[0]]
     return result

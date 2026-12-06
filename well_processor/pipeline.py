@@ -176,7 +176,8 @@ def _save_well(root, image, source, panel, collar, section, head, well_id, index
     box = (max(a, left), b, min(c, right), d)
     stem = f"wells/{ordinal:03d}_" + _safe_name(well_id or "unknown")
     save_png(image.crop(box), root / (stem+".png"))
-    item = dict(id=well_id, mouth_px=[head.x, head.y], triangle_similarity=head.similarity, **collar,
+    item = dict(id=well_id, mouth_px=[head.x, head.y], triangle_similarity=head.similarity,
+                triangle_orientation=head.triangle_orientation, **collar,
                 section_id=section["id"], section_record=section["record"], source_id=source["id"],
                 line=section["line"], scale_denominators=section["scale_denominators"], pixel_scale=section["pixel_scale"],
                 image=stem+".png", crop_bbox_px=box, image_size_px=[box[2]-box[0], box[3]-box[1]],
@@ -254,7 +255,8 @@ def _process_sheet(sheet, result, root, ocr, include_wells):
             for index, head in enumerate(panel.heads):
                 well_id = well_ids[id(head)]
                 marker = dict(id=well_id, source_id=source["id"], section_id=section["id"],
-                              mouth_px=[head.x, head.y], triangle_similarity=head.similarity)
+                              mouth_px=[head.x, head.y], triangle_similarity=head.similarity,
+                              triangle_orientation=head.triangle_orientation)
                 result["candidates"].append(marker)
                 collar = _collar_data(head, calibration, part_number)
                 entry = dict(marker, **collar, mouth_in_section_px=[head.x-a+origin[0], head.y-b+origin[1]])

@@ -10,7 +10,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from find_wellheads import analyze, read_pdf, triangle_templates
-from well_processor.layout import geometric_heads
+from well_processor.layout import geometric_heads, nearby_stem
+from well_processor.recognition import Word
 
 
 def triangle(draw, x, y, shaft=True):
@@ -72,6 +73,90 @@ class SurfaceSearchTests(unittest.TestCase):
         triangle(draw, 490, 110)
         draw.rectangle((487, 131, 493, 132), fill='white')
         self.assert_heads(analyze(image), [(180, 110), (490, 110)])
+
+    def test_mixed_orientations_and_dashed_shaft_on_one_slope(self):
+        image = Image.new('RGB', (820, 410), 'white')
+        draw = ImageDraw.Draw(image)
+        draw.line((10, 150, 810, 110), fill='black', width=2)
+        y_at = lambda x: round(150-(x-10)*.05)
+        triangle(draw, 130, y_at(130))
+        for x in [420, 600, 730]:
+            y = y_at(x)
+            draw.polygon([(x-10, y-25), (x+10, y-25), (x, y)], fill='white', outline='black', width=3)
+            if x == 420:
+                draw.line((x, y, x, y+130), fill='black', width=2)
+            if x == 600:
+                for start in range(y, y+145, 15):
+                    draw.line((x, start, x, start+9), fill='black', width=2)
+        # Water arrow and leader within the body; a separate empty triangle at 730 has no shaft.
+        draw.line((635, 157, 665, 157, 665, 190), fill='#0878a9', width=3)
+        draw.polygon([(656, 183), (674, 183), (665, 199)], fill='#0878a9')
+        draw.line((12, 220, 807, 220), fill='black', width=2)
+        draw.polygon([(180, 195), (200, 195), (190, 220)], fill='white', outline='black', width=3)
+        draw.line((190, 220, 190, 345), fill='black', width=2)
+        result = analyze(image)
+        self.assert_heads(result, [(x, y_at(x)) for x in (130,420,600)], tolerance=2)
+        self.assertEqual([p['triangle_orientation'] for p in result['candidates']], ['up','down','down'])
+
+    def test_label_guided_downward_collar_precedes_an_off_axis_water_leader(self):
+        image = Image.new('RGB', (450, 330), 'white')
+        draw = ImageDraw.Draw(image)
+        draw.line((110, 173, 310, 93), fill='black', width=2)
+        draw.polygon([(197, 101), (223, 101), (210, 133)], fill='white', outline='black', width=4)
+        for start in range(133, 275, 17):
+            draw.line((210, start, 210, start+10), fill='black', width=2)
+        draw.line((216, 218, 241, 218, 241, 155), fill='#0878a9', width=3)
+        label = ('Д-1', Word('Д-1', (190, 25, 228, 50), 90), Word('1038.00', (158, 54, 261, 80), 95))
+        head = nearby_stem(image, label)
+        self.assertEqual(head.triangle_orientation, 'down')
+        self.assertLessEqual(max(abs(head.x-210),abs(head.y-133)), 1)
+        blank = Image.new('RGB', image.size, 'white')
+        ImageDraw.Draw(blank).line((210, 115, 210, 255), fill='black', width=2)
+        fallback = nearby_stem(blank, label)
+        self.assertIsNone(fallback.triangle_orientation)
+        self.assertIsNone(fallback.similarity)
+
+    def test_thin_downward_outlines_without_labels(self):
+        # Независимый чертёж с однопиксельным штрихом и сглаживанием сканера.
+        scale = 4
+        image = Image.new('L', (800 * scale, 330 * scale), 255)
+        draw = ImageDraw.Draw(image)
+
+        def stroke(points, shade=55):
+            draw.line([(x * scale, y * scale) for x, y in points], fill=shade, width=scale)
+
+        def ground(x):
+            return 135 - x / 25
+
+        stroke([(0, ground(0)), (800, ground(800))])
+        for x in (125, 325, 475, 650):
+            y = ground(x)
+            tip = (x, y)
+            left, right = (x - 7.5, y - 21), (x + 7.5, y - 21)
+            stroke([left, tip, right])
+            if x != 475:  # Разомкнутая буква V со стволом.
+                stroke([left, right])
+            if x != 650:  # Замкнутый знак без ствола.
+                stroke([tip, (x, y + 105)])
+
+        scan = image.resize((800, 330), Image.Resampling.LANCZOS)
+        result = analyze(scan)
+        self.assert_heads(result, [(125, ground(125)), (325, ground(325))], tolerance=1)
+        self.assertTrue(all(head['triangle_orientation'] == 'down' for head in result['candidates']))
+
+    def test_thin_tip_crossing_a_bend_in_the_surface(self):
+        image = Image.new('L', (2400, 1120), 255)
+        draw = ImageDraw.Draw(image)
+
+        def stroke(points):
+            draw.line([(4 * x, 4 * y) for x, y in points], fill=45, width=4)
+
+        stroke([(25, 147), (240, 147), (315, 113), (570, 113)])
+        stroke([(232, 131), (248, 131), (240, 154), (232, 131)])
+        stroke([(240, 154), (240, 245)])
+        result = analyze(image.resize((600, 280), Image.Resampling.LANCZOS))
+        self.assert_heads(result, [(240, 147)], tolerance=2)
+        self.assertEqual(result['candidates'][0]['triangle_orientation'], 'down')
 
     def test_blank_small_image_and_symbols_without_surface(self):
         for size in ((700, 400), (8, 8)):

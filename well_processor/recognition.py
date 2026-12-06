@@ -51,7 +51,7 @@ class LocalOCR:
             self.process.wait()
         self.process.stdout.close()
 
-    def read(self, source, box, *, lang="rus+eng", psm=11, max_side=1900, zoom=1, exclude=()):
+    def read(self, source, box, *, lang="rus+eng", psm=11, max_side=1900, zoom=1, exclude=(), whitelist=""):
         x0, y0, x1, y1 = box
         cut = source.crop(box).convert("L")
         for a, b, c, d in exclude:
@@ -65,7 +65,7 @@ class LocalOCR:
                              Image.Resampling.LANCZOS)
         cut.info.clear()
         cut.save(self.file, compress_level=1)
-        job = {"file": str(self.file), "lang": lang, "psm": psm}
+        job = {"file": str(self.file), "lang": lang, "psm": psm, "whitelist": whitelist}
         self.process.stdin.write(json.dumps(job) + "\n")
         self.process.stdin.flush()
         line = self.process.stdout.readline()

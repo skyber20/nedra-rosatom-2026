@@ -37,6 +37,7 @@ class Wellhead:
     similarity: float
     surface_id: int
     triangle_bbox_px: tuple[int, int, int, int]
+    triangle_orientation: str = "up"
 
 
 @dataclass
@@ -199,13 +200,181 @@ def _ground_y(gray, x, estimate, tolerance):
     return int(round(float(np.mean(heights)))) if heights else estimate
 
 
-def _shaft_trace_end(gray, x, y):
+def _shaft_trace_end(gray, x, y, max_gap=8):
     """Конец видимого фрагмента ствола; не оценка положения забоя."""
     ink = (gray[y:, max(0, x - 2):min(gray.shape[1], x + 3)] < 190).any(axis=1)
     for start, stop in _runs(~ink):
-        if stop - start >= 8:
+        if stop - start >= max_gap:
             return y + int(start)
     return gray.shape[0]
+
+
+# Sample the cap, white interior and narrowing sides of ▽. The bottom rows
+# can be crossed by the terrain, so the terrain is located independently.
+_DOWN_X = np.linspace(-.57, .57, 29)
+_DOWN_Y = np.linspace(-.08, .90, 31)[:, None]
+_EDGE = .5*(1-_DOWN_Y) - abs(_DOWN_X)
+_DOWN_INK = ((_DOWN_Y >= 0) & (_EDGE >= 0) & ((_DOWN_Y < .13) | (_EDGE < .13))).astype(np.float32)
+_DOWN_INK -= _DOWN_INK.mean()
+_DOWN_INK /= np.linalg.norm(_DOWN_INK)
+
+
+def _thin_downward_outline(gray, x, cap, width):
+    """Оценить две тонкие стороны ▽ и проверить, что они сходятся к одной вершине."""
+    radius = width // 2 + 3
+    if x - radius < 0 or x + radius >= gray.shape[1] or cap + 2 * width >= gray.shape[0]:
+        return None
+    columns = np.arange(-radius, radius + 1)
+    rows = np.arange(max(2, round(.16 * width)), max(6, round(.78 * width)) + 1)
+    strip = 255 - gray[cap + rows[:, None], x + columns].astype(np.float32)
+    left_peaks = strip[:, :radius].argmax(axis=1)
+    right_peaks = strip[:, radius + 1:].argmax(axis=1) + radius + 1
+    peaks = np.column_stack((left_peaks, right_peaks))
+    if (peaks == 0).any() or (peaks == len(columns) - 1).any():
+        return None
+
+    # На скане один штрих делит свою плотность между соседними пикселями.
+    samples = peaks[:, :, None] + np.arange(-1, 2)
+    weights = np.maximum(0., strip[np.arange(len(rows))[:, None, None], samples] - 12)
+    if weights.max(axis=2).min() < 35:
+        return None
+    edges = (weights * columns[samples]).sum(axis=2) / weights.sum(axis=2)
+    # Там, где поверхность или подпись пересекает знак, самый тёмный пиксель
+    # строки может принадлежать соседнему штриху. Медиана попарных наклонов
+    # сохраняет направление стороны по остальным строкам.
+    first, last = np.triu_indices(len(rows), k=1)
+    slopes = np.median((edges[last] - edges[first]) / (rows[last] - rows[first])[:, None], axis=0)
+    intercepts = np.median(edges - rows[:, None] * slopes, axis=0)
+    if slopes[0] <= 0 or slopes[1] >= 0:
+        return None
+    height = (intercepts[1] - intercepts[0]) / (slopes[0] - slopes[1])
+    apex = intercepts[0] + slopes[0] * height
+    cap_ends = np.array([-1, 1]) * (width - 1) / 2
+    if (not .85 * width <= height <= 1.9 * width or abs(apex) > max(1.5, .12 * width)
+            or np.max(abs(intercepts - cap_ends)) > max(2.5, .16 * width)):
+        return None
+
+    # Сравнить ожидаемые тонкие штрихи и светлую середину с исходным растром.
+    # В нижней части проверяются также строки, не участвовавшие в подгонке сторон.
+    rows = np.arange(max(2, round(.12 * height)), round(.85 * height) + 1)
+    sides = rows[:, None] * slopes + intercepts
+    distance = np.min(abs(columns[None, :, None] - sides[:, None, :]), axis=2)
+    sigma = np.clip(.038 * width, .62, 1.25)
+    support = (columns >= sides[:, 0, None] - 2.5 * sigma) & (columns <= sides[:, 1, None] + 2.5 * sigma)
+    template = np.exp(-.5 * (distance[support] / sigma) ** 2)
+    ink = 255 - gray[cap + rows[:, None], x + columns][support].astype(np.float32)
+    template -= template.mean()
+    ink -= ink.mean()
+    score = np.dot(ink, template) / max(1., np.linalg.norm(ink) * np.linalg.norm(template))
+    return x + round(float(apex)), cap + round(float(height)), float(score)
+
+
+def _crossing_y(gray, x, tip, width, *, near_tip=False, allow_bend=False):
+    """Fit the surface on both sides of the triangle, including on sloping ground."""
+    inner, outer = (.35, .9) if near_tip else (.64, 1.6)
+    distances = np.arange(max(3, round(inner * width)), max(6, round(outer * width)) + 1)
+    offsets = np.r_[-distances, distances]
+    if x+offsets.min() < 0 or x+offsets.max() >= gray.shape[1]:
+        return None
+    # Поверхность может пересекать нижнюю часть знака чуть выше вершины.
+    radius = max(3, round((.55 if allow_bend else .24) * width))
+    centers = np.arange(tip-radius, tip+radius+1)
+    slopes = np.linspace(-.9, .9, 43)
+    rows = np.rint(centers[:, None, None] + slopes[None, :, None]*offsets).astype(int)
+    if rows.min() < 1 or rows.max() >= gray.shape[0]-1:
+        return None
+    mid = gray[rows, x+offsets]
+    dark = np.minimum(np.minimum(gray[rows-1, x+offsets], gray[rows+1, x+offsets]), mid) < 190
+    if allow_bend:
+        # У излома оба склона приходят в одну точку на стволе под разными углами.
+        sides = []
+        for mask, pixels in zip(np.split(dark, 2, axis=2), np.split(mid, 2, axis=2)):
+            coverage = mask.mean(axis=2)
+            scores = np.where(coverage >= .78, coverage + (255 - pixels.mean(axis=2)) / 255, -1.)
+            sides.append(scores.max(axis=1))
+        both = np.minimum(*sides)
+        return int(centers[both.argmax()]) if both.max() >= 0 else None
+    coverage = np.minimum(*[side.mean(axis=2) for side in np.split(dark, 2, axis=2)])
+    score = np.where(coverage >= .78, coverage + (255-mid.mean(axis=2))/255, -1.)
+    if score.max() < 0:
+        return None
+    return int(centers[np.unravel_index(score.argmax(), score.shape)[0]])
+
+
+def downward_collars(gray, box, score_threshold=.75, surface=None):
+    """Find hollow downward signs with a terrain crossing and a solid or dashed shaft."""
+    left, top, right, bottom = box
+    ink = gray[top:bottom, left:right] < 175
+    if not ink.size:
+        return []
+    edges = np.diff(np.pad(ink, ((0, 0), (1, 1))).view(np.int8), axis=1)
+    ys, starts = np.nonzero(edges == 1)
+    _, stops = np.nonzero(edges == -1)
+    widths = stops-starts
+    xs = left+(starts+stops-1)//2
+    ys += top
+    j = ys + np.maximum(2, np.rint(.35*widths).astype(int))
+    keep = (starts > 0) & (stops < ink.shape[1]) & (widths >= 7) & (widths <= 74) & (ys >= 2) & (j < gray.shape[0])
+    if surface is not None:
+        gap = surface.y_at(xs)-ys
+        keep &= (gap > .65*widths-8) & (gap < 2*widths+8)
+    out = []
+    for x, cap, w, inner_y in zip(xs[keep], ys[keep], widths[keep], j[keep]):
+        if gray[cap-2, x] < 175 or gray[inner_y, x] < 190:
+            continue
+        side = max(2, round(.35*w))
+        pad = max(1, round(.1*w))
+        if any(gray[inner_y, u-pad:u+pad+1].min() > 175 for u in (x-side, x+side)):
+            continue
+        heights = np.unique(np.rint(w*np.arange(.85, 1.86, .1)).astype(int))
+        sample_y = cap + np.rint(heights[:, None, None]*_DOWN_Y).astype(int)
+        sample_x = x + np.rint(w*_DOWN_X).astype(int)
+        if sample_y.min() < 0 or sample_y.max() >= gray.shape[0] or sample_x.min() < 0 or sample_x.max() >= gray.shape[1]:
+            continue
+        patches = 255-gray[sample_y, sample_x].astype(np.float32)
+        patches -= patches.mean(axis=(1, 2), keepdims=True)
+        scores = np.einsum("ijk,jk->i", patches, _DOWN_INK) / np.maximum(1., np.linalg.norm(patches, axis=(1, 2)))
+        best = int(scores.argmax())
+        score = float(scores[best])
+        tip = int(cap+heights[best])
+        thin = score < score_threshold
+        cap_x = x
+        if thin:
+            outline = _thin_downward_outline(gray, x, cap, w)
+            if outline is None or outline[2] < score_threshold:
+                continue
+            x, tip, score = outline
+        y = _crossing_y(gray, x, tip, w)
+        if thin:
+            local_y = _crossing_y(gray, x, tip, w, near_tip=True, allow_bend=y is None)
+            if local_y is not None:
+                y = local_y
+        if y is None or (surface is not None and abs(surface.y_at(x)-y) > max(12, .55*w)):
+            continue
+        start = y + max(3, round(.18*w))
+        length = max(18, round(1.6*w))
+        axis = (gray[start:start+length, x-1:x+2] < 185).any(axis=1)
+        if len(axis) < length or any(part.mean() < .4 for part in np.array_split(axis, 2)):
+            continue
+        end = _shaft_trace_end(gray, x, start, max_gap=max(8, round(.6*w)))
+        if end < start+length:
+            continue
+        bounds = (int(cap_x-w//2), int(cap), int(cap_x+(w+1)//2), y+1)
+        out.append((TriangleMatch(int(x), y, score, bounds), end))
+    return out
+
+
+def _downward_on_surface(gray, line, score_threshold):
+    # Keep native pixels. Bound memory even on wide sheets with steep relief.
+    start, stop = line.points[0][0], line.points[-1][0]+1
+    for left in range(start, stop, 700):
+        right = min(stop, left+700)
+        ground = line.y_at(np.arange(left, right))
+        box = (max(0, left-40), max(0, int(ground.min())-150),
+               min(gray.shape[1], right+40), min(gray.shape[0], int(ground.max())+8))
+        for match, end in downward_collars(gray, box, score_threshold, line):
+            if left <= match.x_px < right:
+                yield match, end
 
 
 def analyze(image, templates=None, score_threshold=0.75):
@@ -244,6 +413,15 @@ def analyze(image, templates=None, score_threshold=0.75):
             ground_y = _ground_y(gray, match.x_px, surface_y, tolerance)
             head = Wellhead(match.x_px, ground_y, match.similarity, len(surfaces) + 1,
                             match.bbox_px)
+            candidates.append((head, end))
+
+        for match, end in _downward_on_surface(gray, line, score_threshold):
+            if any(previous.points[0][0] <= match.x_px <= previous.points[-1][0]
+                   and previous.y_at(match.x_px) + tolerance < match.base_y_px <= depth
+                   for previous, depth in accepted):
+                continue
+            head = Wellhead(match.x_px, match.base_y_px, match.similarity, len(surfaces)+1,
+                            match.bbox_px, "down")
             candidates.append((head, end))
 
         kept = []

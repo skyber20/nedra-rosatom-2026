@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="/workbench.css"><link rel="stylesheet" href="/workflow.css">
+  <script src="/workflow.js" defer></script><title>Недра · Разбор разреза</title>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="/"><span class="logomark" aria-hidden="true"><i></i><i></i><i></i></span>Недра</a>
+  <nav class="steps" aria-label="Результаты"><a href="/extract">Просмотр разрезов</a><a href="#result">Excel и 3D</a></nav>
+</div></header>
+<main>
+  <header class="page-head"><h1>От чертежа к скважинам</h1><p>Разрезы, границы слоёв, уровни воды и урановые интервалы в одной обработке.</p></header>
+  <div class="workflow-entry">
+    <form id="upload" class="upload-panel">
+      <h2>Исходный чертёж</h2>
+      <div id="drop" class="drop">
+        <span class="sheet-icon" aria-hidden="true"><i></i></span><strong id="file-title">Перетащите чертёж сюда</strong>
+        <span id="file-info">PNG, JPEG, TIFF или PDF · до 512 МиБ</span>
+        <label class="file-button" for="drawing">Выбрать файл<input id="drawing" type="file" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff"></label>
+      </div>
+      <div class="page-field" id="page-field" hidden><label for="page">Страница</label><input id="page" type="number" min="1" step="1" value="1" required></div>
+      <fieldset class="method-field"><legend>Определение границ по скважине</legend>
+        <div class="method-options">
+          <label><input type="radio" name="method" value="nvidia"><span><b>Nvidia</b><small>SegFormer-B2</small></span></label>
+          <label><input type="radio" name="method" value="unet" checked><span><b>U-Net</b><small>Детектор пересечений</small></span></label>
+          <label><input type="radio" name="method" value="cv"><span><b>CV</b><small>Геометрия штрихов</small></span></label>
+        </div><p id="method-note" class="hint"></p>
+      </fieldset>
+      <p class="included">В каждом методе: масштаб, скважины, вода и красные зоны урана ≥ 0,01 %.</p>
+      <label class="check vlm-control"><input id="vlm" type="checkbox"><span>Сопоставить породы с легендой через <b>DeepSeek V4.1 Flash</b></span></label>
+      <p id="vlm-note" class="hint"></p><p id="legend-note" class="hint"></p>
+      <button id="run" class="primary" type="submit" disabled>Обработать чертёж <span aria-hidden="true">→</span></button>
+      <p id="status" class="status" role="status" aria-live="polite">Проверяем доступность методов…</p>
+    </form>
+    <aside class="workflow-progress" aria-label="Ход обработки">
+      <h2>Этапы обработки</h2><ol id="stages"></ol>
+      <p class="hint">Excel загружается после завершения. В 3D показаны отдельные колонки скважин в плоскости своего разреза.</p>
+    </aside>
+  </div>
+  <section id="result" class="workflow-result" hidden aria-labelledby="result-title">
+    <header class="page-head with-actions"><div><h2 id="result-title" tabindex="-1">Результат обработки</h2><p id="summary"></p></div>
+      <div class="result-links"><a id="excel" class="primary" download>Скачать Excel ↓</a><a id="model" class="secondary" target="_blank" rel="noopener">Открыть 3D ↗</a><a id="archive" class="secondary" download>Разрезы ZIP</a></div>
+    </header>
+    <p id="result-note" class="hint"></p><details class="review-note" id="issues-panel"><summary id="issues-title">Диагностика обработки</summary><ul id="issues"></ul></details>
+    <div class="result-controls"><label>Разрез <select id="section"></select></label><label>Скважина <select id="well"></select></label>
+      <label class="check"><input type="checkbox" id="overlay" checked> Пересечения, вода, уран</label><button class="secondary" id="native" type="button">1:1</button></div>
+    <div class="source-view" id="source-view"><div id="source-scene"><img id="section-image" alt="Исходный разрез"><svg id="source-overlay" aria-label="Пересечения на исходном разрезе"></svg></div></div>
+    <p class="overlay-key"><span>● Границы интервалов</span><span class="blue">◆ Вода</span><span class="red">━ Красные зоны урана</span></p>
+    <p id="well-info" class="hint"></p>
+    <div class="table-scroll"><table class="interval-table"><thead><tr><th>Слой</th><th>Глубина от–до, м</th><th>Абс. отметка подошвы, м</th><th>Y верха–низа, px</th><th>Порода</th><th>Основание</th></tr></thead><tbody id="intervals"></tbody></table></div>
+  </section>
+</main>
+</body></html>

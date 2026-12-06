@@ -15,12 +15,12 @@ async function main() {
   const commands = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
   try {
     for await (const line of commands) {
-      const { file, lang, psm } = JSON.parse(line);
+      const { file, lang, psm, whitelist = '' } = JSON.parse(line);
       if (!workers.has(lang)) {
         workers.set(lang, await createWorker(lang, 1, { langPath, cacheMethod: 'none' }));
       }
       const worker = workers.get(lang);
-      await worker.setParameters({ tessedit_pageseg_mode: String(psm), user_defined_dpi: '300' });
+      await worker.setParameters({ tessedit_pageseg_mode: String(psm), user_defined_dpi: '300', tessedit_char_whitelist: whitelist });
       const { data } = await worker.recognize(file, {}, { text: true, tsv: true });
       process.stdout.write(JSON.stringify({ text: data.text, tsv: data.tsv }) + '\n');
     }

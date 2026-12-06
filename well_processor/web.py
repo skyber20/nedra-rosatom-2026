@@ -120,8 +120,15 @@ class Handler(BaseHTTPRequestHandler):
             self.send_archive(archive, headers)
 
 
-def serve(host, port, example=None):
-    with tempfile.TemporaryDirectory(prefix="section-example-") as work, ThreadingHTTPServer((host, port), Handler) as server:
+def serve(host, port, example=None, *, workflow_config=None, legacy=False):
+    handler = Handler
+    workflow = None
+    if not legacy:
+        from .workflow import Workflow
+        from .workflow_web import WorkflowHandler
+        workflow, handler = Workflow(workflow_config), WorkflowHandler
+    with tempfile.TemporaryDirectory(prefix="section-example-") as work, ThreadingHTTPServer((host, port), handler) as server:
+        server.workflow = workflow
         if example is not None:
             manifest = json.loads((Path(example)/"manifest.json").read_text(encoding="utf-8"))
             if not manifest["sections"]:

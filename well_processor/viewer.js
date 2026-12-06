@@ -88,7 +88,7 @@ function selectFile(candidate) {
   releaseWorkspace();
   message();
   file = candidate || null;
-  byId('file-title').textContent = file ? file.name : 'Перетащите файл сюда';
+  byId('file-title').textContent = file ? file.name : 'Перетащите чертёж сюда';
   byId('file-info').textContent = file ? number(file.size / 1048576, 1) + ' МиБ' : 'PNG, JPEG, TIFF или PDF · до 512 МиБ';
   byId('file-action').textContent = file ? 'Выбрать другой файл' : 'Выбрать файл';
   const multipage = file && (/\.(pdf|tiff?)$/i.test(file.name) || ['application/pdf','image/tiff'].includes(file.type));
@@ -190,7 +190,7 @@ function overview() {
     const text = make('span', null);
     const meta = (s.line ? 'Разрез ' + (i + 1) + ' · ' : '') + wellsLabel(s.wells.length);
     text.append(make('strong', sectionName(s, i)), make('span', meta, 'card-meta'));
-    const arrow = make('span', null, 'open-arrow'); arrow.setAttribute('aria-hidden', 'true');
+    const arrow = make('span', '↗', 'open-arrow'); arrow.setAttribute('aria-hidden', 'true');
     caption.append(text, arrow); card.append(preview, caption);
     card.onclick = () => openSection(i);
     grid.append(card);
@@ -295,7 +295,6 @@ async function selectWell(index, fromList) {
     byId('show-marks').checked = true; byId('markers').hidden = false;
     setScale(Math.max(scale, Math.min(1, fitScale * 3)), p);
   } else if (!fromList) {
-    arrangePinLabels();
     const list = byId('well-list');
     const row = list.children[index].getBoundingClientRect(), bounds = list.getBoundingClientRect();
     if (row.top < bounds.top) list.scrollTop += row.top - bounds.top;
@@ -318,11 +317,14 @@ async function selectWell(index, fromList) {
   if (Number.isFinite(delta)) dataCell(data, 'Расхождение со шкалой', (delta > 0 ? '+' : '') + number(delta) + ' м');
   detail.append(data);
   if (w.triangle_similarity == null) detail.append(make('p', 'Положение устья оценено по подписи и вертикальному штриху.'));
-  else detail.append(make('p', 'Устье найдено по треугольному знаку на поверхности.'));
+  else {
+    const direction = {up: ' вершиной вверх', down: ' вершиной вниз'}[w.triangle_orientation] || '';
+    detail.append(make('p', 'Устье найдено по треугольнику' + direction + ' на поверхности.'));
+  }
   if (record) {
     for (const [name, title, type] of [[record.image, 'PNG скважины', 'image/png'], [w.record, 'Паспорт JSON', 'application/json']]) {
       const url = name && assetUrl(name, type);
-      if (url) { const a = make('a', title); a.href = url; a.download = name.split('/').pop(); detail.append(a); }
+      if (url) { const a = make('a', title + ' ↓'); a.href = url; a.download = name.split('/').pop(); detail.append(a); }
     }
   }
 }
@@ -333,29 +335,11 @@ function measureFit() {
   return Math.min(1, Math.max(1, view.width - 32) / width, Math.max(1, view.height - 32) / height);
 }
 
-function arrangePinLabels() {
-  const layer = byId('markers');
-  if (layer.hidden) return;
-  const labels = Array.from(layer.children, pin => ({
-    pin, bounds: pin.firstElementChild.getBoundingClientRect(), selected: pin.classList.contains('selected'),
-  }));
-  // Reserve space for the selected number first. The collar markers keep their original positions.
-  labels.sort((a, b) => Number(b.selected) - Number(a.selected));
-  const placed = [];
-  for (const {pin, bounds} of labels) {
-    const overlaps = placed.some(other => bounds.left < other.right + 3 && bounds.right + 3 > other.left &&
-      bounds.top < other.bottom + 2 && bounds.bottom + 2 > other.top);
-    pin.classList.toggle('label-hidden', overlaps);
-    if (!overlaps) placed.push(bounds);
-  }
-}
-
 function setScale(value, point) {
   const [width, height] = currentSection().image_size_px;
   scale = Math.max(fitScale, Math.min(Math.max(1, fitScale * 8), value));
   const scene = byId('scene');
   scene.style.width = width * scale + 'px'; scene.style.height = height * scale + 'px';
-  arrangePinLabels();
   byId('zoom-level').value = number(100 * scale, 1) + '%';
   byId('zoom-out').disabled = scale <= fitScale + .00001;
   byId('zoom-in').disabled = scale >= Math.max(1, fitScale * 8) - .00001;
@@ -383,7 +367,7 @@ byId('zoom-in').onclick = () => zoomTo(scale * 1.6);
 byId('zoom-out').onclick = () => zoomTo(scale / 1.6);
 byId('fit').onclick = fitScene;
 byId('native').onclick = () => zoomTo(1);
-byId('show-marks').onchange = e => { byId('markers').hidden = !e.target.checked; arrangePinLabels(); };
+byId('show-marks').onchange = e => { byId('markers').hidden = !e.target.checked; };
 new ResizeObserver(() => {
   if (stage !== 'wells' || sectionIndex < 0) return;
   const fitted = Math.abs(scale - fitScale) < .00001;

@@ -1,6 +1,7 @@
 """Версия develop от исходного чертежа до рабочих интервалов, Excel и 3D."""
 
 from contextlib import contextmanager
+from itertools import combinations
 import json
 from math import ceil, isfinite
 import os
@@ -65,7 +66,7 @@ def _reviewed_wells(path, source):
     return data["wells"]
 
 
-def _well_geometry(well, trace, part, scale, evidence, *, image=None):
+def _well_geometry(well, trace, part, scale, evidence, overprints=None, *, image=None):
     from experiments.well_contacts.extract import axis_x
     from .water_level import nominal_scale_conflicts, water_line_crossings
 
@@ -73,11 +74,14 @@ def _well_geometry(well, trace, part, scale, evidence, *, image=None):
     collar = well["mouth_px"]
     left, top, right, bottom = part["source_bbox_px"]
     toe = evidence.get("toe_px")
+    toe_status = "detected_toe" if evidence.get("toe_source", "").startswith("native_") else "reviewed_toe"
     printed_depth = evidence.get("printed_depth_m")
     water_depth = evidence.get("water_depth_m")
     water_depth = None if water_depth is None else float(water_depth)
+    water_px = evidence.get("water_point_px")
     rejected_points = evidence.get("excluded_contacts_y_px", [])
-    collar_z = well["printed_collar_elevation_m"]
+    overprints = overprints or {}
+    collar_z = evidence.get("collar_elevation_m", well["printed_collar_elevation_m"])
     vertical, vertical_source = scale["vertical"], scale["vertical_source"]
     if evidence:
         reference = evidence["collar_px"]
@@ -93,46 +97,79 @@ def _well_geometry(well, trace, part, scale, evidence, *, image=None):
             if vertical is not None and abs(reviewed / vertical - 1) > .08:
                 vertical, vertical_source = None, "conflicting_vertical_references"
             elif vertical_source != "part_elevation_lines":
-                vertical, vertical_source = reviewed, "printed_depth_and_reviewed_toe"
+                vertical, vertical_source = reviewed, "printed_depth_and_" + toe_status
     ore = evidence.get("ore", [])
     if any(not (0 <= hit["from_m"] < hit["to_m"] and hit["grade_pct"] >= .01
                 and (printed_depth is None or hit["to_m"] <= printed_depth)) for hit in ore):
         raise ValueError(f"{well_id}: проверьте глубины и порог 0.01% в наблюдениях оруднения")
     if water_depth is not None and not (0 <= water_depth and (printed_depth is None or water_depth <= printed_depth)):
         raise ValueError(f"{well_id}: проверьте напечатанную глубину уровня воды")
+    if water_px is not None and not (left <= water_px[0] < right and collar[1] <= water_px[1] < (toe[1] if toe else bottom)):
+        raise ValueError(f"{well_id}: уровень воды вне ствола")
+    collar_source = evidence.get("collar_elevation_source") or ("printed_collar" if collar_z is not None else None)
+    if collar_z is None and vertical is not None and scale["elevation_marks"]:
+        mark = min(scale["elevation_marks"], key=lambda value: abs(value["y_px"] - collar[1]))
+        collar_z = mark["elevation_m"] + (mark["y_px"] - collar[1]) * vertical
+        collar_source = "projected_from_elevation_rule"
 
     def endpoint(point_px, status):
-        depth = None if vertical is None else (point_px[1] - collar[1]) * vertical
+        delta_y = point_px[1] - collar[1]
+        depth = 0.0 if delta_y == 0 else None if vertical is None else delta_y * vertical
         elevation = None if collar_z is None or depth is None else collar_z - depth
         along = None if scale["horizontal"] is None else (point_px[0] - left) * scale["horizontal"]
         return {"source_px": point_px, "depth_m": depth, "elevation_m": elevation,
                 "along_m": along, "status": status}
 
-    points = [(collar, "collar")]
+    points = [endpoint(collar, "collar")]
     discarded_review = []
     for candidate in sorted(trace["candidates"], key=lambda item: item["point_in_source_px"][1]):
         x, y = candidate["point_in_source_px"]
-        if not (left <= x < right and points[-1][0][1] < y < bottom):
+        if not (left <= x < right and points[-1]["source_px"][1] < y < bottom):
             continue
         if toe is not None and y >= toe[1]:
+            discarded_review.append(dict(candidate, review_reason="at_or_below_toe"))
+            continue
+        plan = part.get("confirmed_plan")
+        if plan is not None and y >= plan["y_source_px"]-2:
+            discarded_review.append(dict(candidate, review_reason="confirmed_lower_plan"))
+            continue
+        if max(abs(x - collar[0]), abs(y - collar[1])) <= 1:
+            discarded_review.append(dict(candidate, review_reason="collar_surface_pixel"))
             continue
         if any(abs(y - review) <= .25 for review in rejected_points):
-            discarded_review.append(candidate)
+            discarded_review.append(dict(candidate, review_reason="reviewed_graphical_mark"))
             continue
-        points.append(([x, y], candidate["position_status"]))
+        if candidate.get("track") in overprints:
+            discarded_review.append(dict(candidate, review_reason=overprints[candidate["track"]]))
+            continue
+        points.append(dict(endpoint([x, y], candidate["position_status"]), unet_track=candidate.get("track"),
+                           unet_score=candidate.get("score"), axis_evidence=candidate.get("axis_evidence")))
+    toe_point = endpoint(toe, toe_status) if toe is not None else None
+    if toe_point is not None:
+        toe_point["detection_method"] = evidence.get("toe_source", "reviewed")
+        toe_point["position_range_y_px"] = evidence.get("toe_position_range_y_px", [toe[1], toe[1]])
     if toe is not None:
-        points.append((toe, "reviewed_toe"))
+        points.append(toe_point)
 
     intervals = []
-    for i, ((a, a_status), (b, b_status)) in enumerate(zip(points, points[1:]), 1):
-        middle_y = (a[1] + b[1]) / 2
+    for i, (upper, lower) in enumerate(zip(points, points[1:]), 1):
+        middle_y = (upper["source_px"][1] + lower["source_px"][1]) / 2
         middle_x = float(axis_x(trace["axis_in_part_px"], middle_y - top)) + left
         intervals.append({"id": f"{well_id}:i{i:02}", "well_key": well_id, "part_id": part["id"],
-                          "order": i, "top": endpoint(a, a_status), "bottom": endpoint(b, b_status),
+                          "order": i, "top": upper, "bottom": lower,
                           "texture_center_px": [middle_x, middle_y]})
-    water_source = "reviewed_water_depth" if water_depth is not None else None
-    water_point, water_candidates = None, []
-    if image is not None and water_depth is None:
+    water_z = None if collar_z is None or water_depth is None else collar_z - water_depth
+    water_source = evidence.get("water_source")
+    if water_source is None and water_depth is not None:
+        water_source = "reviewed_water_depth"
+    water_point = endpoint(water_px, water_source or "observed_water_mark") if water_px is not None else None
+    if water_point is not None and water_depth is not None:
+        water_point["minus_printed_depth_m"] = (None if water_point["depth_m"] is None
+                                                else water_point["depth_m"] - water_depth)
+        water_point["depth_m"] = water_depth
+        water_point["elevation_m"] = water_z
+    water_candidates = []
+    if image is not None and water_point is None and water_depth is None:
         water_candidates = water_line_crossings(
             image, part, trace["axis_in_part_px"], collar[1], toe[1] if toe is not None else None
         )
@@ -142,16 +179,74 @@ def _well_geometry(well, trace, part, scale, evidence, *, image=None):
             if nominal_scale_conflicts(vertical, vertical_source, collar[1], collar_z, scale["elevation_marks"]):
                 water_point.update(depth_m=None, elevation_m=None, calibration_warning="inconsistent_collar_elevation")
             water_depth = water_point["depth_m"]
-    water_z = None if collar_z is None or water_depth is None else collar_z - water_depth
+            water_z = water_point["elevation_m"]
     return {"id": well_id, "number": str(well["id"] or ""), "part_id": part["id"],
             "collar": endpoint(collar, "collar"), "collar_check": well["collar_check"],
-            "toe": endpoint(toe, "reviewed_toe") if toe is not None else None,
+            "collar_elevation_source": collar_source,
+            "toe": toe_point,
             "printed_depth_m": printed_depth, "water_m": water_z, "water_depth_m": water_depth,
             "water_point": water_point, "water_source": water_source,
             "water_line_candidates_px": water_candidates if len(water_candidates) > 1 else [],
             "vertical_metres_per_pixel": vertical, "vertical_source": vertical_source,
-            "ore": ore, "reviewed": bool(evidence), "intervals": intervals,
+            "ore": ore, "reviewed": "number" in evidence, "intervals": intervals,
             "excluded_contacts": discarded_review, "trace_review_count": len(trace["review"])}
+
+
+def _scan_well_marks(local, part, traces, wells, reviewed, ocr):
+    from .well_annotations import collar_elevation, toe_marker, water_marker
+
+    a, b, _, _ = part["source_bbox_px"]
+    observations = {}
+    for trace in traces:
+        ordinal = trace["well_index"]
+        well = wells[ordinal - 1]
+        evidence = dict(reviewed.get(f"{part['id']}:w{ordinal:03}", {}))
+        axis = trace["axis_in_part_px"]
+        if "collar_elevation_m" not in evidence and well["printed_collar_elevation_m"] is None:
+            header = collar_elevation(local, axis, well["id"], ocr)
+            if header is not None:
+                evidence.update(collar_elevation_m=header["elevation_m"], collar_elevation_source="local_header_ocr")
+        if evidence.get("toe_px") is None:
+            toe = toe_marker(local, axis, ocr, prior_scale=part["scale"]["vertical"], allow_geometry=True)
+            if toe is not None:
+                x, y = toe["source_px"]
+                evidence.update(toe_px=[x + a, y + b], printed_depth_m=toe["depth_m"],
+                                toe_source="native_cap_and_ocr" if toe["depth_m"] is not None else "native_terminal_cap")
+                evidence["toe_position_range_y_px"] = [v+b for v in toe.get("position_range_y_px", [y, y])]
+        if evidence.get("water_point_px") is None:
+            limit = evidence["toe_px"][1] - b if evidence.get("toe_px") is not None else local.height
+            prior_scale = part["scale"]["vertical"]
+            if (prior_scale is None and evidence.get("printed_depth_m") and evidence.get("toe_px")
+                    and limit > axis["top"]):
+                prior_scale = evidence["printed_depth_m"] / (limit - axis["top"])
+            mark = water_marker(local, axis, limit, ocr, prior_scale=prior_scale)
+            if mark is not None and evidence.get("water_depth_m", mark["depth_m"]) == mark["depth_m"]:
+                x, y = mark["source_px"]
+                evidence.update(water_depth_m=mark["depth_m"], water_point_px=[x + a, y + b],
+                                water_source="printed_blue_water_mark")
+        if evidence:
+            evidence.setdefault("collar_px", well["mouth_px"])
+        observations[ordinal] = evidence
+    return observations
+
+
+def _scale_from_collars(scale, traces, wells, observations):
+    if scale["vertical"] is not None:
+        return
+    anchors = [(mark["y_px"], mark["elevation_m"]) for mark in scale["elevation_marks"]]
+    for trace in traces:
+        ordinal = trace["well_index"]
+        well = wells[ordinal - 1]
+        height = observations[ordinal].get("collar_elevation_m", well["printed_collar_elevation_m"])
+        if height is not None:
+            anchors.append((well["mouth_px"][1], height))
+    pairs = [(y2 - y1, (z1 - z2) / (y2 - y1))
+             for (y1, z1), (y2, z2) in combinations(sorted(anchors), 2) if y2 - y1 >= 64]
+    if pairs:
+        _, rate = max(pairs)
+        if rate > 0 and all(abs(v / rate - 1) <= .035 for _, v in pairs):
+            scale.update(vertical=rate, vertical_source="printed_collar_references")
+            scale["warnings"] = [flag for flag in scale["warnings"] if flag != "vertical_pixel_scale_unknown"]
 
 
 def _interval_strips(strip, left, top, intervals, root, name, font):
@@ -294,9 +389,9 @@ def _well_panels(image, part, well, root):
             "context_source_bbox_px": [left, top, right, bottom], "context_header_px": header, "batches": batches}
 
 
-def prepare_request(extraction, traces, root, legend=None, legend_page=None, well_evidence=None, *, legend_catalog=None):
+def prepare_request(extraction, traces, root, legend=None, legend_page=None, well_evidence=None, *, legend_catalog=None, progress=None):
     """Prepare geometry and raster evidence bound to the exact inference run."""
-    from PIL import Image
+    from .recognition import LocalOCR
 
     manifest = extraction / "manifest.json"
     contacts = traces / "contacts.json"
@@ -309,11 +404,31 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
     request = {"schema": REQUEST_SCHEMA, "source": {k: original[k] for k in ("filename", "page", "sha256")},
                "manifest_sha256": sha256(manifest), "contacts_sha256": sha256(contacts),
                "checkpoint_sha256": found["checkpoint_sha256"], "settings": found["settings"],
+               "contact_method": found.get("model"), "trained_crossing_target": found.get("trained_crossing_target"),
                "legend": legend_data,
                "well_evidence_sha256": sha256(well_evidence) if well_evidence else None,
                "parts": [], "wells": [], "unresolved_wells": []}
     (root / "panels").mkdir()
     used = set()
+    with tempfile.TemporaryDirectory() as ocr_dir, LocalOCR(ocr_dir) as ocr:
+        _prepare_wells(meta, found, checked, request, used, extraction, traces, root, ocr)
+    if set(checked) - used:
+        raise ValueError(f"Нет скважин из ручных наблюдений: {', '.join(sorted(set(checked)-used))}")
+    from .red_ore import add_red_ore
+
+    if progress:
+        progress("uranium", "Ищем красные интервалы урана отдельно от пород.")
+    add_red_ore(extraction, root, meta["sections"], found["sections"], request)
+    write_json(root / "request.json", request)
+    return request
+
+
+def _prepare_wells(meta, found, checked, request, used, extraction, traces, root, ocr):
+    import numpy as np
+    from PIL import Image
+
+    from .well_annotations import technical_contacts, confirmed_plan_y
+
     for section, traced in zip(meta["sections"], found["sections"], strict=True):
         file = extraction / section["image"]
         if traced["id"] != section["id"] or traced["image_sha256"] != sha256(file):
@@ -330,25 +445,56 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
                               "line": section["line"], "source_id": section["source_id"],
                               "page": section["source_page"], "part": number,
                               "source_bbox_px": part["source_bbox_px"], "image_origin_px": part["image_origin_px"],
+                              "preview": part["preview"], "trace_file": part["trace_file"],
                               "scale": _part_scale(section, number)}
                 request["parts"].append(descriptor)
+                a, b, c, d = descriptor["source_bbox_px"]
+                ox, oy = descriptor["image_origin_px"]
+                local = image.crop((ox, oy, ox + c - a, oy + d - b))
+                descriptor["confirmed_plan"] = confirmed_plan_y(local, geometry, section["wells"], ocr)
+                observations = _scan_well_marks(local, descriptor, part["wells"], section["wells"], checked, ocr)
+                _scale_from_collars(descriptor["scale"], part["wells"], section["wells"], observations)
+                with np.load(traces / part["trace_file"]) as archive:
+                    tracks = np.split(archive["samples_xy_score"], archive["offsets"][1:-1])
+                records = []
                 for trace in part["wells"]:
                     well = section["wells"][trace["well_index"]-1]
                     key = f"{descriptor['id']}:w{trace['well_index']:03}"
-                    evidence = checked.get(key, {})
-                    if trace["well_id"] != well["id"] or (evidence and evidence["number"] != well["id"]):
+                    evidence = observations[trace["well_index"]]
+                    if trace["well_id"] != well["id"] or (key in checked and checked[key]["number"] != well["id"]):
                         raise ValueError(f"{key}: номер скважины расходится с паспортом")
-                    record = _well_geometry(well, trace, descriptor, descriptor["scale"], evidence, image=image)
+                    water = evidence.get("water_point_px")
+                    overprints = technical_contacts(local, trace["candidates"], tracks, None if water is None else water[1]-b)
+                    record = _well_geometry(well, trace, descriptor, descriptor["scale"], evidence, overprints,
+                                            image=image)
                     record["panels"] = _well_panels(image, descriptor, record, root)
                     request["wells"].append(record)
+                    records.append(record)
                     used.add(key)
-    if set(checked) - used:
-        raise ValueError(f"Нет скважин из ручных наблюдений: {', '.join(sorted(set(checked)-used))}")
-    from .red_ore import add_red_ore
+                local.close()
+                _export_points_preview(image, descriptor, records, root / "previews" / descriptor["preview"])
 
-    add_red_ore(extraction, root, meta["sections"], found["sections"], request)
-    write_json(root / "request.json", request)
-    return request
+
+def _export_points_preview(image, part, wells, destination):
+    from PIL import Image, ImageDraw
+
+    a, b, c, d = part["source_bbox_px"]
+    ox, oy = part["image_origin_px"]
+    preview = image.crop((ox, oy, ox + c - a, oy + d - b)).convert("RGB")
+    preview.thumbnail((1500, 1000), Image.Resampling.LANCZOS)
+    draw = ImageDraw.Draw(preview)
+    sx, sy = preview.width / (c - a), preview.height / (d - b)
+    for well in wells:
+        contacts = [(i["bottom"], "#206a52", 4) for i in well["intervals"] if i["bottom"].get("unet_track") is not None]
+        landmarks = [(well["collar"], "#282c36", 4), (well["toe"], "#282c36", 4), (well["water_point"], "#057ab4", 5)]
+        for point, color, radius in landmarks + contacts:
+            if point is None:
+                continue
+            x, y = point["source_px"]
+            x, y = (x - a) * sx, (y - b) * sy
+            draw.ellipse((x-radius, y-radius, x+radius, y+radius), fill=color, outline="white", width=1)
+    destination.parent.mkdir(exist_ok=True)
+    preview.save(destination)
 
 
 def prepare(args):
@@ -357,7 +503,6 @@ def prepare(args):
 
     catalog = getattr(args, "legend_catalog", None)
     legend = args.legend or (args.input if args.legend_page is not None else None)
-
     with new_directory(args.output) as root:
         process_upload(args.input, root / "extraction", page=args.page, include_wells=False)
         traces = trace_extraction(root / "extraction", root / "traces", args.checkpoint,
@@ -373,7 +518,7 @@ def prepare(args):
 def request_from_saved(args):
     with new_directory(args.output) as root:
         prepare_request(args.extraction, args.traces, root, args.legend, args.legend_page, args.well_evidence,
-                        legend_catalog=getattr(args, "legend_catalog", None))
+                        legend_catalog=args.legend_catalog)
     print(f"Материалы VLM  {args.output / 'request.json'}")
 
 
@@ -397,14 +542,20 @@ def _node(args, arguments):
 
 def export(args):
     from .legend_vlm import validate_result
+    from .validation import validate_geometry, finalize_xlsx
 
     request = read_json(args.request / "request.json")
+    validate_geometry(request)
     labels = validate_result(args.request, read_json(args.labels))
     with new_directory(args.output) as root:
         bundle = root / "workbook-input.json"
         write_json(bundle, {"request": request, "labels": labels})
         _node(args, ["export", bundle, root, "preview" if args.preview else "plain"])
         bundle.unlink()
+        finalize_xlsx(root / "Разрез.xlsx")
+        progress = getattr(args, "progress", None)
+        if progress:
+            progress("model", "Строим 3D из сохранённого Excel.")
         _build_scene(args, root / "Разрез.xlsx", root / "Разрез-3D.html")
     print(f"Excel и 3D  {args.output}")
 
@@ -461,8 +612,8 @@ def register_parser(parser):
     request.set_defaults(action=request_from_saved)
     for command in (prepared, request):
         reference = command.add_mutually_exclusive_group()
-        reference.add_argument("--legend-page", type=int, help="Страница другой легенды")
-        reference.add_argument("--legend-catalog", type=Path, help="Другой справочник литологических знаков")
+        reference.add_argument("--legend-page", type=int, help="Страница новой легенды")
+        reference.add_argument("--legend-catalog", type=Path, help="Общий справочник литологических знаков")
         command.add_argument("--well-evidence", type=Path, help="Проверенные координаты забоев и печатные отметки")
 
     labels = stage.add_parser("label", help="Прочитать легенду и сопоставить интервалы через VLM")

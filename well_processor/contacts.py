@@ -1,4 +1,4 @@
-"""Optional ContactNet pass on the native PNGs and geometry of a saved extraction."""
+"""Trace candidate lines on the native PNGs and geometry of a saved extraction."""
 from __future__ import annotations
 
 from dataclasses import asdict
@@ -7,12 +7,12 @@ import tempfile
 
 import numpy as np
 from PIL import Image, ImageDraw
-import torch
+from well_processor.calibration import elevation_marks
+from well_processor.recognition import LocalOCR
 
 from experiments.georas2vec.pixel_refinement import refine_shaft
 from experiments.well_contacts.extract import axis_x
-from experiments.well_contacts.models import load_model, predict
-from .records import read_json, sha256, write_json
+from experiments.well_contacts.real_drawings import read_json, sha256, write_json
 from experiments.well_contacts.section_tracing import TraceSettings, join_fragments, trace_fragments, well_crossings
 
 
@@ -96,15 +96,21 @@ def _well_record(rgb, tracks, ordinal, well, part, marks, settings):
     mx, my = well["mouth_in_section_px"]
     axis = shaft_from_collar(rgb, [mx-ox, my-oy])
     record = {"well_index": ordinal, "well_id": well["id"], "axis_in_part_px": axis,
-              "mouth_in_section_px": [mx, my], "candidates": [], "review": []}
+              "mouth_in_section_px": [mx, my], "raw_crossings": [], "elevation_crossings": [],
+              "candidates": [], "review": []}
     if len(axis["points"]) < 2:
         return dict(record, warning="no_rows_below_collar")
     result = well_crossings(rgb, tracks, axis, settings, elevation_marks=marks)
     record["native_strip_bbox_part_px"] = result["native_strip_bbox_part_px"]
+    record["raw_crossings"] = [_point_record(p, axis, part) for p in result["raw_crossings"]]
     record["candidates"] = [_point_record(p, axis, part) for p in result["candidates"]]
     record["review"] = [{"reason": item["reason"], "candidate": _point_record(item["point"], axis, part),
                          "mark_in_part": item.get("mark"), "evidence": item["evidence"]}
                         for item in result["review"]]
+    record["elevation_crossings"] = [
+        {**item["candidate"], "elevation_m": item["mark_in_part"]["elevation_m"],
+         "elevation_line_y_in_part_px": item["mark_in_part"]["y_px"], "geological_overlap": "undetermined"}
+        for item in record["review"] if item["reason"] == "overlaps_labelled_elevation_rule"]
     return record
 
 
@@ -141,10 +147,29 @@ def _preview(path, rgb, tracks, wells, step):
         colour = "#69389c" if point["axis_evidence"].startswith("projected") else "#075454"
         draw.ellipse((x-3, y-3, x+3, y+3), fill="white" if point["position_status"] == "refined" else None,
                      outline=colour, width=2)
+    for well in wells:
+        for point in well["elevation_crossings"]:
+            x, y = point["point_in_part_px"]
+            x, y = x*sx, y*sy
+            draw.rectangle((x-3, y-3, x+3, y+3), outline="#245ed3", width=2)
     preview.save(path)
 
 
-def _section(section, input_dir, destination, model, settings, tile, stride):
+def part_elevation_marks(part_image, part, number, scale):
+    """Cache coordinates are in the source raster. OCR on a legacy crop uses part coordinates."""
+    for group in scale.get("elevation_marks_in_source", []):
+        if group["part"] == number:
+            return ([dict(mark, y_px=mark["y_px"]-part["source_bbox_px"][1]) for mark in group["marks"]],
+                    "section_passport")
+    try:
+        with tempfile.TemporaryDirectory() as work, LocalOCR(work) as ocr:
+            return elevation_marks(part_image, (0, 0, *part_image.size), ocr), "part_ocr"
+    except (OSError, RuntimeError) as error:
+        return [], f"ocr_unavailable: {error}"
+
+
+def _section(section, input_dir, destination, model, settings, tile, stride, kind="unet"):
+    from experiments.well_contacts.models import predict
     path = input_dir / section["image"]
     assigned, unresolved = assign_wells(section)
     scale = section.get("pixel_scale") or {}
@@ -155,28 +180,33 @@ def _section(section, input_dir, destination, model, settings, tile, stride):
         if list(image.size) != section["image_size_px"]:
             raise ValueError(f"Размер PNG расходится с паспортом {path}")
         for number, (part, wells) in enumerate(zip(section["parts"], assigned), 1):
-            rgb = np.asarray(image.crop(part_box(part, image.size)).convert("RGB"))
-            probability = predict(model, "unet", rgb, tile=tile, stride=stride)
+            with image.crop(part_box(part, image.size)).convert("RGB") as part_image:
+                marks, mark_method = part_elevation_marks(part_image, part, number, scale)
+                rgb = np.asarray(part_image)
+            probability = predict(model, kind, rgb, tile=tile, stride=stride)
             fragments = trace_fragments(probability, settings)
             tracks = join_fragments(fragments, settings, rgb)
             del probability, fragments
-            marks = [dict(mark, y_px=mark["y_px"]-part["source_bbox_px"][1])
-                     for group in scale.get("elevation_marks_in_source", []) if group["part"] == number
-                     for mark in group["marks"]]
             records = [_well_record(rgb, tracks, ordinal, well, part, marks, settings) for ordinal, well in wells]
             stem = destination.name + f"-part-{number:02d}"
             _save_tracks(destination.parent / (stem+".npz"), tracks)
             _preview(destination.parent / (stem+".png"), rgb, tracks, records, settings.step)
             result["parts"].append({"part": number, "source_bbox_px": part["source_bbox_px"],
                                     "image_origin_px": part["image_origin_px"], "track_count": len(tracks),
+                                    "elevation_marks_in_part": marks, "elevation_mark_source": mark_method,
                                     "trace_file": stem+".npz", "preview": stem+".png", "wells": records})
             print(f"{section['id']}, часть {number}: скважин {len(records)}, "
                   f"пересечений {sum(len(w['candidates']) for w in records)}", flush=True)
     return result
 
 
-def trace_extraction(input_dir, output, checkpoint, *, threshold=None, threads=4):
+def trace_extraction(input_dir, output, checkpoint=None, *, threshold=None, threads=4, method=None):
     """Publish one contact manifest with coordinates and trace files in a new directory."""
+    if method == "cv":
+        return trace_cv_extraction(input_dir, output)
+    import torch
+    from experiments.well_contacts.models import load_model
+
     input_dir, output, checkpoint = map(Path, (input_dir, output, checkpoint))
     if output.exists():
         raise FileExistsError(f"Каталог уже существует: {output}")
@@ -189,12 +219,17 @@ def trace_extraction(input_dir, output, checkpoint, *, threshold=None, threads=4
     tile = int(state.get("tile", 256))
     stride = 3*tile//4
     torch.set_num_threads(threads)
-    model = load_model("unet", checkpoint)
+    kind = state.get("kind", "unet")
+    if method is not None and kind != method:
+        raise ValueError(f"Веса {kind} не соответствуют выбранному методу {method}")
+    model = load_model(kind, checkpoint)
     settings = TraceSettings(threshold=float(threshold))
     result = {"schema": "well-processor/contact-traces-v1", "coordinate_convention": "native pixel centres, xyxy half-open",
               "input_directory": str(input_dir.resolve()), "input_manifest_sha256": sha256(manifest),
               "original": {k: extraction.get("source", {}).get(k) for k in ("filename", "sha256")},
-              "checkpoint_sha256": sha256(checkpoint), "settings": asdict(settings),
+              "checkpoint_sha256": sha256(checkpoint), "model": kind,
+              "trained_crossing_target": state.get("crossing_target", "geology"),
+              "settings": asdict(settings),
               "tile_px": tile, "stride_px": stride, "resampling": "none", "sections": []}
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as staging:
@@ -202,7 +237,70 @@ def trace_extraction(input_dir, output, checkpoint, *, threshold=None, threads=4
         root.mkdir()
         for index, section in enumerate(extraction["sections"], 1):
             result["sections"].append(_section(section, input_dir, root/f"section-{index:02d}",
-                                                model, settings, tile, stride))
+                                                model, settings, tile, stride, kind))
         write_json(root/"contacts.json", result)
+        root.rename(output)
+    return result
+
+
+def trace_cv_extraction(input_dir, output):
+    """Use the existing bilateral native stroke detector, with no neural checkpoint."""
+    from experiments.well_contacts.classical_scanline import detect, ScanSettings
+    from experiments.well_contacts.contact_review import review_crossings
+
+    input_dir, output = Path(input_dir), Path(output)
+    if output.exists():
+        raise FileExistsError(output)
+    extraction = read_json(input_dir / "manifest.json")
+    settings = ScanSettings()
+    result = {"schema": "well-processor/contact-traces-v1", "model": "cv", "checkpoint_sha256": None,
+              "trained_crossing_target": None, "candidate_target": "all-lines",
+              "input_manifest_sha256": sha256(input_dir / "manifest.json"),
+              "settings": asdict(settings), "resampling": "none", "sections": []}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as temp:
+        root = Path(temp) / "result"
+        root.mkdir()
+        for index, section in enumerate(extraction["sections"], 1):
+            assigned, unresolved = assign_wells(section)
+            record = {"id": section["id"], "image_sha256": sha256(input_dir / section["image"]),
+                      "parts": [], "unresolved_wells": unresolved}
+            with Image.open(input_dir / section["image"]) as image:
+                for number, (part, wells) in enumerate(zip(section["parts"], assigned), 1):
+                    with image.crop(part_box(part, image.size)).convert("RGB") as local:
+                        marks, source = part_elevation_marks(local, part, number, section.get("pixel_scale") or {})
+                        rgb = np.asarray(local)
+                    tracks, records = [], []
+                    ox, oy = part["image_origin_px"]
+                    a, b = part["source_bbox_px"][:2]
+                    for ordinal, well in wells:
+                        mx, my = well["mouth_in_section_px"]
+                        axis = shaft_from_collar(rgb, [mx-ox, my-oy])
+                        found = detect(rgb, axis, settings=settings) if axis["top"] < axis["bottom"] else {"candidates": []}
+                        raw = []
+                        for item in found["candidates"]:
+                            x, y = item["point_px"]
+                            samples = np.asarray(item["samples_px"])
+                            track = len(tracks)
+                            tracks.append(np.column_stack((samples, np.full(len(samples), item["score"]))))
+                            raw.append({"track": track, "y_px": y, "point_in_part_px": [x, y],
+                                        "point_in_section_px": [x+ox, y+oy], "point_in_source_px": [x+a, y+b],
+                                        "score": item["score"], "position_status": "refined",
+                                        "axis_evidence": "vertical_stroke_in_window", "native_fit": item})
+                        reviewed = review_crossings(rgb, axis, dict(enumerate(tracks)), raw, elevation_marks=marks)
+                        kept, review = reviewed["candidates"], reviewed["review"]
+                        elevation = [dict(r["point"], elevation_m=r["mark"]["elevation_m"])
+                                     for r in review if r["reason"] == "overlaps_labelled_elevation_rule"]
+                        records.append({"well_index": ordinal, "well_id": well["id"], "axis_in_part_px": axis,
+                                        "raw_crossings": raw, "candidates": kept, "review": review,
+                                        "elevation_crossings": elevation})
+                    stem = f"section-{index:02d}-part-{number:02d}"
+                    _save_tracks(root / (stem + ".npz"), tracks)
+                    _preview(root / (stem + ".png"), rgb, tracks, records, 1)
+                    record["parts"].append({"part": number, **part, "wells": records, "track_count": len(tracks),
+                                             "trace_file": stem+".npz", "preview": stem+".png",
+                                             "elevation_marks_in_part": marks, "elevation_mark_source": source})
+            result["sections"].append(record)
+        write_json(root / "contacts.json", result)
         root.rename(output)
     return result
