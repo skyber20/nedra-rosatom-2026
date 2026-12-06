@@ -1,2 +1,1 @@
--r ../synthetic_contacts/requirements.txt
-pypdf>=5,<7
+-r ../../well_processor/requirements-develop.txt

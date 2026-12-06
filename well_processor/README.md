@@ -6,16 +6,17 @@
 
 ```sh
 git lfs pull --include="weights/*.pt"
-python3 -m pip install -r well_processor/requirements-develop.txt
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r well_processor/requirements-develop.txt
 npm ci --prefix well_processor
-python3 -m well_processor serve --env-file .env
+.venv/bin/python -m well_processor serve --env-file .env
 ```
 
 Откройте `http://127.0.0.1:8765/`, загрузите JPG, PNG, TIFF или PDF и выберите «Обработать чертёж». По завершении браузер скачает Excel. Один и тот же обработчик доступен из командной строки.
 
 ```sh
-python3 -m well_processor workbook drawing.jpg result.xlsx --env-file .env
-python3 -m well_processor workbook drawing.pdf page7.xlsx --page 7 --reader local
+.venv/bin/python -m well_processor workbook drawing.jpg result.xlsx --env-file .env
+.venv/bin/python -m well_processor workbook drawing.pdf page7.xlsx --page 7 --reader local
 ```
 
 По умолчанию участвуют все разрезы выбранной страницы. Параметр `--raster 2` выбирает второй встроенный JPEG, а `--series 1`, `2` или `3` задаёт известную легенду. Для файлов с печатным оригиналом совпадение проверяется по SHA-256 PDF или встроенного растра. Для нового скана используется объединение справочников с дословными названиями. Индекс исходных изображений хранит только соответствие хеша семейству легенды.
