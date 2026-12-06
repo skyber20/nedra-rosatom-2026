@@ -470,8 +470,11 @@ def _prepare_wells(meta, found, checked, request, used, extraction, traces, root
     import numpy as np
     from PIL import Image
     from .collar_surface import repeated_surface_track
+    from .legend_reference import uses_first_catalog
+    from .printed_symbols import interval_marks, set_printed_symbols
 
     from .well_annotations import technical_contacts, confirmed_plan_y
+    measure_print = reader == "develop" and uses_first_catalog(request["legend"])
 
     for section, traced in zip(meta["sections"], found["sections"], strict=True):
         file = extraction / section["image"]
@@ -503,6 +506,7 @@ def _prepare_wells(meta, found, checked, request, used, extraction, traces, root
                 tracks = load_tracks(traces, part) if part.get("trace_file") else []
                 axes = [(f"{descriptor['id']}:w{tr['well_index']:03}", tr["axis_in_part_px"]) for tr in part["wells"]]
                 records = []
+                print_measurements = []
                 for trace in part["wells"]:
                     well = section["wells"][trace["well_index"]-1]
                     key = f"{descriptor['id']}:w{trace['well_index']:03}"
@@ -529,9 +533,20 @@ def _prepare_wells(meta, found, checked, request, used, extraction, traces, root
                                                        batch_size=4 if reader == "develop" else 16)
                         if reader == "develop":
                             record["panels"]["native_source_available"] = True
+                            if measure_print:
+                                from .interval_focus import prepare_focus
+                                for interval in record["intervals"]:
+                                    marks = interval_marks(image, panel, record, interval, tracks)
+                                    if marks is not None:
+                                        print_measurements.append((interval, marks))
+                                    focus = prepare_focus(image, panel, record, interval, tracks,
+                                                          trace["axis_in_part_px"], root)
+                                    if focus:
+                                        interval["focus"] = focus
                     request["wells"].append(record)
                     records.append(record)
                     used.add(key)
+                set_printed_symbols(print_measurements)
                 local.close()
                 if descriptor["preview"]:
                     _export_points_preview(image, descriptor, records, root / "previews" / descriptor["preview"])

@@ -71,7 +71,15 @@ function drawWell(){
   $("well-info").textContent=`Скважина ${well.number||"без номера"}. Устье: ${fmt(well.collar.elevation_m)} м. Глубина воды: ${fmt(well.water_depth_m)} м. Забой: ${well.toe?fmt(well.toe.depth_m)+" м":"не подтверждён"}.`;
   const labels=new Map(result.labels.labels.map(l=>[l.interval_id,l]));
   for(const i of well.intervals){const l=labels.get(i.id);const row=node("tr");const text=l?.geometry_review?"Граница не разрешена алгоритмом. ":l?.code?"Сопоставление с легендой. ":"Не определено. ";
-    for(const cell of [i.order,`${fmt(i.top.depth_m)}–${fmt(i.bottom.depth_m)}`,fmt(i.bottom.elevation_m),`${fmt(i.top.source_px[1])}–${fmt(i.bottom.source_px[1])}`,l?.name||"Не определено",text+(l?.evidence||"")])row.append(node("td",cell));$("intervals").append(row);}
+    for(const cell of [i.order,`${fmt(i.top.depth_m)}–${fmt(i.bottom.depth_m)}`,fmt(i.bottom.elevation_m),`${fmt(i.top.source_px[1])}–${fmt(i.bottom.source_px[1])}`,l?.name||"Не определено",text+(l?.evidence||"")])row.append(node("td",cell));
+    if(i.focus){
+      const base=`/api/jobs/${jobId}/interval-view?id=${encodeURIComponent(i.id)}`;
+      const addView=(title,view)=>{const a=node("a",title);a.href=base+"&view="+view;a.target="_blank";a.rel="noopener";row.lastElementChild.append(a);};
+      row.lastElementChild.append(document.createElement("br"));
+      addView("Кадр А–Б","overview");
+      if(i.focus.detail){row.lastElementChild.append(" · ");addView("Штриховка ×2","detail");}
+    }
+    $("intervals").append(row);}
 }
 $("section").addEventListener("change",changeSection);$("well").addEventListener("change",drawWell);
 $("overlay").addEventListener("change",()=>$("source-overlay").style.display=$("overlay").checked?"":"none");

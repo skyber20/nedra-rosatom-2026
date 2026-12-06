@@ -60,6 +60,15 @@ class WorkflowHandler(Handler):
             return self.file(folder/"result"/resource, FILES[resource], download=resource.endswith(".xlsx"))
         if resource == "sections.zip":
             return self.file(folder/resource, "application/zip", download=True)
+        if resource == "interval-view":
+            query = parse_qs(target.query)
+            interval_id = query.get("id", [""])[0]
+            view = query.get("view", ["overview"])[0]
+            if not re.fullmatch(r"section-[0-9]+:p[0-9]+:w[0-9]+:i[0-9]+", interval_id) or view not in {"overview","detail"}:
+                return self.error_json(404, "Кадр интервала не найден.")
+            suffix = "-focus-detail.png" if view == "detail" else "-focus.png"
+            filename = interval_id.replace(":", "-") + suffix
+            return self.file(folder/"analysis/request/panels"/filename, "image/png")
         if resource == "image":
             try:
                 index = int(parse_qs(target.query).get("section", ["0"])[0])

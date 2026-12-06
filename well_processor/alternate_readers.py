@@ -130,7 +130,7 @@ def label_develop(directory, output, audit, config, workers):
 
     args = SimpleNamespace(request=directory, output=output, model=config["VLM_MODEL"],
                            endpoint=config["VLM_BASE_URL"], timeout=config.get("timeout", 30), workers=workers,
-                           reasoning_effort="none", visual_ids=False, on_batch_error=recover)
+                           reasoning_effort="none", visual_ids=False, verify_printed_symbols=True, on_batch_error=recover)
     with TemporaryDirectory(dir=output.parent) as temp:
         args.output = Path(temp)/"labels.json"
         label(args, chat=chat)

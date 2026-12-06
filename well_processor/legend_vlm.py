@@ -208,6 +208,78 @@ def _review_internal_lines(root, request, rows):
     return rows
 
 
+FOCUS_LIMIT = 4
+FOCUS_PROMPT = """Уточни один интервал скважины. Первая картинка — легенда с ID. На второй фиолетовым
+отмечен нужный ствол. A — вход в слой, B — выход. Проследи тот же слой влево или вправо между
+кровлей и подошвой до целого печатного знака. Боковой пунктир ограничивает область подсказки.
+Если есть третья картинка, на ней увеличены исходные пиксели внутри этих границ без разметки.
+Соседние стволы, вода, цвет заливки и каротаж не определяют породу. Сравни целые знаки с легендой,
+включая мелкие кольца и разрывы штрихов. Выбери код и укажи видимый признак. Если знак неразличим,
+верни null. Если через ствол между A и B проходит граница двух разных пород, укажи mixed_lithology=true
+и geometry_review=true. Ответ — объект labels с одной строкой для указанного interval_id."""
+
+
+def _review_focus(args, request, rows, images, legend, codes, key, effort, chat, workers):
+    """Keep the batched decision and spend one bounded parallel round on eligible intervals."""
+    from concurrent.futures import ThreadPoolExecutor
+    by_id = {i["id"]: i["focus"] for w in request["wells"] for i in w["intervals"] if "focus" in i}
+    pending = []
+    for row in rows:
+        card = by_id.get(row["interval_id"])
+        if not card:
+            continue
+        if card["thin"] and not card["readable"]:
+            if row["code"] is not None:
+                row["vlm_candidate_code"] = row["code"]
+            row.update(code=None, focus_status="thin_without_marks",
+                       evidence="На стволе слой не толще 3 пикселей. На прослеженных участках не найдено достаточно целых знаков. "
+                                + row["evidence"])
+            continue
+        if row.get("mixed_lithology") or row.get("geometry_review") or row.get("provider_error"):
+            continue
+        if card["thin"] and row["code"] is not None:
+            row["vlm_candidate_code"] = row["code"]
+            row.update(code=None, focus_status="thin_pending",
+                       evidence="Тонкий интервал требует проверки по видимой части слоя сбоку. "+row["evidence"])
+        if row["code"] is None:
+            pending.append((row, card))
+    if not pending or not images:
+        return
+    pending.sort(key=lambda pair: (not pair[1]["thin"], "detail" not in pair[1]))
+    pending = pending[:FOCUS_LIMIT]
+    signs = json.dumps([{"id":e["code"],"знак":e.get("pattern","")} for e in legend], ensure_ascii=False)
+
+    def ask(pair):
+        row, card = pair
+        prompt = FOCUS_PROMPT+"\ninterval_id="+row["interval_id"]+"\nСправочник: "+signs
+        content = [{"type":"text","text":prompt}, *images, _photo(args.request,card["image"],card["sha256"])]
+        if "detail" in card:
+            zoom = card["detail"]
+            content.append(_photo(args.request,zoom["image"],zoom["sha256"]))
+        try:
+            result = chat(args.endpoint,args.model,key,content,args.timeout,reasoning_effort=effort)
+            checked = _model_labels(result["labels"],[row["interval_id"]],codes)[0]
+        except (OSError,ValueError,TypeError,KeyError,AttributeError):
+            row["focus_status"] = "unavailable"
+            return
+        row["focus_status"] = "inconclusive"
+        if checked["code"] is not None or checked.get("geometry_review"):
+            row["primary_evidence"] = row["evidence"]
+            row.update(checked, texture_sample="focused_interval")
+            if checked.get("geometry_review"):
+                if row["code"] is not None:
+                    row["vlm_candidate_code"] = row["code"]
+                row["code"] = None
+            row["focus_status"] = "review" if row["code"] is None else "identified"
+
+    if len(pending) == 1 or workers == 1:
+        for pair in pending:
+            ask(pair)
+    else:
+        with ThreadPoolExecutor(max_workers=min(workers,len(pending))) as pool:
+            list(pool.map(ask,pending))
+
+
 def label(args, *, chat=None):
     endpoint = urlsplit(args.endpoint)
     mode = getattr(args, "visual_ids", None)
@@ -335,6 +407,12 @@ def label(args, *, chat=None):
         with ThreadPoolExecutor(max_workers=min(workers, len(jobs))) as pool:
             labels = [row for batch_rows in pool.map(run_batch, jobs) for row in batch_rows]
     _review_internal_lines(args.request, request, labels)
+    if getattr(args, "verify_printed_symbols", False):
+        from .legend_reference import uses_first_catalog
+        from .printed_symbols import verify_labels
+        if uses_first_catalog(portal):
+            verify_labels(request["wells"], labels)
+    _review_focus(args, request, labels, reference_images, legend, codes, key, effort, chat, workers)
     result = {"schema": RESULT_SCHEMA, "request_sha256": sha256(path), "producer": args.model,
               "legend": legend, "labels": labels}
     if effort is not None:
