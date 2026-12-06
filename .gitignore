@@ -13,4 +13,11 @@ outputs/synthetic-wells/preview-mobile.png
 outputs/synthetic-wells/source/
 dataset/
 .env
+.env.*
+!.env.example
+.pytest_cache/
+*.egg-info/
+/data/
+/runs/
+/output/
 /outputs/workbench-jobs/
