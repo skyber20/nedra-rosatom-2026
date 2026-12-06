@@ -139,8 +139,55 @@ def rebuild(case, frozen, output):
     print(case["case"], dict(totals), round(board_s, 3), flush=True)
 
 
-def report_run(archive, output, protocol):
+def align_reference_rows(references, original, current):
+    """Interval numbers shift after an insertion. Match the well and both native XY endpoints."""
+    if any(original["source"].get(k) != current["source"].get(k) for k in ("sha256", "page")):
+        raise ValueError("Разные исходники геометрии эталона и проверяемого запроса")
+    old = {i["id"]: (w["number"], i) for w in original["wells"] for i in w["intervals"]}
+    aligned = {}
+    for row in references:
+        number, sample = old[row["interval_id"]]
+        if ("well" in row and number != row["well"]) or (
+            "baseline_boxes_px" in row
+            and sample.get("texture_source_boxes_px") != row["baseline_boxes_px"]
+        ):
+            raise ValueError(
+                f"{sample['id']}: исходные вырезки эталона не совпадают с архивом разметки"
+            )
+        candidates = [
+            i
+            for w in current["wells"]
+            if w["number"] == number
+            for i in w["intervals"]
+            if all(
+                max(abs(a - b) for a, b in zip(i[k]["source_px"], sample[k]["source_px"], strict=True))
+                <= 1
+                for k in ("top", "bottom")
+            )
+        ]
+        if len(candidates) != 1 or candidates[0]["id"] in aligned:
+            raise ValueError(f"{number} {sample['id']}: неоднозначное сопоставление по границам")
+        aligned[candidates[0]["id"]] = dict(
+            original_interval=sample["id"],
+            expected=row["expected"],
+            top_px=sample["top"]["source_px"],
+            bottom_px=sample["bottom"]["source_px"],
+        )
+    return aligned
+
+
+def report_run(archive, output, protocol, reference_archive):
     results, sections, overview = [], [], []
+    originals = {}
+    if protocol["reference"]:
+        frozen = archive / "ab/frozen.json"
+        if sha256(frozen) != protocol["reference_file_sha256"]:
+            raise ValueError("Исходный файл эталонов изменился")
+        originals = {
+            (group["case"], row["interval_id"]): dict(row, well=group["well"])
+            for group in read_json(frozen)
+            for row in group["rows"]
+        }
     reasons = {
         "contact_lost": "потеря границы",
         "internal_contact": "третья граница",
@@ -152,7 +199,6 @@ def report_run(archive, output, protocol):
         "panel_edge": "край панели",
         "crossing_shafts": "пересекающиеся оси",
     }
-    references = {(i["case"], i["interval_id"]): i["expected"] for i in protocol["reference"]}
     verified = []
     for spec in protocol["cases"]:
         case = spec["case"]
@@ -161,6 +207,20 @@ def report_run(archive, output, protocol):
         new = read_json(target / "labels.json")
         labels = {r["interval_id"]: r for r in new["labels"]}
         req = read_json(target / "request/request.json")
+        case_refs = [i for i in protocol["reference"] if i["case"] == case]
+        references = {}
+        if case_refs:
+            origin = reference_archive / case
+            if read_json(origin / "source.json")["sha256"] != spec["source_hash"]:
+                raise ValueError(f"{case}: эталон отмечен на другом растре")
+            samples = [originals[(case, row["interval_id"])] for row in case_refs]
+            if any(
+                row[k] != sample[k]
+                for row, sample in zip(case_refs, samples, strict=True)
+                for k in ("expected", "inside_crop_px")
+            ):
+                raise ValueError(f"{case}: эталон отличается от замороженной выборки")
+            references = align_reference_rows(samples, read_json(origin / "request/request.json"), req)
         crop = read_json(target / "request/crop-audit.json")
         audit = read_json(target / "review/batches.json")
         assert (
@@ -203,14 +263,15 @@ def report_run(archive, output, protocol):
                 counts["lost_codes"] += bool(old) and not code
                 depths = [item[k]["depth_m"] for k in ("top", "bottom")]
                 stops = [selection["sides"][s]["stop"] for s in ("left", "right")]
-                expected = references.get((case, key))
-                if expected:
+                match = references.get(key)
+                expected = match["expected"] if match else None
+                if match:
                     verified.append(
                         dict(
                             case=case,
                             well=w["number"],
                             interval=key,
-                            expected=expected,
+                            **match,
                             old=old,
                             new=code,
                         )
@@ -285,7 +346,7 @@ def report_run(archive, output, protocol):
             + "".join(table)
             + "</table></details>"
         )
-    assert len(verified) == len(references)
+    assert len(verified) == len(protocol["reference"])
     write_json(
         output / "results.json",
         dict(protocol_sha256=sha256(output / "protocol.json"), reference=verified, cases=results),
@@ -322,8 +383,10 @@ def report_run(archive, output, protocol):
         + "</table>"
         "<p>Время этапа включает чтение сохранённых данных, построение и проверку вырезок, запросы и проверку ответов. "
         "Замер начинается после расчёта точек. Число заполненных ID показывает покрытие.</p>"
-        "<h2>Интервалы с ранее зафиксированным ID</h2><p>Это проектная разметка восьми интервалов двух листов.</p>"
-        "<table><tr><th>Фото</th><th>Скважина</th><th>Интервал</th><th>Ожидался</th><th>Прежний ID</th><th>Новый ID</th>"
+        "<h2>Интервалы с ранее зафиксированным ID</h2><p>Проектные эталоны сопоставлены по номеру скважины "
+        "и координатам кровли и подошвы на исходном растре. "
+        + f"Число эталонов с изменившимся номером интервала — {sum(g['original_interval'] != g['interval'] for g in verified)}.</p>"
+        + "<table><tr><th>Фото</th><th>Скважина</th><th>Интервал</th><th>Ожидался</th><th>Прежний ID</th><th>Новый ID</th>"
         "</tr>"
         + gold
         + "</table><h2>Вырезки и решения по скважинам</h2>"
@@ -337,13 +400,18 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage", choices=("prepare", "label", "report"))
     p.add_argument("--archive", required=True, type=Path)
+    p.add_argument(
+        "--reference-archive", type=Path, help="Геометрия, на которой были заморожены эталоны"
+    )
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--env-file", type=Path)
     p.add_argument("--workers", type=int, default=3)
     args = p.parse_args()
     protocol = read_json(args.output / "protocol.json")
     if args.stage == "report":
-        report_run(args.archive, args.output, protocol)
+        if protocol["reference"] and args.reference_archive is None:
+            p.error("Для сопоставления физических интервалов укажите --reference-archive")
+        report_run(args.archive, args.output, protocol, args.reference_archive)
         return
     config = load_config(args.env_file) if args.stage == "label" else None
     for case in protocol["cases"]:

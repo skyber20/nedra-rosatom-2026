@@ -1,4 +1,5 @@
 import unittest
+from copy import deepcopy
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -6,6 +7,37 @@ from PIL import Image, ImageDraw
 from experiments.architecture_trial.interval_window import extra_patch, follow_stroke, gallery_glyphs
 from well_processor.interval_selector import MAX_COLUMNS, select_interval
 from well_processor.interval_shapes import keep_outside_logs, logging_regions
+from experiments.architecture_trial.replay_intervals import align_reference_rows
+
+
+class ReferenceAlignmentTest(unittest.TestCase):
+    def test_inserted_contact_shifts_id_without_changing_the_reference_layer(self):
+        def layer(key, top, bottom):
+            return {"id": key, "top": {"source_px": [48, top]}, "bottom": {"source_px": [48, bottom]}}
+
+        reference = [{"interval_id": "w:i02", "expected": "F2-13"}]
+        original = {
+            "source": {"sha256": "same"},
+            "wells": [{"number": "8152", "intervals": [layer("w:i01", 0, 30), layer("w:i02", 30, 60)]}],
+        }
+        current = deepcopy(original)
+        current["wells"][0]["intervals"] = [
+            layer("w:i01", 0, 4),
+            layer("w:i02", 4, 30),
+            layer("w:i03", 30.15, 60.35),
+        ]
+        result = align_reference_rows(reference, original, current)
+        self.assertEqual(list(result), ["w:i03"])
+        self.assertEqual(
+            (result["w:i03"]["expected"], result["w:i03"]["original_interval"]), ("F2-13", "w:i02")
+        )
+        with self.assertRaisesRegex(ValueError, "вырезки эталона"):
+            align_reference_rows(
+                [dict(reference[0], baseline_boxes_px=[[0, 0, 5, 6]])], original, current
+            )
+        current["wells"][0]["intervals"].append(layer("ambiguous", 30, 60))
+        with self.assertRaises(ValueError):
+            align_reference_rows(reference, original, current)
 
 
 class IntervalWindowTest(unittest.TestCase):
