@@ -472,6 +472,12 @@ def _prepare_wells(meta, found, checked, request, used, extraction, traces, root
     from .collar_surface import repeated_surface_track
 
     from .well_annotations import technical_contacts, confirmed_plan_y
+    from .hatching import interval_hatching
+    from .source import recorded_pixel_pitch
+
+    sources = {s["id"]: s for s in meta.get("sources", [])}
+    pitches = {key: recorded_pixel_pitch(s, extraction) for key,s in sources.items()}
+
 
     for section, traced in zip(meta["sections"], found["sections"], strict=True):
         file = extraction / section["image"]
@@ -488,6 +494,7 @@ def _prepare_wells(meta, found, checked, request, used, extraction, traces, root
                 descriptor = {"id": f"{section['id']}:p{number}", "section_id": section["id"],
                               "line": section["line"], "source_id": section["source_id"],
                               "page": section["source_page"], "part": number,
+                              "paper_pixel_pitch_mm": pitches.get(section["source_id"]),
                               "source_bbox_px": part["source_bbox_px"], "image_origin_px": part["image_origin_px"],
                               "preview": part.get("preview"), "trace_file": part.get("trace_file"),
                               "scale": _part_scale(section, number)}
@@ -517,6 +524,10 @@ def _prepare_wells(meta, found, checked, request, used, extraction, traces, root
                         extra = bilateral_contacts(image, descriptor, trace, well["mouth_px"], evidence)
                         trace = dict(trace, candidates=trace["candidates"]+extra)
                     record = _well_geometry(well, trace, descriptor, descriptor["scale"], evidence, overprints, image=image, repeated_surface=surface)
+                    if reader != "local":
+                        for interval in record["intervals"]:
+                            interval["hatch_measurements"] = interval_hatching(
+                                local, (a, b), interval, descriptor["paper_pixel_pitch_mm"], tracks)
                     panel = dict(descriptor, sampling_axes=axes)
                     if reader == "overview":
                         from .interval_overview import overview_panels

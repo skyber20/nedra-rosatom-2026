@@ -10,7 +10,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-from .legend_reference import (CATALOG_SCHEMA, UnsupportedLegendLayout, check_catalog_entries,
+from .hatching import prompt_evidence, request_profiles
+from .legend_reference import (CATALOG_SCHEMA, UnsupportedLegendLayout, catalog_hatching, located_hatching, check_catalog_entries,
                                compact_swatch_png, legend_codes, read_catalog, request_reference)
 from .records import read_json, sha256
 
@@ -28,7 +29,9 @@ LEGEND_PROMPT = """Прочитай условные обозначения ге
 Для разных знаков заведи разные коды L01, L02 и т.д. В поле pattern опиши штриховку
 или знаки, видимые в образце. Отметки уровней, каротаж, рудные контуры, границы,
 разломы и прочие технические символы не являются литологиями.
-Верни JSON вида {"legend":[{"code":"L01","name":"...","pattern":"..."}]}. """
+В sample_box_1000 дай внутренность образца в координатах 0…1000 по каждой оси всего изображения
+[слева, сверху, справа, снизу], без рамки и подписи. Если не уверен в положении, поставь null.
+Верни JSON вида {"legend":[{"code":"L01","name":"...","pattern":"...","sample_box_1000":null}]}. """
 
 
 def _object(content):
@@ -237,6 +240,7 @@ def label(args, *, chat=None):
     key = getattr(args, "api_key", None) or os.environ.get("VLM_API_KEY") or os.environ.get("SELECTEL_API_KEY")
     effort = getattr(args, "reasoning_effort", None)
     legend, swatch = request_reference(args.request, portal)
+    hatch_legend = None
     reference_images = []
     reference_hint = ""
     if swatch is not None:
@@ -247,6 +251,7 @@ def label(args, *, chat=None):
         except UnsupportedLegendLayout:
             pass  # Keep a project-supplied image intact when its card coordinates are unknown.
         reference_images.append(_png_content(png))
+        hatch_legend = catalog_hatching(portal, swatch)
         reference_hint = ("Первое изображение содержит исходные образцы штриховки с кодами. "
                           "Сверяй ориентацию штрихов, плотность точек и сочетания знаков. "
                           "Если видимые признаки подходят нескольким кодам, ставь null.\n")
@@ -255,6 +260,9 @@ def label(args, *, chat=None):
         reference_images.append(image)
         legend = chat(args.endpoint, args.model, key,
                        [{"type": "text", "text": LEGEND_PROMPT}, image], args.timeout, reasoning_effort=effort)["legend"]
+        legend_codes(legend)
+        hatch_legend = located_hatching(args.request, portal, legend)
+    profiles = request_profiles(args.request, request) if hatch_legend else {}
     codes = legend_codes(legend)
     legend_text = json.dumps(legend, ensure_ascii=False)
 
@@ -275,6 +283,7 @@ def label(args, *, chat=None):
 У неопределённого интервала code должен быть JSON null. Верни только код позиции.
 Название подставляет программа дословно из справочника.
 """ + reference_hint + "Легенда: " + legend_text + "\nID: " + json.dumps(ids)
+        prompt += prompt_evidence(hatch_legend, profiles, ids)
         strips = batch.get("interval_strips")
         if strips is not None:
             overview = _photo(args.request, strips["image"], strips["sha256"])
@@ -308,7 +317,8 @@ def label(args, *, chat=None):
                        and (strips is None or not r.get("geometry_review"))]
             if pending:
                 rows = _label_full_height(args, key, effort, reference_images, details,
-                                          rows, pending, legend_text, codes, chat=chat)
+                                          rows, pending, legend_text, codes, chat=chat,
+                                          measurements=prompt_evidence(hatch_legend, profiles, pending))
         return rows
 
     def run_batch(job):
@@ -337,6 +347,8 @@ def label(args, *, chat=None):
     _review_internal_lines(args.request, request, labels)
     result = {"schema": RESULT_SCHEMA, "request_sha256": sha256(path), "producer": args.model,
               "legend": legend, "labels": labels}
+    if hatch_legend and hatch_legend["location_source"] == "vlm_proposed_interiors":
+        result["legend_hatch_measurements"] = hatch_legend
     if effort is not None:
         result["reasoning_effort"] = effort
     result = validate_result(args.request, result)
@@ -370,7 +382,7 @@ def _detail_photo(root, details, pending):
     return _png_content(buffer.getvalue())
 
 
-def _label_full_height(args, key, effort, references, details, rows, pending, legend_text, codes, *, chat=None):
+def _label_full_height(args, key, effort, references, details, rows, pending, legend_text, codes, *, chat=None, measurements=""):
     chat = _chat if chat is None else chat
     prompt = """Проверь только указанные ID. Последнее изображение показывает непрерывные фрагменты
 по всей высоте интервала слева и справа от ствола. Сверь редкие печатные знаки в этих фрагментах
@@ -379,6 +391,7 @@ def _label_full_height(args, key, effort, references, details, rows, pending, le
 Ответь JSON вида {"labels":[{"interval_id":"полный ID","code":"код из легенды или null",
 "evidence":"видимый печатный знак","geometry_review":false}]}.
 """ + "Легенда: " + legend_text + "\nID: " + json.dumps(pending)
+    prompt += measurements
     detail = _detail_photo(args.request, details, pending)
     try:
         review = chat(args.endpoint, args.model, key,

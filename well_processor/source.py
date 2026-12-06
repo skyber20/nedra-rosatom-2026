@@ -24,6 +24,37 @@ def pixel_pitch(width_mm, height_mm, size):
     return {"horizontal": width_mm/size[0], "vertical": height_mm/size[1]}
 
 
+def recorded_pixel_pitch(source, extraction):
+    """Resolve native print dimensions for new manifests and saved single-page PDF extracts."""
+    if "pixel_pitch_mm" in source:
+        return source["pixel_pitch_mm"]
+    if (source.get("method") != "native_pdf_jpeg" or not source.get("pdf_image")
+            or not source.get("page_file") or not source.get("pdf_placement_pt")):
+        return None
+    path = extraction / source["page_file"]
+    if not path.is_file():
+        return None
+    reader = PdfReader(path)
+    if len(reader.pages) != 1:
+        return None
+    page = reader.pages[0]
+    resources = page["/Resources"]
+    if "/XObject" not in resources or source["pdf_image"] not in resources["/XObject"]:
+        return None
+    obj = resources["/XObject"][source["pdf_image"]]
+    if obj.get("/Subtype") != "/Image":
+        return None
+    size = [int(obj["/Width"]), int(obj["/Height"])]
+    if size != source.get("size_px"):
+        return None
+    x, y, right, bottom = source["pdf_placement_pt"]
+    try:
+        mm = float(page.get("/UserUnit", 1)) * 25.4/72
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return pixel_pitch((right-x)*mm, (bottom-y)*mm, size)
+
+
 def image_pixel_pitch(image, orientation):
     """Physical millimetres per upright pixel, only with an explicit density unit."""
     exif = image.getexif()

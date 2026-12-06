@@ -134,6 +134,90 @@ def read_catalog(path):
     return record
 
 
+def _swatch_profiles(image, boxes, native_boxes, pitch, provenance):
+    from .hatching import METHOD, observe, summarize
+
+    profiles = {}
+    for code, box in boxes.items():
+        source = native_boxes.get(code)
+        if (not source or len(source) != 4 or len(box) != 4
+                or not all(type(v) is int for v in (*box,*source)) or min(source[:2]) < 0):
+            raise ValueError(f"Не задан прямоугольник исходного образца {code}")
+        x, y, r, b = box
+        if (not (0 <= x < r <= image.width and 0 <= y < b <= image.height)
+                or (r-x, b-y) != (source[2]-source[0], source[3]-source[1])):
+            raise ValueError(f"Нужен образец {code} в масштабе исходного растра 1:1")
+        with image.crop(box) as sample:
+            profiles[code] = dict(summarize([observe(sample, source[:2], pitch)]), source_box_px=source)
+    return {"method": METHOD, "location_source": provenance, "paper_pixel_pitch_mm": pitch, "codes": profiles}
+
+
+def catalog_hatching(portal, swatch):
+    from PIL import Image
+
+    if swatch is None:
+        return None
+    if portal.get("source_sha256") == FOLDER1_SHA256 and portal.get("page") == 9:
+        catalog = read_catalog(DEFAULT_CATALOG)
+        geometry = read_json(DEFAULT_CATALOG.with_name("folder1-page9-hatching.json"))
+        specs = catalog["swatches"]
+        if (geometry["swatches_sha256"] != specs["sha256"]
+                or geometry["reference_image_sha256"] != catalog["reference_image_sha256"]):
+            raise ValueError("Геометрия штриховки относится к другой легенде")
+        specs = dict(specs, boxes_in_image_px=geometry["boxes_in_image_px"])
+        raster = geometry["source_raster"]
+        # The archived page-nine layouts contain the same registered native swatches.
+        if swatch[1] != specs["sha256"]:
+            if swatch[1] not in (FOLDER1_CAPTIONED_SWATCH, FOLDER1_ORIGINAL_SWATCH) or sha256(swatch[0]) != swatch[1]:
+                raise ValueError("Образцы страницы 9 не соответствуют паспорту")
+            swatch = DEFAULT_CATALOG.parent / specs["image"], specs["sha256"]
+    else:
+        specs, raster = portal["swatches"], portal.get("source_raster", {})
+    boxes = specs.get("boxes_in_image_px")
+    if not boxes:
+        return None
+    if portal.get("entries") and not set(boxes) <= legend_codes(portal["entries"]):
+        raise ValueError("Код образца отсутствует в выбранной легенде")
+    native_boxes = specs.get("boxes_in_reference_px", {})
+    size = raster.get("size_px")
+    if size and any(len(b) != 4 or b[2] > size[0] or b[3] > size[1] for b in native_boxes.values()):
+        raise ValueError("Образец выходит за границы исходного растра легенды")
+    path, digest = swatch
+    if digest != specs["sha256"] or sha256(path) != digest:
+        raise ValueError("Изображение образцов легенды изменилось")
+    with Image.open(path) as atlas:
+        result = _swatch_profiles(atlas, boxes, native_boxes, raster.get("pixel_pitch_mm"),
+                                  "registered_native_crops")
+    return dict(result, image_sha256=digest, source_raster=raster)
+
+
+def located_hatching(root, portal, entries):
+    """A model may locate swatches. All dimensions are measured on the original page raster."""
+    from PIL import Image
+
+    native = portal.get("native_raster")
+    if not native:
+        return None
+    path = root / native["image"]
+    if sha256(path) != native["sha256"]:
+        raise ValueError("Исходный растр легенды изменился")
+    with Image.open(path) as image:
+        boxes = {}
+        for entry in entries:
+            box = entry.get("sample_box_1000")
+            if not isinstance(box, list) or len(box) != 4 or not all(type(v) is int and 0 <= v <= 1000 for v in box):
+                continue
+            x, y, r, b = [round(k*d/1000) for k,d in zip(box, image.size*2)]
+            if min(r-x,b-y) >= 6 and (r-x)*(b-y) < image.width*image.height*.08:
+                boxes[entry["code"]] = [x,y,r,b]
+        # Overlapping interiors give ambiguous ownership of the printed sign.
+        def overlaps(a, b):
+            return min(a[2],b[2]) > max(a[0],b[0]) and min(a[3],b[3]) > max(a[1],b[1])
+        unique = {k:v for k,v in boxes.items() if not any(overlaps(v, w) for j,w in boxes.items() if j != k)}
+        result = _swatch_profiles(image, unique, unique, native.get("pixel_pitch_mm"), "vlm_proposed_interiors")
+    return dict(result, image_sha256=native["sha256"])
+
+
 def prepare_legend(root, document=None, page=None, catalog_path=None):
     if catalog_path is not None and (document is not None or page is not None):
         raise ValueError("Укажите готовый справочник или файл и страницу легенды")
@@ -148,10 +232,14 @@ def prepare_legend(root, document=None, page=None, catalog_path=None):
             with tempfile.TemporaryDirectory() as directory:
                 sheet = load_source(document, page, Path(directory))
                 with sheet.image as image:
+                    native = root / "legend-native.png"
+                    image.save(native)
+                    raster = {"image": native.name, "sha256": sha256(native), "size_px": list(image.size),
+                              **{k:sheet.info.get(k) for k in ("pixel_pitch_mm", "method", "pdf_image", "pdf_placement_pt")}}
                     image.thumbnail((3600, 3600), Image.Resampling.LANCZOS)
                     image.save(root / "legend.png")
             return {"file": Path(document).name, "page": page, "source_sha256": digest,
-                    "image": "legend.png", "sha256": sha256(root / "legend.png")}
+                    "image": "legend.png", "sha256": sha256(root / "legend.png"), "native_raster": raster}
     path = Path(catalog_path) if catalog_path is not None else DEFAULT_CATALOG
     catalog = read_catalog(path)
     data = {**catalog["source"], "entries": catalog["legend"],
@@ -161,6 +249,11 @@ def prepare_legend(root, document=None, page=None, catalog_path=None):
         target = root / "legend-swatches.png"
         shutil.copyfile(path.parent / swatches["image"], target)
         data["swatches"] = {**swatches, "image": target.name}
+        if "source_raster" in catalog:
+            data["source_raster"] = catalog["source_raster"]
+        profiles = catalog_hatching(data, (target, swatches["sha256"]))
+        if profiles is not None:
+            data["hatch_measurements"] = profiles
     return data
 
 

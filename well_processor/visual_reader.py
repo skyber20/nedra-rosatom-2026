@@ -11,7 +11,8 @@ from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 from tempfile import NamedTemporaryFile
 
-from .legend_reference import UnsupportedLegendLayout, compact_swatch_png, request_reference
+from .hatching import prompt_evidence, request_profiles
+from .legend_reference import UnsupportedLegendLayout, catalog_hatching, compact_swatch_png, request_reference
 from .records import read_json
 from .records import sha256 as file_hash, write_json
 
@@ -204,6 +205,10 @@ def label_request(directory, output, config, *, workers=4, timeout=30, audit=Non
     request = read_json(directory / "request.json")
     digest = file_hash(directory / "request.json")
     reference, codes = id_legend(directory, request["legend"])
+    portal = request["legend"]
+    _, swatch = request_reference(directory, portal)
+    hatch_legend = catalog_hatching(portal, swatch)
+    profiles = request_profiles(directory, request) if hatch_legend else {}
     if audit:
         audit.mkdir(parents=True, exist_ok=True)
     tasks = [
@@ -219,6 +224,8 @@ def label_request(directory, output, config, *, workers=4, timeout=30, audit=Non
         calls = []
 
         def ask(view, short_ids, data, prompt):
+            local_profiles = {short: profiles[keys[short]] for short in short_ids if keys[short] in profiles}
+            prompt += prompt_evidence(hatch_legend, local_profiles, short_ids)
             name = Path(batch["image"]).stem + "-" + view + ".json"
             saved = audit / name if audit else None
             signature = {
