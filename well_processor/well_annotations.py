@@ -160,7 +160,7 @@ def toe_marker(image, axis, ocr, prior_scale=None, *, allow_geometry=False):
         if len(terminal) >= 5:
             break
         terminal.append((score, y, x))
-        depth = _toe_depth(image, x, y, ocr)
+        depth = _toe_depth(image, x, y, ocr, allow_wide=prior_scale is not None)
         if depth is None:
             continue
         candidate_scale = depth / (y - axis["top"])
@@ -195,7 +195,7 @@ def _shaft_continues(dark, axis_xs, x, y):
     return False
 
 
-def _toe_depth(image, x, y, ocr):
+def _toe_depth(image, x, y, ocr, *, allow_wide=False):
     # The first digit row can start only 4–7 pixels below the cap. Starting
     # 8–14 pixels lower cuts digit tops; a tall crop also includes hatch marks.
     for half_width, lower in ((20, 24), (26, 28), (32, 30)):
@@ -251,6 +251,16 @@ def _toe_depth(image, x, y, ocr):
         votes = [c for v, c in displaced if v == value]
         if value > 0 and len(votes) >= 3 and max(votes) >= 70:
             return value
+    if allow_wide:
+        # A large number can extend past both edges of the usual crop. Exclude
+        # the cap and the next line of text, then check the depth against scale.
+        region = (max(0, x-46), y+12, min(image.width, x+47), min(image.height, y+62))
+        _, words = ocr.read(image, region, lang="eng", psm=7, zoom=2.5,
+                            whitelist="0123456789.,")
+        numbers = [float(w.text.replace(",", ".")) for w in words
+                   if _DEPTH.fullmatch(w.text) and w.confidence >= 90 and abs(w.cx-x) <= 23]
+        if len(numbers) == 1 and numbers[0] > 0:
+            return numbers[0]
     return None
 
 

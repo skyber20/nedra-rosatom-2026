@@ -90,6 +90,25 @@ class DevelopTest(unittest.TestCase):
         self.assertEqual(result["depth_m"], 20.3)
         self.assertAlmostEqual(result["source_px"][1], 200, delta=1)
 
+    def test_wide_toe_label_requires_a_cap_and_agrees_with_scale(self):
+        image = Image.new("RGB", (240, 280), "white")
+        draw = ImageDraw.Draw(image)
+        draw.line((120, 40, 120, 200), fill="black", width=2)
+        draw.line((104, 200, 136, 200), fill="black", width=2)
+        axis = {"x": 120, "top": 40, "bottom": 279, "points": [[120, 40], [120, 279]]}
+
+        def read(source, bounds, **_):
+            if source is image and bounds[2]-bounds[0] > 90:
+                return "20.3", [Word("20.3", (85, 220, 159, 250), 94)]
+            return "", []
+
+        ocr = SimpleNamespace(read=read)
+        self.assertIsNone(toe_marker(image, axis, ocr))
+        self.assertIsNone(toe_marker(image, axis, ocr, prior_scale=.25))
+        found = toe_marker(image, axis, ocr, prior_scale=.127)
+        self.assertEqual(found["depth_m"], 20.3)
+        self.assertAlmostEqual(found["source_px"][1], 200, delta=1)
+
     def test_printed_collar_and_water_heights_without_vertical_scale(self):
         part = {"id": "section-01:p1", "source_bbox_px": [100, 200, 500, 1100]}
         scale = {"horizontal": None, "vertical": None, "vertical_source": None, "elevation_marks": []}
