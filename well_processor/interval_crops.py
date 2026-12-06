@@ -137,17 +137,35 @@ def pick_patches(image, part, well, interval, tracks):
     return picks
 
 
-def make_board(image, part, well, batch, tracks, root, filename):
+def make_board(image, part, well, batch, tracks, root, filename, *, mode="adaptive", gallery=None):
+    from .interval_selector import VERSION, select_interval
+
     board = Image.new("RGB", (BOARD_WIDTH, len(batch) * ROW_HEIGHT), "#f3f6f7")
     draw = ImageDraw.Draw(board)
     font = ImageFont.load_default(size=17)
+    a, b, _, _ = part["source_bbox_px"]
+    ox, oy = part["image_origin_px"]
+    if mode not in ("bounded", "adaptive"):
+        raise ValueError(f"Неизвестный режим выбора вырезок: {mode}")
     for n, interval in enumerate(batch):
         y = n * ROW_HEIGHT
         draw.text((8, y + 13), f"i{interval['order']:02}", font=font, fill="#36515a")
-        patches = pick_patches(image, part, well, interval, tracks)
-        interval["adaptive_texture_boxes_px"] = [box for _, box, _ in patches]
-        for j, (_, _, patch) in enumerate(patches):
+        if mode == "bounded":
+            windows, report = select_interval(image, part, well, interval, tracks, gallery)
+            interval["crop_selection"] = report
+            boxes = [list(window.box) for window in windows]
+            patches = [image.crop((l-a+ox, t-b+oy, r-a+ox, d-b+oy)).convert("RGB") for l, t, r, d in boxes]
+        else:
+            samples = pick_patches(image, part, well, interval, tracks)
+            boxes = [box for _, box, _ in samples]
+            patches = [sample for _, _, sample in samples]
+            interval.pop("crop_selection", None)
+        interval["adaptive_texture_boxes_px"] = boxes
+        for j, patch in enumerate(patches):
             x0, y0, x1, y1 = patch_cell(n, j, *patch.size)
             board.paste(patch.resize((x1 - x0, y1 - y0), Image.Resampling.NEAREST), (x0, y0))
     board.save(root / filename, compress_level=2)
-    return {"image": filename, "sha256": sha256(root / filename)}
+    descriptor = {"image": filename, "sha256": sha256(root / filename)}
+    if mode == "bounded":
+        descriptor["selector"] = VERSION
+    return descriptor

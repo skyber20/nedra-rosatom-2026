@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw
 
 from well_processor.interval_crops import pick_patches
+from well_processor.interval_selector import VERSION
 from well_processor.layout import Head, match_headers
 from well_processor.recognition import Word
 from well_processor.sections import Panel, _crosses_gutter, collect_sections
@@ -19,6 +20,41 @@ from well_processor.visual_reader import id_legend, label_request
 
 
 class LiveVisualTests(unittest.TestCase):
+    def test_bounded_rows_skip_empty_intervals_and_never_request_legacy_detail(self):
+        from well_processor.interval_crops import BOARD_WIDTH, ROW_HEIGHT
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            legend = prepare_legend(root, catalog_path=DEFAULT_CATALOG)
+            wells = []
+            for name, usable in (("a", (0, 2)), ("b", ())):
+                ids = [f"{name}:i{n:02}" for n in (1, 2, 3)]
+                data = Image.new("RGB", (BOARD_WIDTH, ROW_HEIGHT*3))
+                for n, color in enumerate(("red", "green", "blue")):
+                    data.paste(color, (0, n*ROW_HEIGHT, BOARD_WIDTH, (n+1)*ROW_HEIGHT))
+                path = root/(name+".png")
+                data.save(path)
+                board = {"image": path.name, "sha256": sha256(path), "selector": VERSION}
+                batch = {"image": path.name, "interval_ids": ids, "adaptive": board,
+                         "detail": {"image": "unverified.png", "interval_ids": ids}}
+                wells.append({"number": name, "intervals": [
+                    {"id": key, "adaptive_texture_boxes_px": [[0, 0, 5, 6]] if n in usable else []}
+                    for n, key in enumerate(ids)], "panels": {"batches": [batch]}})
+            write_json(root/"request.json", {"schema": "nedra/develop-request-v1", "legend": legend, "wells": wells})
+
+            def read(_config, _reference, fragments, ids, allowed, **_):
+                self.assertEqual(ids, ["i01", "i03"])
+                with Image.open(BytesIO(fragments)) as visible:
+                    self.assertEqual(visible.size, (BOARD_WIDTH, ROW_HEIGHT*2))
+                    self.assertEqual(visible.getpixel((0, ROW_HEIGHT)), (0, 0, 255))
+                return {"rows": [{"id": key, "code": None, "seen": "пусто", "mixed": False} for key in ids]}
+
+            with patch("well_processor.visual_reader.classify", side_effect=read) as mock:
+                result = label_request(root, root/"labels.json", {"VLM_MODEL": "fixture"}, workers=1)
+            mock.assert_called_once()
+            self.assertEqual(len(result["labels"]), 6)
+            self.assertTrue(all(r["code"] is None for r in result["labels"]))
+
     def test_two_site_titles_keep_separate_section_ids_with_one_stamp_line(self):
         left = Panel((0, 10, 110, 30), title="Тысегдинская - 2")
         right = Panel((200, 10, 240, 30), title='Тысегдинская - 2"а”')
