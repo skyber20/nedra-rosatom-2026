@@ -1,8 +1,8 @@
 {
   "jobs": "../outputs/workbench-jobs",
   "models": {
-    "unet": {"checkpoint": "../outputs/crossing-targets-20261206/all-lines/last.pt", "threshold": 0.35},
-    "nvidia": {"checkpoint": "../outputs/segformer-b2-check-20261205/train-003/best.pt", "threshold": 0.35}
+    "unet": {"checkpoint": "../weights/unet.pt", "threshold": 0.35},
+    "nvidia": {"checkpoint": "../weights/segformer-b2.pt", "threshold": 0.35}
   },
   "legend_catalog": "develop_assets/legends/folder1-page9.json",
   "plotly_js": "../outputs/synthetic-wells/plotly-3.3.0.min.js",

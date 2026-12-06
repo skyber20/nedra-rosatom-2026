@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 STAGES = ["sections", "scale", "wells", "contacts", "water", "uranium", "vlm", "excel", "model"]
 METHODS = {"nvidia": ("Nvidia", "segformer-b2"), "unet": ("U-Net", "unet"), "cv": ("CV", "cv")}
 DEFAULT_WEIGHTS = {
-    "unet": "outputs/crossing-targets-20261206/all-lines/last.pt",
-    "nvidia": "outputs/segformer-b2-check-20261205/train-003/best.pt",
+    "unet": "weights/unet.pt",
+    "nvidia": "weights/segformer-b2.pt",
 }
 
 
@@ -103,8 +103,14 @@ class Workflow:
             if key == "nvidia":
                 packages.append("transformers")
             missing = [p for p in packages if importlib.util.find_spec(p) is None]
-            if key != "cv" and not self.checkpoints[key].is_file():
-                missing.append("веса модели")
+            if key != "cv":
+                path = self.checkpoints[key]
+                if not path.is_file():
+                    missing.append("веса модели")
+                else:
+                    with path.open("rb") as stream:
+                        if stream.read(80).startswith(b"version https://git-lfs.github.com/spec/v1"):
+                            missing.append("веса Git LFS: выполните git lfs pull")
             methods.append({"id": key, "name": title, "architecture": kind, "available": not missing,
                             "reason": "Нет: " + ", ".join(missing) if missing else None})
         exporter = Path(self.node).is_file() and (Path(self.artifact_modules)/"@oai/artifact-tool").exists()
