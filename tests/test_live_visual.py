@@ -94,10 +94,13 @@ class LiveVisualTests(unittest.TestCase):
             root = Path(temp)
             legend = prepare_legend(root, catalog_path=DEFAULT_CATALOG)
             png, codes = id_legend(root, legend)
+            archived = Path(__file__).resolve().parents[1] / "experiments/architecture_trial/legends/folder1-page9.png"
+            self.assertEqual(png, (root / legend["swatches"]["image"]).read_bytes())
             with (
-                Image.open(root / legend["swatches"]["image"]) as src,
+                Image.open(archived) as src,
                 Image.open(BytesIO(png)) as ref,
             ):
+                self.assertEqual(ref.size, (1088, 105 * ((len(codes) + 3) // 4)))
                 for r in range((len(codes) + 3) // 4):
                     self.assertIsNone(
                         ImageChops.difference(

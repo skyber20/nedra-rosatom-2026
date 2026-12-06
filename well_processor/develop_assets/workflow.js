@@ -14,7 +14,7 @@ function enabled(){
   if(capabilities){for(const m of capabilities.methods){const input=document.querySelector(`input[value="${m.id}"]`);input.disabled=busy||!m.available;input.parentElement.title=m.reason||m.architecture;}}
 }
 function select(file){if(!file||busy)return;drawing=file;$("file-title").textContent=file.name;$("file-info").textContent=`${fmt(file.size/1024**2)} МиБ`;
-  $("legend-series").value="0";$("raster").value="";$("raster-field").hidden=!/\.pdf$/i.test(file.name);$("page-field").hidden=!/\.(pdf|tiff?)$/i.test(file.name);$("page").value=1;$("result").hidden=true;$("status").textContent="";enabled();}
+  $("raster").value="";$("raster-field").hidden=!/\.pdf$/i.test(file.name);$("page-field").hidden=!/\.(pdf|tiff?)$/i.test(file.name);$("page").value=1;$("result").hidden=true;$("status").textContent="";enabled();}
 async function json(url,options){const response=await fetch(url,options);const value=await response.json();if(!response.ok)throw new Error(value.error||"Ошибка сервера");return value;}
 $("drawing").addEventListener("change",e=>select(e.target.files[0]));
 $("drop").addEventListener("dragover",e=>e.preventDefault());$("drop").addEventListener("drop",e=>{e.preventDefault();select(e.dataTransfer.files[0]);});
@@ -24,7 +24,7 @@ function download(){const link=node("a");link.href=$("excel").href;link.download
 $("upload").addEventListener("submit",async event=>{
   event.preventDefault();if(!drawing||busy)return;busy=true;enabled();$("result").hidden=true;stages();$("status").textContent="Загружаем чертёж…";
   try{
-    const query=new URLSearchParams({name:drawing.name,page:$("page").value,method:selectedMethod(),series:$("legend-series").value,vlm:$("vlm").checked?"1":"0"});
+    const query=new URLSearchParams({name:drawing.name,page:$("page").value,method:selectedMethod(),vlm:$("vlm").checked?"1":"0"});
     if ($("raster").value) query.set("raster",$("raster").value);
     const sent=await json("/api/jobs?"+query,{method:"POST",body:drawing});jobId=sent.id;history.replaceState(null,"","#job="+jobId);
     await watch(jobId,true);
@@ -73,7 +73,7 @@ stages();
   $("vlm-note").textContent=capabilities.vlm.available
     ? "Модель получает вырезки слоёв и печатные образцы с ID. Названия в Excel берутся из справочника."
     : `${capabilities.vlm.reason}. Для автономной обработки снимите флажок DeepSeek.`;
-  $("legend-note").textContent=`${capabilities.legend.name||capabilities.legend.file}${capabilities.legend.page?", стр. "+capabilities.legend.page:""}.`;
+  $("legend-note").textContent=`Справочник пород из первой папки, стр. ${capabilities.legend.page}. Всего позиций — ${capabilities.legend.count}.`;
   $("method-note").textContent=capabilities.methods.filter(m=>!m.available).map(m=>m.name+": "+m.reason).join(". ");
   if(!capabilities.methods.find(m=>m.id===selectedMethod())?.available){const first=capabilities.methods.find(m=>m.available);if(first)document.querySelector(`input[value="${first.id}"]`).checked=true;}
   $("status").textContent=capabilities.export_available?"":"На сервере требуется настройка экспорта Excel.";enabled();

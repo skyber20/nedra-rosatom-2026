@@ -4,6 +4,7 @@ from pathlib import Path
 from functools import lru_cache
 from hashlib import sha256 as bytes_hash
 from io import BytesIO
+import json
 import shutil
 import tempfile
 
@@ -15,15 +16,35 @@ DEFAULT_CATALOG = Path(__file__).with_name("develop_assets") / "legends" / "fold
 FOLDER1_SHA256 = "48d31465e85f16b054a333c34145642100e926de5f00e4badd052c90d9e0585f"
 # Earlier requests may contain the original montage with the same IDs and names.
 FOLDER1_ORIGINAL_SWATCH = "b447f179bc89ec401b2e2bf3502652269ec747a224eb227c371cb5c7c99dd80e"
-SERIES_CATALOGS = {
-    (FOLDER1_SHA256,9): DEFAULT_CATALOG,
-    ("6ef72442aa609e235017a84c7201bd4e983f2bba39ef9091238adcbb3f661add",24): DEFAULT_CATALOG.with_name("folder2-page24.json"),
-    ("ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509",1): DEFAULT_CATALOG.with_name("folder3-page1.json"),
+FOLDER1_CAPTIONED_SWATCH = "7310e7c231c01f1d8ad845b26050603d2f0623b84b249d67566e6cd947742824"
+FOLDER1_CAPTIONED_CATALOG = "48bace10440097c6d9f36d2e462236a2024e43d9e7b6d04982d5bf9abb8990a9"
+FOLDER2_SHA256 = "6ef72442aa609e235017a84c7201bd4e983f2bba39ef9091238adcbb3f661add"
+FOLDER3_SHA256 = "ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509"
+SOURCE_FOLDERS = {FOLDER1_SHA256: 1, FOLDER2_SHA256: 2, FOLDER3_SHA256: 3}
+FIRST_LEGEND = (FOLDER1_SHA256, 9)
+
+# Fingerprints verify historical, self-contained requests without shipping their catalogs.
+# Each pair authenticates (code, name, pattern) rows and the original swatch PNG.
+ARCHIVED_LEGENDS = {
+    (FOLDER2_SHA256, 24): ("cb30410d0dc479e70015ccba001e233a34afa9d570482b87b7f68e109959ed05",
+                           "06e654af0194f4124c8b01c2e588cbf78599848b25bb4d954143534b5c379564"),
+    (FOLDER3_SHA256, 1): ("7c93445a5acf8df2e4bb56ca0e464d01b3634a8b960ceaa3bb13e629c17349f3",
+                          "fba17ca5f1294e56e549d6d8966e1c530aa3811e1dfedb8a5306550bbaef0da7"),
 }
+ARCHIVED_UNION = ("565dd370bfdecef3c7162e387f3d1c505952b462e8b335653d3344b65cd925f0",
+                  "77a7f26e43dfa1e2e3e8af3f647339bf1f221a77489d200140af5b0e8288dad4",
+                  "5805026be575ff9ee0d75252f6598f855bfafa08ee71f36b45f89c6759425c67")
 
 
 class UnsupportedLegendLayout(ValueError):
     """A valid project legend without a known layout for its ID cards."""
+
+
+def is_card_layout(portal, digest):
+    source = (portal.get("source_sha256"), portal.get("page"))
+    if source == FIRST_LEGEND:
+        return digest in (read_json(DEFAULT_CATALOG)["swatches"]["sha256"], FOLDER1_CAPTIONED_SWATCH)
+    return source in ARCHIVED_LEGENDS and digest == ARCHIVED_LEGENDS[source][1]
 
 
 def compact_swatch_png(portal, card_count, png, digest):
@@ -32,11 +53,12 @@ def compact_swatch_png(portal, card_count, png, digest):
 
     if portal.get("kind") == "combined-id-atlas":
         return png
-    catalog = SERIES_CATALOGS.get((portal.get("source_sha256"), portal.get("page")))
-    if catalog is None or read_json(catalog)["swatches"]["sha256"] != digest:
+    if not is_card_layout(portal, digest):
         raise UnsupportedLegendLayout("Неизвестная компоновка коллажа")
     rows = (card_count + 3) // 4
     with Image.open(BytesIO(png)) as source:
+        if source.size == (1088, 105 * rows):
+            return png
         if source.size != (1088, 167 * rows):
             raise ValueError("Изменился формат ячеек коллажа")
         board = Image.new("RGB", (source.width, 105 * rows), "white")
@@ -48,45 +70,9 @@ def compact_swatch_png(portal, card_count, png, digest):
     return data.getvalue()
 
 
-def _catalog_manifest():
-    return tuple((str(p), sha256(p), sha256(p.with_suffix(".png"))) for p in SERIES_CATALOGS.values())
-
-
-@lru_cache(maxsize=2)
-def _combined(manifest):
-    """Keep literal printed names. The first matching entry supplies its original ID and swatch."""
-    from PIL import Image
-
-    entries, cards, aliases = {}, [], {}
-    for path, _, _ in manifest:
-        catalog = read_catalog(path)
-        with Image.open(Path(path).with_name(catalog["swatches"]["image"])) as swatches:
-            for index, row in enumerate(catalog["legend"]):
-                if row["name"] not in entries:
-                    entries[row["name"]] = dict(row)
-                    x, y = index % 4 * 272, index // 4 * 167
-                    cards.append(swatches.crop((x, y, x+272, y+105)).convert("RGB"))
-                aliases[row["code"]] = entries[row["name"]]["code"]
-    board = Image.new("RGB", (1088, 105*((len(cards)+3)//4)), "white")
-    for index, card in enumerate(cards):
-        board.paste(card, (index % 4 * 272, index // 4 * 105))
-    data = BytesIO()
-    board.save(data, format="PNG")
-    return list(entries.values()), aliases, data.getvalue()
-
-
-def prepare_combined(root):
-    entries, aliases, data = _combined(_catalog_manifest())
-    target = root / "legend-ids.png"
-    target.write_bytes(data)
-    return {"kind": "combined-id-atlas", "entries": entries, "aliases": aliases,
-            "swatches": {"image": target.name, "sha256": bytes_hash(data).hexdigest()}}
-
-
 def known_series(source_hash, raster_hash):
-    for number, (digest, _) in enumerate(SERIES_CATALOGS, 1):
-        if source_hash == digest:
-            return number
+    if source_hash in SOURCE_FOLDERS:
+        return SOURCE_FOLDERS[source_hash]
     index = DEFAULT_CATALOG.with_name("source-rasters.json")
     return _raster_series(index).get(raster_hash, 0)
 
@@ -108,6 +94,11 @@ def legend_codes(entries):
             raise ValueError(f"Запись {code} должна содержать название и описание печатного знака")
         codes.add(code)
     return codes
+
+
+def uses_first_catalog(portal):
+    return ((portal.get("source_sha256"), portal.get("page")) == FIRST_LEGEND
+            and portal.get("catalog_sha256") in (sha256(DEFAULT_CATALOG), FOLDER1_CAPTIONED_CATALOG))
 
 
 def check_catalog_entries(entries, expected):
@@ -148,11 +139,9 @@ def prepare_legend(root, document=None, page=None, catalog_path=None):
         raise ValueError("Укажите готовый справочник или файл и страницу легенды")
     if (document is None) != (page is None):
         raise ValueError("Для отдельной легенды укажите документ и номер страницы")
-    reference_path = DEFAULT_CATALOG
     if document is not None:
         digest = sha256(document)
-        reference_path = SERIES_CATALOGS.get((digest, page))
-        if reference_path is None:
+        if (digest, page) != FIRST_LEGEND:
             from PIL import Image
             from .source import load_source
 
@@ -163,7 +152,7 @@ def prepare_legend(root, document=None, page=None, catalog_path=None):
                     image.save(root / "legend.png")
             return {"file": Path(document).name, "page": page, "source_sha256": digest,
                     "image": "legend.png", "sha256": sha256(root / "legend.png")}
-    path = Path(catalog_path) if catalog_path is not None else reference_path
+    path = Path(catalog_path) if catalog_path is not None else DEFAULT_CATALOG
     catalog = read_catalog(path)
     data = {**catalog["source"], "entries": catalog["legend"],
             "catalog_sha256": sha256(path), "producer": catalog.get("producer")}
@@ -179,25 +168,32 @@ def request_reference(root, portal):
     """Resolve the codebook even for an older request containing just an image of page 9."""
     entries = portal.get("entries")
     swatches = portal.get("swatches")
-    if portal.get("kind") == "combined-id-atlas":
-        canonical, aliases, reference = _combined(_catalog_manifest())
-        check_catalog_entries(entries, canonical)
-        if (portal.get("aliases") != aliases or not swatches or swatches.get("image") != "legend-ids.png"
-                or swatches.get("sha256") != bytes_hash(reference).hexdigest()
-                or sha256(root / "legend-ids.png") != swatches["sha256"]):
-            raise ValueError("Общий коллаж изменился относительно печатных справочников")
-        return canonical, (root / "legend-ids.png", swatches["sha256"])
-    known = SERIES_CATALOGS.get((portal.get("source_sha256"), portal.get("page")))
-    if known is not None:
-        catalog = read_catalog(known)
+    source = (portal.get("source_sha256"), portal.get("page"))
+    if portal.get("kind") == "combined-id-atlas" or (source in ARCHIVED_LEGENDS and entries is not None):
+        legend_codes(entries)
+        def signature(value):
+            return bytes_hash(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        rows = sorted((r["code"], r["name"], r["pattern"]) for r in entries)
+        if portal.get("kind") == "combined-id-atlas":
+            expected_rows, expected_aliases, expected_png = ARCHIVED_UNION
+            if signature(portal.get("aliases")) != expected_aliases:
+                raise ValueError("Соответствие кодов в архивном запросе изменилось")
+        else:
+            expected_rows, expected_png = ARCHIVED_LEGENDS[source]
+        filename = (swatches or {}).get("image")
+        if (signature(rows) != expected_rows or not filename or Path(filename).name != filename
+                or swatches.get("sha256") != expected_png or sha256(root / filename) != expected_png):
+            raise ValueError("Образцы не соответствуют справочнику сохранённого прогона")
+        return entries, (root / filename, expected_png)
+    if source == FIRST_LEGEND:
+        catalog = read_catalog(DEFAULT_CATALOG)
         if entries is not None:
             check_catalog_entries(entries, catalog["legend"])
         entries = catalog["legend"]
         expected = catalog["swatches"]
         if swatches is None:
-            root, swatches = known.parent, expected
-        elif swatches.get("sha256") != expected["sha256"] and not (
-                known == DEFAULT_CATALOG and swatches.get("sha256") == FOLDER1_ORIGINAL_SWATCH):
+            root, swatches = DEFAULT_CATALOG.parent, expected
+        elif swatches.get("sha256") not in (expected["sha256"], FOLDER1_CAPTIONED_SWATCH, FOLDER1_ORIGINAL_SWATCH):
             raise ValueError("Образцы не соответствуют странице исходной легенды")
     if entries is not None:
         legend_codes(entries)

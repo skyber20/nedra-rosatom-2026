@@ -11,7 +11,7 @@ import shutil
 import threading
 
 from .develop import ASSETS
-from .legend_reference import read_catalog
+from .legend_reference import DEFAULT_CATALOG, read_catalog
 from .records import read_json, write_json
 from .trial import DEFAULT_READER
 
@@ -84,9 +84,8 @@ class Workflow:
         def locate(value):
             return (base / value).resolve()
         self.output = locate(cfg.get("jobs", "outputs/workbench-jobs"))
-        self.catalog = locate(cfg["legend_catalog"]) if cfg.get("legend_catalog") else None
-        if self.catalog:
-            read_catalog(self.catalog)
+        catalog = read_catalog(DEFAULT_CATALOG)
+        self.legend = {**catalog["source"], "count": len(catalog["legend"])}
         self.checkpoints = {k: locate(cfg.get("models", {}).get(k, {}).get("checkpoint", str(detector_weights(k))))
                             for k in DEFAULT_WEIGHTS}
         self.thresholds = {k: cfg.get("models", {}).get(k, {}).get("threshold") for k in DEFAULT_WEIGHTS}
@@ -133,7 +132,7 @@ class Workflow:
         return {"methods": methods, "default_method": "unet", "default_reader": DEFAULT_READER, "stages": STAGES,
                 "vlm": {"name": "DeepSeek V4.1 Flash", "model": self.vlm["model"], "available": bool(self.api_key),
                         "reason": None if self.api_key else "На сервере не настроен ключ VLM_API_KEY"},
-                "legend": read_catalog(self.catalog)["source"] if self.catalog else {"name": "По исходному листу или общему справочнику"},
+                "legend": self.legend,
                 "export_available": exporter, "scene_available": self.plotly.is_file()}
 
     def validate_options(self, options):
@@ -187,7 +186,7 @@ class Workflow:
         live_workbook(drawing, analysis, book, options.get("series", 0), page, options.get("raster"),
                       None, self.threads, config, self.workers, detector=method,
                       checkpoint=self.checkpoints.get(method), threshold=self.thresholds.get(method),
-                      catalog=self.catalog, progress=progress, device=self.device)
+                      progress=progress, device=self.device)
         request = read_json(analysis/"request/request.json")
         labels = read_json(analysis/"labels.json")
         extraction = read_json(analysis/"extraction/manifest.json")

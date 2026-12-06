@@ -213,11 +213,10 @@ def label(args, *, chat=None):
     mode = getattr(args, "visual_ids", None)
     effort = getattr(args, "reasoning_effort", None)
     if mode is None and chat is None and endpoint.hostname == "api.tf.selcloud.ru" and effort in (None, "none"):
-        from .legend_reference import SERIES_CATALOGS
+        from .legend_reference import is_card_layout
         portal = read_json(args.request / "request.json")["legend"]
-        catalog = SERIES_CATALOGS.get((portal.get("source_sha256"), portal.get("page")))
-        mode = (args.model.replace(".", "-") == "deepseek-v4-1-flash-1017" and catalog is not None
-                and portal.get("swatches", {}).get("sha256") == read_json(catalog)["swatches"]["sha256"])
+        mode = (args.model.replace(".", "-") == "deepseek-v4-1-flash-1017"
+                and is_card_layout(portal, portal.get("swatches", {}).get("sha256")))
     if mode:
         if effort not in (None, "none"):
             raise ValueError("Для визуальных ID используется reasoning none")

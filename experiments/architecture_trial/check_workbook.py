@@ -8,10 +8,7 @@ from math import isclose, isfinite
 from pathlib import Path
 
 from openpyxl import load_workbook
-
-
-LEGENDS = Path(__file__).resolve().parents[2] / "well_processor/develop_assets/legends"
-CATALOG = {1: "folder1-page9.json", 2: "folder2-page24.json", 3: "folder3-page1.json"}
+from well_processor.legend_reference import request_reference
 NUMBER, COLLAR, WATER = "Номер скважины", "Абсолютная отметка устья", "Абсолютная отметка уровня подземных вод"
 BOTTOM, ROCK = "Абсолютная отметка подошвы слоя ", "Описание слоя "
 
@@ -23,10 +20,8 @@ def load_records(run):
     answers = json.loads((run / "labels.json").read_bytes())
     if sha256(raw).hexdigest() != photo["request_sha256"] or answers["request_sha256"] != photo["request_sha256"]:
         raise ValueError("Исходные вычисления и ответы относятся к разным прогонам")
-    catalog = (LEGENDS / CATALOG[photo["folder"]]).read_bytes()
-    if sha256(catalog).hexdigest() != request["legend"]["catalog_sha256"]:
-        raise ValueError("Для сверки необходима версия справочника, использованная в прогоне")
-    names = {e["code"]: e["name"] for e in json.loads(catalog)["legend"]}
+    catalog, _ = request_reference(run / "request", request["legend"])
+    names = {e["code"]: e["name"] for e in catalog}
     labels = {row["interval_id"]: row["code"] for row in answers["labels"]}
     ids = [i["id"] for w in request["wells"] for i in w["intervals"]]
     if set(labels) != set(ids) or len(labels) != len(answers["labels"]) or len(set(ids)) != len(ids):

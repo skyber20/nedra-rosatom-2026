@@ -10,15 +10,14 @@ import time
 from types import SimpleNamespace
 
 from .records import read_json, sha256, write_json
+from .legend_reference import DEFAULT_CATALOG, SOURCE_FOLDERS, known_series, uses_first_catalog
 
 
-LEGENDS = Path(__file__).with_name("develop_assets") / "legends"
-SERIES = {1: "folder1-page9", 2: "folder2-page24", 3: "folder3-page1"}
 DEFAULT_READER = "develop"
 
 
 def prepare(source, root, folder, page, raster, expected, threads, *, live=False, reader=DEFAULT_READER,
-            detector="unet", checkpoint=None, threshold=None, progress=None, catalog=None, device="auto"):
+            detector="unet", checkpoint=None, threshold=None, progress=None, device="auto"):
     from pypdf import PdfReader
     from .pipeline import process_upload
     from .contacts import trace_extraction
@@ -30,7 +29,7 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
     start = time.perf_counter()
     requested_folder = folder
     requested_raster = raster
-    if folder not in (0, *SERIES) or page < 1 or (raster is not None and raster < 1) or threads < 1:
+    if folder not in (0, *SOURCE_FOLDERS.values()) or page < 1 or (raster is not None and raster < 1) or threads < 1:
         raise ValueError("Укажите существующую серию, страницу и растр (нумерация с 1)")
     with source.open("rb") as stream:
         is_pdf = b"%PDF-" in stream.read(1024)
@@ -77,12 +76,8 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
             read_well_marks=True,
         ),
     )
-    from .legend_reference import known_series
     original_hash = read_json(root / "extraction/manifest.json")["source"]["sha256"]
-    matched = known_series(original_hash, digest)
-    if folder and matched and folder != matched:
-        raise ValueError(f"Исходный растр соответствует печатной легенде папки {matched}")
-    folder = folder or matched
+    folder = known_series(original_hash, digest) or folder
     if progress:
         progress("scale", "Проверяем масштаб каждой панели.")
         progress("wells", "Устья привязаны к панелям.")
@@ -112,8 +107,7 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
                 root / "extraction",
                 root / "traces",
                 out,
-                legend_catalog=catalog or (LEGENDS / (SERIES[folder] + ".json") if folder else None),
-                combined=not folder and not catalog, reader=reader if live else None, progress=progress,
+                reader=reader if live else None, progress=progress,
             )
 
     if progress:
@@ -136,7 +130,7 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
             "device": device,
             "checkpoint_sha256": sha256(checkpoint) if checkpoint else None,
             "threshold": threshold,
-            "catalog_sha256": sha256(catalog) if catalog else None,
+            "catalog_sha256": sha256(DEFAULT_CATALOG),
             "page": page,
             "object_index": raster,
             "object": str(key) if key is not None else None,
@@ -148,7 +142,7 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
 
 
 def live_workbook(source, root, target, folder, page, raster, expected, threads, config, workers=4, *, canny_report=None,
-                  detector="unet", checkpoint=None, threshold=None, progress=None, catalog=None, device="auto"):
+                  detector="unet", checkpoint=None, threshold=None, progress=None, device="auto"):
     """Run the same observed raster-to-single-sheet path on a PDF member or a standalone image."""
     from concurrent.futures import ThreadPoolExecutor
     from .trial_export import export, timed_ore
@@ -158,7 +152,7 @@ def live_workbook(source, root, target, folder, page, raster, expected, threads,
         raise ValueError("Для отчёта Canny и для Excel нужны разные пути")
     reader = config.get("reader", DEFAULT_READER)
     options = dict(live=True, reader=reader, detector=detector, checkpoint=checkpoint, threshold=threshold,
-                   progress=progress, catalog=catalog, device=device)
+                   progress=progress, device=device)
     if not (root / "source.json").exists():
         from .develop import new_directory
         if root.is_dir() and not any(root.iterdir()):
@@ -174,10 +168,13 @@ def live_workbook(source, root, target, folder, page, raster, expected, threads,
     else:
         metadata = read_json(root / "source.json")
         original = read_json(root / "extraction/manifest.json")["source"]
+        portal = read_json(root / "request/request.json")["legend"]
+        if not uses_first_catalog(portal):
+            raise ValueError("В сохранённом прогоне другой справочник. Укажите новый каталог прогона для первой легенды.")
         if ((metadata.get("requested_folder", metadata["folder"]), metadata["page"], metadata.get("requested_raster", metadata["object_index"])) != (folder, page, raster)
                 or metadata.get("reader", reader) != reader or metadata.get("detector", "unet") != detector
                 or metadata.get("device", "auto") != device
-                or metadata.get("threshold") != threshold or metadata.get("catalog_sha256") != (sha256(catalog) if catalog else None)):
+                or metadata.get("threshold") != threshold):
             raise ValueError("Каталог прогона относится к другому растру или серии")
         if sha256(source) != original["sha256"] or (expected and metadata["sha256"] != expected):
             raise ValueError("Исходный файл изменился")
@@ -264,6 +261,8 @@ def replay(root, folder):
         raise ValueError(f"{len(answers)} answer rows for {len(expected)} wells")
     inputs = {}
     entries = {e["code"]: e for e in req["legend"]["entries"]}
+    if uses_first_catalog(req["legend"]):
+        folder = 1  # Old answer files use numeric shorthand for their own saved legend.
     for w, line in zip(expected, answers, strict=True):
         for i, token in zip(w["intervals"], line.split(), strict=True):
             code, flag, mixed = match_token(token, folder)

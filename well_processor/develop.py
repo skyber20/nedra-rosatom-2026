@@ -432,7 +432,7 @@ def _well_panels(image, part, well, root, tracks=None, *, batch_size=16):
             "context_source_bbox_px": [left, top, right, bottom], "context_header_px": header, "batches": batches}
 
 
-def prepare_request(extraction, traces, root, legend=None, legend_page=None, well_evidence=None, *, legend_catalog=None, progress=None, combined=False, reader=None):
+def prepare_request(extraction, traces, root, legend=None, legend_page=None, well_evidence=None, *, legend_catalog=None, progress=None, reader=None):
     """Prepare geometry and raster evidence bound to the exact inference run."""
     from .recognition import LocalOCR
 
@@ -443,15 +443,7 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
         raise ValueError("Трассы рассчитаны для другого паспорта нарезки")
     original = meta["source"]
     checked = _reviewed_wells(well_evidence, original)
-    if legend is None and legend_page is None and legend_catalog is None:
-        from .legend_reference import SERIES_CATALOGS
-        legend_catalog = next((path for (digest, _), path in SERIES_CATALOGS.items()
-                               if digest == original["sha256"]), None)
-    if combined:
-        from .legend_reference import prepare_combined
-        legend_data = prepare_combined(root)
-    else:
-        legend_data = _prepare_legend(root, legend, legend_page, legend_catalog)
+    legend_data = _prepare_legend(root, legend, legend_page, legend_catalog)
     request = {"schema": REQUEST_SCHEMA, "source": {k: original[k] for k in ("filename", "page", "sha256")},
                "manifest_sha256": sha256(manifest), "contacts_sha256": sha256(contacts),
                "checkpoint_sha256": found["checkpoint_sha256"], "settings": found["settings"],
@@ -679,7 +671,7 @@ def workbook_args(single_sheet):
     single_sheet.add_argument("input", type=Path)
     single_sheet.add_argument("output", type=Path)
     single_sheet.add_argument("--series", type=int, choices=(1, 2, 3), default=0,
-                              help="Известная папка легенды. По умолчанию определяется по исходнику")
+                              help="Папка исходного чертежа для измерений. Легенда пород едина для всех файлов")
     single_sheet.add_argument("--reader", choices=("auto", "overview", "develop", "local"), default="auto",
                               help="Авто: печатная легенда, полосы и фрагменты с DeepSeek, иначе локальный OpenCV")
     single_sheet.add_argument("--detector", choices=("unet", "nvidia", "cv"), default="unet")

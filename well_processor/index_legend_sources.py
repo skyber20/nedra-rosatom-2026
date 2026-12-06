@@ -1,4 +1,4 @@
-"""Rebuild the mapping from original embedded raster SHA-256 to printed legend family."""
+"""Rebuild the mapping from each original embedded raster to its source folder."""
 
 import argparse
 from hashlib import sha256
@@ -6,16 +6,15 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
-from .legend_reference import DEFAULT_CATALOG, SERIES_CATALOGS
+from .legend_reference import DEFAULT_CATALOG, SOURCE_FOLDERS
 from .records import sha256 as file_hash, write_json
 
 
 def build(documents):
-    families = {digest: i for i, (digest, _) in enumerate(SERIES_CATALOGS, 1)}
     seen = set()
     members = {}
     for path in documents:
-        family = families[file_hash(path)]
+        family = SOURCE_FOLDERS[file_hash(path)]
         seen.add(family)
         for page in PdfReader(path).pages:
             resources = page.get("/Resources")
@@ -25,8 +24,8 @@ def build(documents):
                 if (obj.get("/Subtype") == "/Image" and "/DCTDecode" in obj.get("/Filter", [])
                         and min(obj["/Width"], obj["/Height"]) >= 600):
                     members.setdefault(sha256(obj.get_data()).hexdigest(), set()).add(family)
-    if seen != set(families.values()):
-        raise ValueError("Для индекса нужны все исходные PDF зарегистрированных легенд")
+    if seen != set(SOURCE_FOLDERS.values()):
+        raise ValueError("Для индекса нужны все зарегистрированные исходные PDF")
     return {key: next(iter(values)) for key, values in sorted(members.items()) if len(values) == 1}
 
 

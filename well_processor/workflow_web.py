@@ -100,7 +100,7 @@ class WorkflowHandler(Handler):
             options["reader"] = query.get("reader", [DEFAULT_READER])[0]
             if (options["series"] not in (0, 1, 2, 3) or options["reader"] not in {"overview", "develop"}
                     or (options["raster"] is not None and options["raster"] < 1)):
-                raise ValueError("Проверьте справочник, визуальный читатель и номер растра.")
+                raise ValueError("Проверьте номер исходной папки, способ распознавания пород и номер растра.")
             if not options["vlm"]:
                 options["reader"] = "local"
             workflow.validate_options(options)

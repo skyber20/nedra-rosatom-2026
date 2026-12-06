@@ -6,26 +6,43 @@ from unittest.mock import patch
 from PIL import Image, ImageDraw
 
 from well_processor.interval_overview import interval_card, overview_panels
-from well_processor.legend_reference import DEFAULT_CATALOG, SERIES_CATALOGS, known_series, prepare_combined, read_catalog
+from well_processor.legend_reference import DEFAULT_CATALOG, SOURCE_FOLDERS, known_series, read_catalog
 from well_processor.native_contacts import bilateral_contacts
 from well_processor.visual_reader import id_legend, load_config
 
 
 class FinalWorkbookTest(unittest.TestCase):
-    def test_unknown_raster_uses_a_checked_union_of_literal_names(self):
-        names = {r["name"] for path in SERIES_CATALOGS.values() for r in read_catalog(path)["legend"]}
+    def test_all_sources_use_identical_first_legend_pixels_and_codes(self):
+        from well_processor.develop import prepare_request
+        from well_processor.records import sha256, write_json
+
+        catalog = read_catalog(DEFAULT_CATALOG)
+        codes = [row["code"] for row in catalog["legend"]]
+        self.assertEqual(len(codes), 33)
+        reference = None
         with TemporaryDirectory() as work:
             root = Path(work)
-            portal = prepare_combined(root)
-            self.assertEqual({e["name"] for e in portal["entries"]}, names)
-            self.assertEqual(len(portal["entries"]), len(names))
-            self.assertEqual(known_series("unknown", "unknown"), 0)
-            self.assertEqual(known_series(read_catalog(DEFAULT_CATALOG)["source"]["source_sha256"], None), 1)
-            _, codes = id_legend(root, portal)
-            self.assertEqual(len(codes), len(names))
-            (root/"legend-ids.png").write_bytes(b"other image")
+            for digest, folder in {**SOURCE_FOLDERS, "unknown": 0}.items():
+                with self.subTest(folder=folder):
+                    dest = root / str(folder)
+                    dest.mkdir()
+                    source = {"filename": "scan.jpg", "page": 1, "sha256": digest}
+                    write_json(root / "manifest.json", {"source": source, "sections": []})
+                    write_json(root / "contacts.json", {"input_manifest_sha256": sha256(root / "manifest.json"),
+                                                        "checkpoint_sha256": None, "settings": {}, "sections": []})
+                    with patch("well_processor.recognition.LocalOCR"):
+                        req = prepare_request(root, root, dest, reader="develop")
+                    self.assertEqual(req["source"], source)
+                    self.assertEqual(known_series(digest, None), folder)
+                    portal = req["legend"]
+                    self.assertEqual(portal["entries"], catalog["legend"])
+                    png, allowed = id_legend(dest, portal)
+                    self.assertEqual(allowed, codes)
+                    reference = png if reference is None else reference
+                    self.assertEqual(png, reference)
+            (dest / portal["swatches"]["image"]).write_bytes(b"other image")
             with self.assertRaises(ValueError):
-                id_legend(root, portal)
+                id_legend(dest, portal)
 
     def test_bilateral_line_recovery_ignores_water_and_labelled_horizon(self):
         image = Image.new("RGB", (240,210), "white")

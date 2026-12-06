@@ -24,7 +24,7 @@
     <section id="upload-view" aria-labelledby="upload-title">
       <header class="page-head">
         <h1 id="upload-title" tabindex="-1">Геологические разрезы</h1>
-        <p>Загрузите чертёж и выберите его легенду, чтобы скачать таблицу скважин и слоёв.</p>
+        <p>Загрузите чертёж, чтобы скачать таблицу скважин и слоёв. Названия пород берутся из легенды первой папки.</p>
       </header>
       <div class="entry-grid">
         <form id="upload" class="upload-panel">
@@ -46,13 +46,6 @@
               <div id="raster-field" class="page-field" hidden>
                 <label for="raster">Номер изображения на странице PDF</label>
                 <input type="number" min="1" placeholder="Вся страница" step="1" id="raster">
-              </div>
-              <div id="series-field" class="page-field" hidden>
-                <label for="series">Легенда чертежа</label>
-                <select id="series">
-                  <option value="0">Определить автоматически</option>
-                  <option value="1">Папка 1</option><option value="2">Папка 2</option><option value="3">Папка 3</option>
-                </select>
               </div>
               <button id="workbook" class="primary" type="submit" hidden>Скачать Excel</button>
               <label class="check"><input id="include-wells" type="checkbox" checked> Включить в архив отдельные PNG скважин</label>

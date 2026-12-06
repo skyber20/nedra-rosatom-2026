@@ -21,7 +21,7 @@ class ReferenceLegendTest(unittest.TestCase):
 
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            portal = prepare_legend(root, catalog_path=DEFAULT_CATALOG.with_name("folder2-page24.json"))
+            portal = prepare_legend(root)
             Image.new("RGB", (40, 20), "white").save(root / "patch.png")
             tile = {"image": "patch.png", "sha256": sha256(root / "patch.png")}
             key = "w:i01"
@@ -30,11 +30,11 @@ class ReferenceLegendTest(unittest.TestCase):
                     "panels": {"context": tile["image"], "context_sha256": tile["sha256"], "batches": [batch]}}
             write_json(root / "request.json", {"schema": "nedra/develop-request-v1", "legend": portal, "wells": [well]})
             atlas, _ = id_legend(root, portal)
-            self.assertNotEqual(atlas, (root / portal["swatches"]["image"]).read_bytes())
+            self.assertEqual(atlas, (root / portal["swatches"]["image"]).read_bytes())
             config = {"VLM_MODEL": "test-provider", "VLM_BASE_URL": "https://example.invalid"}
             uncertain = {"interval_id": key, "code": None, "geometry_review": False,
                          "mixed_lithology": False, "evidence": "Проверить знак"}
-            recovered = {**uncertain, "code": "F2-16", "evidence": "Полые треугольники и заполненные точки"}
+            recovered = {**uncertain, "code": "P1_13", "evidence": "Полые треугольники и заполненные точки"}
             replies = [({"labels": [r]}, {"response_id": "test"}) for r in (uncertain, recovered)]
             with patch("well_processor.alternate_readers.responses", side_effect=replies) as provider:
                 label_develop(root, root / "labels.json", root, config, workers=1)
@@ -46,7 +46,7 @@ class ReferenceLegendTest(unittest.TestCase):
                 self.assertEqual(json.loads(dictionary), portal["entries"])
             result = read_json(root / "labels.json")
             self.assertEqual(result["legend"], portal["entries"])
-            name = next(row["name"] for row in portal["entries"] if row["code"] == "F2-16")
+            name = next(row["name"] for row in portal["entries"] if row["code"] == "P1_13")
             self.assertEqual(result["labels"][0]["name"], name)
 
     def test_unrelated_document_on_page_nine_uses_its_own_catalog(self):

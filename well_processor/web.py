@@ -88,7 +88,7 @@ class Handler(BaseHTTPRequestHandler):
                 if raster is None and Path(args.get("name", [""])[0]).suffix.lower() in {".jpg", ".jpeg", ".tif", ".tiff", ".png"}:
                     raster = 1
                 if series not in (0, 1, 2, 3) or (raster is not None and raster < 1):
-                    raise ValueError("Автоматический справочник или папка 1–3, номер растра от 1.")
+                    raise ValueError("Укажите известную папку исходника от 1 до 3 или 0 и номер растра от 1.")
             keep = args.get("include_wells", ["1"])[0].lower()
             if keep not in {"1", "0", "true", "false"}:
                 raise ValueError("Параметр include_wells принимает 1 или 0.")
@@ -137,7 +137,7 @@ class Handler(BaseHTTPRequestHandler):
                     options = {"detector": method} if method != "unet" else {}
                     if workflow:
                         options.update(detector=method, checkpoint=workflow.checkpoints.get(method),
-                                       threshold=workflow.thresholds.get(method), catalog=workflow.catalog, device=workflow.device)
+                                       threshold=workflow.thresholds.get(method), device=workflow.device)
                     live_workbook(path, work / "run", book, series, page, raster, None, 4, config, **options)
                     self.send_archive(book, {}, workbook_name=Path(name).stem + ".xlsx")
                     return

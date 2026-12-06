@@ -63,7 +63,7 @@ function message(text = '', kind = '') {
 
 function setBusy(value) {
   busy = value;
-  for (const id of ['drawing', 'page', 'raster', 'series', 'include-wells', 'run', 'workbook', 'open-example']) byId(id).disabled = value;
+  for (const id of ['drawing', 'page', 'raster', 'include-wells', 'run', 'workbook', 'open-example']) byId(id).disabled = value;
   byId('upload').setAttribute('aria-busy', String(value));
   navigation();
 }
@@ -95,8 +95,6 @@ function selectFile(candidate) {
   byId('page-field').hidden = !multipage;
   byId('raster-field').hidden = !file || !(/\.pdf$/i.test(file.name) || file.type === 'application/pdf');
   byId('raster').value = '';
-  byId('series-field').hidden = !file;
-  byId('series').value = '0';
   byId('workbook').hidden = !file;
   byId('page').value = '1';
   byId('run').hidden = !file;
@@ -157,8 +155,6 @@ async function load(request, isExample) {
 }
 
 async function downloadWorkbook(query) {
-  const series = byId('series');
-  query.set('series', series.value || '0');
   if (byId('raster').value) query.set('raster', byId('raster').value);
   setBusy(true);
   message('Распознаём скважины и слои. Excel скачается автоматически.');

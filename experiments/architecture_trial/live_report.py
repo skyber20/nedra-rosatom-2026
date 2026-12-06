@@ -53,16 +53,14 @@ def match_bases(pred, gold, tolerance=0.5):
 
 
 def control_scores(pred, template, revised, run, out):
-    from well_processor.trial import LEGENDS, SERIES
-
     request = read_json(run / "request/request.json")
     catalog = {e["name"]: e["code"] for e in request["legend"]["entries"]}
     other_catalogs = [
         {
             e["name"]: e["code"]
-            for e in read_json(LEGENDS / (SERIES[i] + ".json"))["legend"]
+            for e in read_json(Path(__file__).with_name("legends") / filename)["legend"]
         }
-        for i in (1, 2)
+        for filename in ("folder1-page9.json", "folder2-page24.json")
     ]
     prediction = {str(r[0]): r for r in workbook(pred)[1:]}
     controls = []

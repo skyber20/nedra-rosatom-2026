@@ -87,8 +87,9 @@ class CannyLithologyTest(unittest.TestCase):
             root = Path(work)
             source = root / "scan.png"
             source.write_bytes(b"fixture")
-            for name in ("extraction", "review"):
+            for name in ("extraction", "review", "request"):
                 (root / name).mkdir()
+            write_json(root / "request/request.json", {"legend": prepare_legend(root / "request")})
             write_json(root / "source.json", {"folder": 3, "page": 1, "object_index": 1})
             write_json(root / "extraction/manifest.json", {"source": {"sha256": sha256(source)}})
             write_json(root / "labels.json", {})
@@ -107,3 +108,6 @@ class CannyLithologyTest(unittest.TestCase):
                 self.assertEqual(export.call_count, 2)
                 with self.assertRaisesRegex(ValueError, "разные пути"):
                     live_workbook(*args, canny_report=book)
+                write_json(root / "request/request.json", {"legend": {"catalog_sha256": "previous-catalog"}})
+                with self.assertRaisesRegex(ValueError, "другой справочник"):
+                    live_workbook(*args)

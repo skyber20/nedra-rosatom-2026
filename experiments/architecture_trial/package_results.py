@@ -264,11 +264,10 @@ def package(runs, out, gold, record=None):
     census = read_json(runs / "audit/manual-head-ids.json")
     for d in ["photos", "audit", "legends"]:
         (out / d).mkdir(exist_ok=True, parents=True)
-    artifacts = (
-        Path(__file__).resolve().parents[2] / "well_processor/develop_assets/legends"
-    )
-    for file in artifacts.iterdir():
+    from well_processor.legend_reference import DEFAULT_CATALOG
+    for file in Path(__file__).with_name("legends").iterdir():
         shutil.copyfile(file, out / "legends" / file.name)
+    shutil.copyfile(DEFAULT_CATALOG.with_name("source-rasters.json"), out / "legends/source-rasters.json")
     template = load_workbook(gold, read_only=True, data_only=True)
     template_header = next(template.active.values)[:41]
     template.close()
