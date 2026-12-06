@@ -10,6 +10,7 @@ from uuid import uuid4
 
 from .develop import ASSETS
 from .records import read_json
+from .trial import DEFAULT_READER
 from .web import Handler
 from .workflow import update
 
@@ -90,16 +91,18 @@ class WorkflowHandler(Handler):
             name = Path(query.get("name", ["drawing"])[0]).name[:255]
             if Path(name).suffix.lower() not in {".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff"}:
                 raise ValueError("Выберите PDF, PNG, JPEG или TIFF.")
-            vlm = query.get("vlm", ["0"])[0]
+            vlm = query.get("vlm", ["1"])[0]
             if vlm not in {"0", "1"}:
                 raise ValueError("Параметр vlm принимает 0 или 1.")
             options = {"method": query.get("method", ["unet"])[0], "vlm": vlm == "1"}
             options["series"] = int(query.get("series", ["0"])[0])
             options["raster"] = int(query["raster"][0]) if "raster" in query else None
-            options["reader"] = query.get("reader", ["develop"])[0]
+            options["reader"] = query.get("reader", [DEFAULT_READER])[0]
             if (options["series"] not in (0, 1, 2, 3) or options["reader"] not in {"overview", "develop"}
                     or (options["raster"] is not None and options["raster"] < 1)):
                 raise ValueError("Проверьте справочник, визуальный читатель и номер растра.")
+            if not options["vlm"]:
+                options["reader"] = "local"
             workflow.validate_options(options)
         except ValueError as error:
             return self.error_json(400, str(error))

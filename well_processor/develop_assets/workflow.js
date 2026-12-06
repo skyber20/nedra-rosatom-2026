@@ -8,10 +8,10 @@ function node(tag,text){const item=document.createElement(tag);if(text!=null)ite
 function stages(states={}){$("stages").replaceChildren(...Object.entries(stageTitles).map(([id,title])=>{const li=node("li",title);li.dataset.state=states[id]||"pending";return li;}));}
 function selectedMethod(){return document.querySelector('input[name="method"]:checked')?.value;}
 function enabled(){
-  $("run").disabled=busy||!drawing||!capabilities?.export_available||!capabilities.methods.some(m=>m.id===selectedMethod()&&m.available);
+  const readerReady = !$("vlm").checked || capabilities?.vlm.available;
+  $("run").disabled=busy||!drawing||!readerReady||!capabilities?.export_available||!capabilities.methods.some(m=>m.id===selectedMethod()&&m.available);
   for(const field of document.querySelectorAll('#upload input, #upload select'))field.disabled=busy;
-  if(capabilities){for(const m of capabilities.methods){const input=document.querySelector(`input[value="${m.id}"]`);input.disabled=busy||!m.available;input.parentElement.title=m.reason||m.architecture;}
-    $("vlm").disabled=busy||!capabilities.vlm.available;}
+  if(capabilities){for(const m of capabilities.methods){const input=document.querySelector(`input[value="${m.id}"]`);input.disabled=busy||!m.available;input.parentElement.title=m.reason||m.architecture;}}
 }
 function select(file){if(!file||busy)return;drawing=file;$("file-title").textContent=file.name;$("file-info").textContent=`${fmt(file.size/1024**2)} МиБ`;
   $("legend-series").value="0";$("raster").value="";$("raster-field").hidden=!/\.pdf$/i.test(file.name);$("page-field").hidden=!/\.(pdf|tiff?)$/i.test(file.name);$("page").value=1;$("result").hidden=true;$("status").textContent="";enabled();}
@@ -19,6 +19,7 @@ async function json(url,options){const response=await fetch(url,options);const v
 $("drawing").addEventListener("change",e=>select(e.target.files[0]));
 $("drop").addEventListener("dragover",e=>e.preventDefault());$("drop").addEventListener("drop",e=>{e.preventDefault();select(e.dataTransfer.files[0]);});
 document.querySelectorAll('input[name="method"]').forEach(input=>input.addEventListener("change",enabled));
+$("vlm").addEventListener("change",enabled);
 function download(){const link=node("a");link.href=$("excel").href;link.download="Разрез.xlsx";document.body.append(link);link.click();link.remove();}
 $("upload").addEventListener("submit",async event=>{
   event.preventDefault();if(!drawing||busy)return;busy=true;enabled();$("result").hidden=true;stages();$("status").textContent="Загружаем чертёж…";
@@ -68,7 +69,10 @@ $("section").addEventListener("change",changeSection);$("well").addEventListener
 $("overlay").addEventListener("change",()=>$("source-overlay").style.display=$("overlay").checked?"":"none");
 $("native").addEventListener("click",()=>{native=!native;$("source-scene").style.width=native?currentSection().image_size_px[0]+"px":"100%";$("native").textContent=native?"Вписать":"1:1";});
 stages();
-(async()=>{try{capabilities=await json("/api/capabilities");$("vlm").checked=capabilities.vlm.available;$("vlm-note").textContent=capabilities.vlm.reason||"Фрагменты и легенда отправляются в настроенную серверную VLM.";
+(async()=>{try{capabilities=await json("/api/capabilities");
+  $("vlm-note").textContent=capabilities.vlm.available
+    ? "Модель получает вырезки слоёв и печатные образцы с ID. Названия в Excel берутся из справочника."
+    : `${capabilities.vlm.reason}. Для автономной обработки снимите флажок DeepSeek.`;
   $("legend-note").textContent=`${capabilities.legend.name||capabilities.legend.file}${capabilities.legend.page?", стр. "+capabilities.legend.page:""}.`;
   $("method-note").textContent=capabilities.methods.filter(m=>!m.available).map(m=>m.name+": "+m.reason).join(". ");
   if(!capabilities.methods.find(m=>m.id===selectedMethod())?.available){const first=capabilities.methods.find(m=>m.available);if(first)document.querySelector(`input[value="${first.id}"]`).checked=true;}

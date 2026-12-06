@@ -1,6 +1,7 @@
 """VLM для чтения печатной легенды и сопоставления текстур интервалов."""
 
 import base64
+from hashlib import sha256 as bytes_hash
 from io import BytesIO
 import json
 from math import ceil
@@ -9,7 +10,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-from .legend_reference import CATALOG_SCHEMA, check_catalog_entries, legend_codes, read_catalog, request_reference
+from .legend_reference import (CATALOG_SCHEMA, UnsupportedLegendLayout, check_catalog_entries,
+                               compact_swatch_png, legend_codes, read_catalog, request_reference)
 from .records import read_json, sha256
 
 
@@ -36,11 +38,22 @@ def _object(content):
     return json.loads(value)
 
 
+class ImageEvidenceError(ValueError):
+    """The image identified by the prepared request is missing or has changed."""
+
+
+def verified_png(root, name, digest):
+    try:
+        data = (root / name).read_bytes()
+    except FileNotFoundError as error:
+        raise ImageEvidenceError(f"Нет подготовленного изображения: {name}") from error
+    if bytes_hash(data).hexdigest() != digest:
+        raise ImageEvidenceError(f"Изображение изменилось после подготовки: {name}")
+    return data
+
+
 def _photo(root, name, digest):
-    path = root / name
-    if sha256(path) != digest:
-        raise ValueError(f"Изображение изменилось после подготовки: {name}")
-    return _png_content(path.read_bytes())
+    return _png_content(verified_png(root, name, digest))
 
 
 def _png_content(data):
@@ -175,12 +188,9 @@ def _review_internal_lines(root, request, rows):
         panels = well["panels"]
         if not any(batch.get("interval_strips") for batch in panels["batches"]):
             continue
-        path = root / panels["context"]
-        if sha256(path) != panels["context_sha256"]:
-            raise ValueError(f"Изображение изменилось после подготовки: {panels['context']}")
         left, top, right, bottom = panels["context_source_bbox_px"]
         header = panels["context_header_px"]
-        with Image.open(path) as context:
+        with Image.open(BytesIO(verified_png(root, panels["context"], panels["context_sha256"]))) as context:
             source = context.crop((0, header, right - left, header + bottom - top))
             for interval in well["intervals"]:
                 x, _ = interval["texture_center_px"]
@@ -232,7 +242,12 @@ def label(args, *, chat=None):
     reference_hint = ""
     if swatch is not None:
         path_to_swatch, digest = swatch
-        reference_images.append(_photo(path_to_swatch.parent, path_to_swatch.name, digest))
+        png = verified_png(path_to_swatch.parent, path_to_swatch.name, digest)
+        try:
+            png = compact_swatch_png(portal, len(legend), png, digest)
+        except UnsupportedLegendLayout:
+            pass  # Keep a project-supplied image intact when its card coordinates are unknown.
+        reference_images.append(_png_content(png))
         reference_hint = ("Первое изображение содержит исходные образцы штриховки с кодами. "
                           "Сверяй ориентацию штрихов, плотность точек и сочетания знаков. "
                           "Если видимые признаки подходят нескольким кодам, ставь null.\n")
@@ -242,6 +257,8 @@ def label(args, *, chat=None):
         legend = chat(args.endpoint, args.model, key,
                        [{"type": "text", "text": LEGEND_PROMPT}, image], args.timeout, reasoning_effort=effort)["legend"]
     codes = legend_codes(legend)
+    legend_text = json.dumps(legend, ensure_ascii=False)
+
     def read_batch(job):
         well, batch = job
         panels = well["panels"]
@@ -258,7 +275,7 @@ def label(args, *, chat=None):
 "geometry_review":false}]}.
 У неопределённого интервала code должен быть JSON null. Верни только код позиции.
 Название подставляет программа дословно из справочника.
-""" + reference_hint + "Легенда: " + json.dumps(legend, ensure_ascii=False) + "\nID: " + json.dumps(ids)
+""" + reference_hint + "Легенда: " + legend_text + "\nID: " + json.dumps(ids)
         strips = batch.get("interval_strips")
         if strips is not None:
             overview = _photo(args.request, strips["image"], strips["sha256"])
@@ -292,12 +309,14 @@ def label(args, *, chat=None):
                        and (strips is None or not r.get("geometry_review"))]
             if pending:
                 rows = _label_full_height(args, key, effort, reference_images, details,
-                                          rows, pending, legend, codes, chat=chat)
+                                          rows, pending, legend_text, codes, chat=chat)
         return rows
 
     def run_batch(job):
         try:
             return read_batch(job)
+        except ImageEvidenceError:
+            raise
         except (OSError, ValueError, KeyError) as error:
             recover = getattr(args, "on_batch_error", None)
             if recover is None:
@@ -334,11 +353,8 @@ def _detail_photo(root, details, pending):
 
     if "tiles_xyxy" not in details:
         return _photo(root, details["image"], details["sha256"])
-    path = root / details["image"]
-    if sha256(path) != details["sha256"]:
-        raise ValueError(f"Изображение изменилось после подготовки: {details['image']}")
     tiles = details["tiles_xyxy"]
-    with Image.open(path) as source:
+    with Image.open(BytesIO(verified_png(root, details["image"], details["sha256"]))) as source:
         boxes = [tiles[interval_id] for interval_id in pending]
         x0, y0, x1, y1 = boxes[0]
         width, height = x1 - x0, y1 - y0
@@ -355,7 +371,7 @@ def _detail_photo(root, details, pending):
     return _png_content(buffer.getvalue())
 
 
-def _label_full_height(args, key, effort, references, details, rows, pending, legend, codes, *, chat=None):
+def _label_full_height(args, key, effort, references, details, rows, pending, legend_text, codes, *, chat=None):
     chat = _chat if chat is None else chat
     prompt = """Проверь только указанные ID. Последнее изображение показывает непрерывные фрагменты
 по всей высоте интервала слева и справа от ствола. Сверь редкие печатные знаки в этих фрагментах
@@ -363,7 +379,7 @@ def _label_full_height(args, key, effort, references, details, rows, pending, le
 различимого литологического знака или неоднозначной связи с интервалом верни JSON null.
 Ответь JSON вида {"labels":[{"interval_id":"полный ID","code":"код из легенды или null",
 "evidence":"видимый печатный знак","geometry_review":false}]}.
-""" + "Легенда: " + json.dumps(legend, ensure_ascii=False) + "\nID: " + json.dumps(pending)
+""" + "Легенда: " + legend_text + "\nID: " + json.dumps(pending)
     detail = _detail_photo(args.request, details, pending)
     try:
         review = chat(args.endpoint, args.model, key,

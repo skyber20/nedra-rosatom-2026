@@ -191,6 +191,27 @@ class WorkflowTest(unittest.TestCase):
         handler.do_POST()
         self.assertEqual(response[0][0], 403)
 
+    def test_plain_upload_defaults_to_deepseek_and_offline_is_explicit(self):
+        from threading import BoundedSemaphore
+
+        with tempfile.TemporaryDirectory() as directory:
+            workflow = SimpleNamespace(output=Path(directory), pending=BoundedSemaphore(2),
+                                       validate_options=lambda options: None, run=lambda *args: None)
+            for query, enabled, reader in (("", True, "develop"), ("&vlm=0", False, "local")):
+                with self.subTest(query=query):
+                    handler = WorkflowHandler.__new__(WorkflowHandler)
+                    handler.server = SimpleNamespace(workflow=workflow)
+                    handler.path = "/api/jobs?name=section.png" + query
+                    handler.headers = {"Host": "localhost:8765", "Origin": "http://localhost:8765", "Content-Length": "3"}
+                    handler.rfile = BytesIO(b"png")
+                    sent = []
+                    handler.json = lambda status, data: sent.append((status, data))
+                    with patch("well_processor.workflow_web.threading.Thread") as thread:
+                        handler.do_POST()
+                    self.assertEqual(sent[0][0], 202)
+                    options = thread.call_args.kwargs["args"][-1]
+                    self.assertEqual((options["method"], options["vlm"], options["reader"]), ("unet", enabled, reader))
+
     def test_file_route_rejects_traversal(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

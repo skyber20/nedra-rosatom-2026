@@ -22,6 +22,32 @@ SERIES_CATALOGS = {
 }
 
 
+class UnsupportedLegendLayout(ValueError):
+    """A valid project legend without a known layout for its ID cards."""
+
+
+def compact_swatch_png(portal, card_count, png, digest):
+    """Retain the ID and every hatch pixel of each verified card."""
+    from PIL import Image
+
+    if portal.get("kind") == "combined-id-atlas":
+        return png
+    catalog = SERIES_CATALOGS.get((portal.get("source_sha256"), portal.get("page")))
+    if catalog is None or read_json(catalog)["swatches"]["sha256"] != digest:
+        raise UnsupportedLegendLayout("Неизвестная компоновка коллажа")
+    rows = (card_count + 3) // 4
+    with Image.open(BytesIO(png)) as source:
+        if source.size != (1088, 167 * rows):
+            raise ValueError("Изменился формат ячеек коллажа")
+        board = Image.new("RGB", (source.width, 105 * rows), "white")
+        for row in range(rows):
+            top = 167 * row
+            board.paste(source.crop((0, top, source.width, top + 105)), (0, 105 * row))
+    data = BytesIO()
+    board.save(data, format="PNG")
+    return data.getvalue()
+
+
 def _catalog_manifest():
     return tuple((str(p), sha256(p), sha256(p.with_suffix(".png"))) for p in SERIES_CATALOGS.values())
 

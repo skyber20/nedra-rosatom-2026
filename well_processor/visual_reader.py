@@ -2,7 +2,6 @@
 
 from base64 import b64encode
 from hashlib import sha256
-from io import BytesIO
 import json
 from pathlib import Path
 import os
@@ -12,8 +11,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 from tempfile import NamedTemporaryFile
 
-from PIL import Image
-from .legend_reference import SERIES_CATALOGS, request_reference
+from .legend_reference import UnsupportedLegendLayout, compact_swatch_png, request_reference
 from .records import read_json
 from .records import sha256 as file_hash, write_json
 
@@ -56,25 +54,12 @@ def load_config(path, *, offline=False):
 def id_legend(directory, legend):
     entries, resource = request_reference(directory, legend)
     if not resource or entries is None:
-        raise ValueError("Для сравнения по ID нужен проверенный коллаж")
+        raise UnsupportedLegendLayout("Для сравнения по ID нужен проверенный коллаж")
     path, digest = resource
-    if file_hash(path) != digest:
+    png = path.read_bytes()
+    if sha256(png).hexdigest() != digest:
         raise ValueError("Изменились печатные образцы легенды")
-    if legend.get("kind") == "combined-id-atlas":
-        return path.read_bytes(), [e["code"] for e in entries]
-    packaged = SERIES_CATALOGS.get((legend["source_sha256"], legend["page"]))
-    if not packaged or read_json(packaged)["swatches"]["sha256"] != digest:
-        raise ValueError("Неизвестная компоновка коллажа")
-    with Image.open(path) as src:
-        rows = (len(entries) + 3) // 4
-        if src.size != (1088, 167 * rows):
-            raise ValueError("Изменился формат ячеек коллажа")
-        out = Image.new("RGB", (1088, 105 * rows), "white")
-        for r in range(rows):
-            out.paste(src.crop((0, 167 * r, src.width, 167 * r + 105)), (0, 105 * r))
-    data = BytesIO()
-    out.save(data, format="PNG")
-    return data.getvalue(), [entry["code"] for entry in entries]
+    return compact_swatch_png(legend, len(entries), png, digest), [entry["code"] for entry in entries]
 
 
 def row_prompt(prompt, ids):

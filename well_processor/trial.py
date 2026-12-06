@@ -14,9 +14,10 @@ from .records import read_json, sha256, write_json
 
 LEGENDS = Path(__file__).with_name("develop_assets") / "legends"
 SERIES = {1: "folder1-page9", 2: "folder2-page24", 3: "folder3-page1"}
+DEFAULT_READER = "develop"
 
 
-def prepare(source, root, folder, page, raster, expected, threads, *, live=False, reader="overview",
+def prepare(source, root, folder, page, raster, expected, threads, *, live=False, reader=DEFAULT_READER,
             detector="unet", checkpoint=None, threshold=None, progress=None, catalog=None, device="auto"):
     from pypdf import PdfReader
     from .pipeline import process_upload
@@ -155,7 +156,7 @@ def live_workbook(source, root, target, folder, page, raster, expected, threads,
 
     if canny_report is not None and canny_report.resolve() == target.resolve():
         raise ValueError("Для отчёта Canny и для Excel нужны разные пути")
-    reader = config.get("reader", "develop")
+    reader = config.get("reader", DEFAULT_READER)
     options = dict(live=True, reader=reader, detector=detector, checkpoint=checkpoint, threshold=threshold,
                    progress=progress, catalog=catalog, device=device)
     if not (root / "source.json").exists():

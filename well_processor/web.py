@@ -13,7 +13,7 @@ from PIL import Image
 from pypdf.errors import PdfReadError
 
 from .pipeline import archive_result, process_upload, section_downloads, viewer_archive
-from .trial import live_workbook
+from .trial import DEFAULT_READER, live_workbook
 from .visual_reader import load_config
 
 
@@ -81,7 +81,7 @@ class Handler(BaseHTTPRequestHandler):
             if target.path == "/api/workbook":
                 series = int(args.get("series", ["0"])[0])
                 method = args.get("method", ["unet"])[0]
-                reader = args.get("reader", ["auto"])[0]
+                reader = args.get("reader", [DEFAULT_READER])[0]
                 if method not in {"unet", "nvidia", "cv"} or reader not in {"auto", "local", "overview", "develop"}:
                     raise ValueError("Неизвестный детектор или способ определения породы.")
                 raster = int(args["raster"][0]) if "raster" in args else None

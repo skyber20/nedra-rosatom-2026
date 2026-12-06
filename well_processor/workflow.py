@@ -13,6 +13,7 @@ import threading
 from .develop import ASSETS
 from .legend_reference import read_catalog
 from .records import read_json, write_json
+from .trial import DEFAULT_READER
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = ["sections", "scale", "wells", "contacts", "water", "uranium", "vlm", "excel", "model"]
@@ -126,7 +127,7 @@ class Workflow:
                             "reason": "Нет: " + ", ".join(missing) if missing else None})
         exporter = bool(shutil.which(self.node)) and ((ROOT/"well_processor/node_modules/exceljs").is_dir()
                                                       or (Path(self.artifact_modules)/"@oai/artifact-tool").is_dir())
-        return {"methods": methods, "default_method": "unet", "stages": STAGES,
+        return {"methods": methods, "default_method": "unet", "default_reader": DEFAULT_READER, "stages": STAGES,
                 "vlm": {"name": "DeepSeek V4.1 Flash", "model": self.vlm["model"], "available": bool(self.api_key),
                         "reason": None if self.api_key else "На сервере не настроен ключ VLM_API_KEY"},
                 "legend": read_catalog(self.catalog)["source"] if self.catalog else {"name": "По исходному листу или общему справочнику"},
@@ -137,7 +138,7 @@ class Workflow:
         selected = next((m for m in cap["methods"] if m["id"] == options.get("method")), None)
         if selected is None or not selected["available"]:
             raise ValueError("Выбранный метод недоступен. " + (selected["reason"] if selected else "Неизвестный метод."))
-        if options.get("vlm") and not self.api_key:
+        if options.get("vlm", True) and not self.api_key:
             raise ValueError("Для VLM нужен серверный ключ VLM_API_KEY.")
         if not cap["export_available"]:
             raise ValueError("На сервере не настроен экспорт Excel.")
@@ -174,8 +175,8 @@ class Workflow:
             update(folder, state="running", stage=stage, stages=stages, message=message)
         method = options["method"]
         config = ({"VLM_BASE_URL": self.vlm["endpoint"], "VLM_API_KEY": self.api_key,
-                   "VLM_MODEL": self.vlm["model"], "reader": options.get("reader", "develop")}
-                  if options["vlm"] else {"VLM_MODEL": LOCAL_MODEL, "reader": "local"})
+                   "VLM_MODEL": self.vlm["model"], "reader": options.get("reader", DEFAULT_READER)}
+                  if options.get("vlm", True) else {"VLM_MODEL": LOCAL_MODEL, "reader": "local"})
         config.update(node=self.node, artifact_modules=self.explicit_modules, timeout=self.vlm["timeout"])
         analysis, result = folder/"analysis", folder/"result"
         result.mkdir()

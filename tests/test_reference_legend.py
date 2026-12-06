@@ -12,6 +12,43 @@ from well_processor.records import read_json, sha256, write_json
 
 
 class ReferenceLegendTest(unittest.TestCase):
+    def test_develop_sends_the_id_cards_and_canonical_dictionary_on_both_passes(self):
+        from base64 import b64decode
+        import json
+        from PIL import Image
+        from well_processor.alternate_readers import label_develop
+        from well_processor.visual_reader import id_legend
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            portal = prepare_legend(root, catalog_path=DEFAULT_CATALOG.with_name("folder2-page24.json"))
+            Image.new("RGB", (40, 20), "white").save(root / "patch.png")
+            tile = {"image": "patch.png", "sha256": sha256(root / "patch.png")}
+            key = "w:i01"
+            batch = {**tile, "interval_ids": [key], "detail": {**tile, "interval_ids": [key]}}
+            well = {"id": "w", "number": "7", "intervals": [{"id": key}],
+                    "panels": {"context": tile["image"], "context_sha256": tile["sha256"], "batches": [batch]}}
+            write_json(root / "request.json", {"schema": "nedra/develop-request-v1", "legend": portal, "wells": [well]})
+            atlas, _ = id_legend(root, portal)
+            self.assertNotEqual(atlas, (root / portal["swatches"]["image"]).read_bytes())
+            config = {"VLM_MODEL": "test-provider", "VLM_BASE_URL": "https://example.invalid"}
+            uncertain = {"interval_id": key, "code": None, "geometry_review": False,
+                         "mixed_lithology": False, "evidence": "Проверить знак"}
+            recovered = {**uncertain, "code": "F2-16", "evidence": "Полые треугольники и заполненные точки"}
+            replies = [({"labels": [r]}, {"response_id": "test"}) for r in (uncertain, recovered)]
+            with patch("well_processor.alternate_readers.responses", side_effect=replies) as provider:
+                label_develop(root, root / "labels.json", root, config, workers=1)
+            self.assertEqual(provider.call_count, 2)
+            for call in provider.call_args_list:
+                content = call.args[1]
+                self.assertEqual(b64decode(content[1]["image_url"].split(",", 1)[1]), atlas)
+                dictionary = content[0]["text"].split("\nЛегенда: ")[1].split("\nID: ")[0]
+                self.assertEqual(json.loads(dictionary), portal["entries"])
+            result = read_json(root / "labels.json")
+            self.assertEqual(result["legend"], portal["entries"])
+            name = next(row["name"] for row in portal["entries"] if row["code"] == "F2-16")
+            self.assertEqual(result["labels"][0]["name"], name)
+
     def test_unrelated_document_on_page_nine_uses_its_own_catalog(self):
         from well_processor.legend_reference import request_reference
 
