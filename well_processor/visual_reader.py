@@ -68,24 +68,6 @@ def row_prompt(prompt, ids):
     return prompt + "\nID строк по порядку: " + ", ".join(ids)
 
 
-def visible_board(path, ids, visible):
-    """Keep row names and actual pixels together when removing terminal EMPTY rows from the API input."""
-    from .interval_crops import BOARD_WIDTH, ROW_HEIGHT
-
-    if len(visible) == len(ids):
-        return path.read_bytes()
-    with Image.open(path) as board:
-        if board.size != (BOARD_WIDTH, ROW_HEIGHT*len(ids)):
-            raise ValueError("Размер панели не соответствует числу интервалов")
-        selected = Image.new("RGB", (BOARD_WIDTH, ROW_HEIGHT*len(visible)))
-        for row, key in enumerate(visible):
-            y = ROW_HEIGHT*ids.index(key)
-            selected.paste(board.crop((0, y, BOARD_WIDTH, y+ROW_HEIGHT)), (0, row*ROW_HEIGHT))
-    data = BytesIO()
-    selected.save(data, format="PNG", compress_level=2)
-    return data.getvalue()
-
-
 def atomic_record(path, value):
     with NamedTemporaryFile(dir=path.parent, delete=False) as handle:
         temp = Path(handle.name)
@@ -212,7 +194,6 @@ def label_request(directory, output, config, *, workers=3, timeout=90, audit=Non
         _review_internal_lines,
         validate_result,
     )
-    from .interval_selector import VERSION
     from base64 import b64decode
 
     if workers < 1 or timeout <= 0 or output.exists():
@@ -282,16 +263,7 @@ def label_request(directory, output, config, *, workers=3, timeout=90, audit=Non
         path = directory / primary["image"]
         if file_hash(path) != primary["sha256"]:
             raise ValueError("Изменились фрагменты")
-        bounded = primary.get("selector") == VERSION
-        if bounded:
-            samples = {i["id"]: i for i in well["intervals"]}
-            visible = [key for key, full_id in keys.items() if samples[full_id]["adaptive_texture_boxes_px"]]
-            ans = {key: {"id": key, "code": None, "seen": "Нет читаемого фрагмента внутри прослеженного слоя.",
-                         "mixed": False} for key in keys}
-            if visible:
-                ans.update(ask("primary", visible, visible_board(path, list(keys), visible), PROMPT))
-        else:
-            ans = ask("primary", list(keys), path.read_bytes(), PROMPT)
+        ans = ask("primary", list(keys), path.read_bytes(), PROMPT)
         if "adaptive" in batch:
             blank = {
                 i["id"]
@@ -308,9 +280,7 @@ def label_request(directory, output, config, *, workers=3, timeout=90, audit=Non
                         "mixed": False,
                         "seen": "В безопасных границах интервала фрагмент отсутствует.",
                     }
-        # A legacy full-height rectangle may cross lost contacts. The bounded selector
-        # already sends both approved views in its primary batch.
-        detail = {} if bounded else batch.get("detail", {})
+        detail = batch.get("detail", {})
         pending = [
             i
             for i in keys

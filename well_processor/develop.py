@@ -183,7 +183,7 @@ def _interval_strips(strip, left, top, intervals, root, name, font):
     return {"image": name, "sha256": sha256(root / name), "source_boxes_px": boxes}
 
 
-def _well_panels(image, part, well, root, tracks=None, *, crop_mode="adaptive", gallery=None):
+def _well_panels(image, part, well, root, tracks=None):
     """Preserve native pixels from inside each interval, both sides of the shaft."""
     from PIL import Image, ImageDraw, ImageFont
 
@@ -274,8 +274,7 @@ def _well_panels(image, part, well, root, tracks=None, *, crop_mode="adaptive", 
         descriptor = {"image": name, "sha256": sha256(root / name), "interval_ids": [r["id"] for r in batch]}
         if tracks is not None:
             from .interval_crops import make_board
-            descriptor["adaptive"] = make_board(image, part, well, batch, tracks, root,
-                                                name.replace(".png", "-adaptive.png"), mode=crop_mode, gallery=gallery)
+            descriptor["adaptive"] = make_board(image,part,well,batch,tracks,root,name.replace(".png","-adaptive.png"))
         descriptor["interval_strips"] = _interval_strips(
             strip, left, top, batch, root, name.replace(".png", "-strips.png"), font
         )
@@ -302,13 +301,11 @@ def _well_panels(image, part, well, root, tracks=None, *, crop_mode="adaptive", 
             "context_source_bbox_px": [left, top, right, bottom], "context_header_px": header, "batches": batches}
 
 
-def prepare_request(extraction, traces, root, legend=None, legend_page=None, well_evidence=None, *,
-                    legend_catalog=None, crop_mode="adaptive"):
+def prepare_request(extraction, traces, root, legend=None, legend_page=None, well_evidence=None, *, legend_catalog=None):
     """Prepare geometry and raster evidence bound to the exact inference run."""
     from PIL import Image
     from .collar_surface import repeated_surface_track
     from .interval_crops import load_tracks
-    from .interval_selector import request_gallery
 
     manifest = extraction / "manifest.json"
     contacts = traces / "contacts.json"
@@ -322,17 +319,12 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
         legend_catalog = next((path for (digest, _), path in SERIES_CATALOGS.items()
                                if digest == original["sha256"]), None)
     legend_data = _prepare_legend(root, legend, legend_page, legend_catalog)
-    if crop_mode not in ("adaptive", "bounded"):
-        raise ValueError("Неизвестный режим выбора вырезок")
-    gallery = request_gallery(root, legend_data) if crop_mode == "bounded" else None
     request = {"schema": REQUEST_SCHEMA, "source": {k: original[k] for k in ("filename", "page", "sha256")},
                "manifest_sha256": sha256(manifest), "contacts_sha256": sha256(contacts),
                "checkpoint_sha256": found["checkpoint_sha256"], "settings": found["settings"],
                "legend": legend_data,
                "well_evidence_sha256": sha256(well_evidence) if well_evidence else None,
                "parts": [], "wells": [], "unresolved_wells": []}
-    if crop_mode == "bounded":
-        request["crop_mode"] = crop_mode
     (root / "panels").mkdir()
     used = set()
     for section, traced in zip(meta["sections"], found["sections"], strict=True):
@@ -353,7 +345,7 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
                               "source_bbox_px": part["source_bbox_px"], "image_origin_px": part["image_origin_px"],
                               "scale": _part_scale(section, number)}
                 request["parts"].append(descriptor)
-                tracks = load_tracks(traces, part) if part.get("trace_file") or crop_mode == "bounded" else None
+                tracks = load_tracks(traces,part) if part.get("trace_file") else None
                 axes = [(f"{descriptor['id']}:w{t['well_index']:03}", t["axis_in_part_px"]) for t in part["wells"]]
                 for trace in part["wells"]:
                     well = section["wells"][trace["well_index"]-1]
@@ -363,8 +355,7 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
                         raise ValueError(f"{key}: номер скважины расходится с паспортом")
                     surface = repeated_surface_track(image, descriptor, well, trace, tracks)
                     record = _well_geometry(well, trace, descriptor, descriptor["scale"], evidence, repeated_surface=surface)
-                    record["panels"] = _well_panels(image, dict(descriptor, sampling_axes=axes), record,
-                                                    root, tracks, crop_mode=crop_mode, gallery=gallery)
+                    record["panels"] = _well_panels(image, dict(descriptor, sampling_axes=axes), record, root, tracks)
                     request["wells"].append(record)
                     used.add(key)
     if set(checked) - used:
@@ -389,15 +380,14 @@ def prepare(args):
         write_json(root / "traces" / "contacts.json", traces)
         (root / "vlm").mkdir()
         prepare_request(root / "extraction", root / "traces", root / "vlm",
-                        legend, args.legend_page, args.well_evidence, legend_catalog=catalog,
-                        crop_mode=getattr(args, "crop_mode", "adaptive"))
+                        legend, args.legend_page, args.well_evidence, legend_catalog=catalog)
     print(f"Материалы VLM  {args.output / 'vlm' / 'request.json'}")
 
 
 def request_from_saved(args):
     with new_directory(args.output) as root:
         prepare_request(args.extraction, args.traces, root, args.legend, args.legend_page, args.well_evidence,
-                        legend_catalog=getattr(args, "legend_catalog", None), crop_mode=getattr(args, "crop_mode", "adaptive"))
+                        legend_catalog=getattr(args, "legend_catalog", None))
     print(f"Материалы VLM  {args.output / 'request.json'}")
 
 
@@ -513,9 +503,6 @@ def register_parser(parser):
     request.add_argument("output", type=Path)
     request.add_argument("--legend", type=Path)
     request.set_defaults(action=request_from_saved)
-    for command in (prepared, request, single_sheet):
-        command.add_argument("--crop-mode", choices=("adaptive", "bounded"), default="adaptive",
-                             help="bounded прослеживает границы до первого препятствия и пропускает пустые строки VLM")
     for command in (prepared, request):
         reference = command.add_mutually_exclusive_group()
         reference.add_argument("--legend-page", type=int, help="Страница другой легенды")

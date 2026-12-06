@@ -16,7 +16,7 @@ LEGENDS = Path(__file__).with_name("develop_assets") / "legends"
 SERIES = {1: "folder1-page9", 2: "folder2-page24", 3: "folder3-page1"}
 
 
-def prepare(source, root, folder, page, raster, expected, threads, *, live=False, crop_mode="adaptive"):
+def prepare(source, root, folder, page, raster, expected, threads, *, live=False):
     from pypdf import PdfReader
     from .pipeline import process_upload
     from .contacts import trace_extraction
@@ -94,7 +94,6 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
                 root / "traces",
                 out,
                 legend_catalog=LEGENDS / (SERIES[folder] + ".json"),
-                crop_mode=crop_mode,
             )
 
     phase("panels", panels)
@@ -113,13 +112,11 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
             "sha256": digest,
             "file": source.name,
             "request_sha256": sha256(root / "request/request.json"),
-            "crop_mode": crop_mode,
         },
     )
 
 
-def live_workbook(source, root, target, folder, page, raster, expected, threads, config, workers=3, *,
-                  canny_report=None, crop_mode="adaptive"):
+def live_workbook(source, root, target, folder, page, raster, expected, threads, config, workers=3, *, canny_report=None):
     """Run the same observed raster-to-single-sheet path on a PDF member or a standalone image."""
     from .trial_export import export
     from .visual_reader import label_request
@@ -127,11 +124,9 @@ def live_workbook(source, root, target, folder, page, raster, expected, threads,
     if canny_report is not None and canny_report.resolve() == target.resolve():
         raise ValueError("Для отчёта Canny и для Excel нужны разные пути")
     if not (root / "source.json").exists():
-        prepare(source, root, folder, page, raster, expected, threads, live=True, crop_mode=crop_mode)
+        prepare(source, root, folder, page, raster, expected, threads, live=True)
     else:
         metadata = read_json(root / "source.json")
-        if metadata.get("crop_mode", "adaptive") != crop_mode:
-            raise ValueError("Сохранённые вырезки подготовлены в другом режиме")
         original = read_json(root / "extraction/manifest.json")["source"]
         if (metadata["folder"], metadata["page"], metadata["object_index"]) != (folder, page, raster):
             raise ValueError("Каталог прогона относится к другому растру или серии")
@@ -156,12 +151,10 @@ def single(args):
     config = load_config(args.env_file)
     if args.run_dir is not None:
         return live_workbook(args.input, args.run_dir, args.output, args.series, args.page,
-                             args.raster, None, args.threads, config, args.workers, canny_report=getattr(args, "canny_report", None),
-                             crop_mode=getattr(args, "crop_mode", "adaptive"))
+                             args.raster, None, args.threads, config, args.workers, canny_report=getattr(args, "canny_report", None))
     with TemporaryDirectory() as work:
         return live_workbook(args.input, Path(work), args.output, args.series, args.page,
-                             args.raster, None, args.threads, config, args.workers, canny_report=getattr(args, "canny_report", None),
-                             crop_mode=getattr(args, "crop_mode", "adaptive"))
+                             args.raster, None, args.threads, config, args.workers, canny_report=getattr(args, "canny_report", None))
 
 
 def match_token(token, folder):
@@ -285,7 +278,6 @@ def main():
     a.add_argument("raster", type=int)
     a.add_argument("--sha256")
     a.add_argument("--threads", type=int, default=4)
-    a.add_argument("--crop-mode", choices=("adaptive", "bounded"), default="adaptive")
     b = sub.add_parser("replay")
     b.add_argument("root", type=Path)
     b.add_argument("folder", type=int)
@@ -299,7 +291,6 @@ def main():
             args.raster,
             args.sha256,
             args.threads,
-            crop_mode=args.crop_mode,
         )
     else:
         replay(args.root, args.folder)
