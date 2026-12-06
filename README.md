@@ -9,6 +9,7 @@
 ```sh
 git clone --branch main https://github.com/skyber20/nedra-rosatom-2026.git
 cd nedra-rosatom-2026
+git lfs install --local
 git lfs pull --include="weights/*.pt"
 ```
 

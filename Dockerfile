@@ -17,7 +17,8 @@ for model in json.loads(Path("weights/manifest.json").read_text())["models"]:
     with path.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
     if digest != model["sha256"]:
-        raise SystemExit(f"Invalid checkpoint {path}. Run git lfs pull --include='weights/*.pt' and rebuild.")
+        raise SystemExit(f"Invalid checkpoint {path}. Run git lfs install --local, "
+                         "then git lfs pull --include='weights/*.pt' and rebuild.")
 PY
 
 FROM python:3.12-slim-bookworm

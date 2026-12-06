@@ -5,6 +5,7 @@
 Из корня этой ветки с работающим Docker и Compose v2 выполните команды ниже. Для DeepSeek задайте `VLM_API_KEY` в файле `.env` рядом с `compose.yaml` или в окружении. Для выбора другого файла настроек используйте `docker compose --env-file /путь/к/.env up --build -d --wait`.
 
 ```sh
+git lfs install --local
 git lfs pull --include="weights/*.pt"
 docker compose up --build -d --wait
 ```
@@ -18,6 +19,7 @@ docker compose up --build -d --wait
 Из корня репозитория установите зависимости Python и Node. Для текущих весов U-Net достаточно базовой установки.
 
 ```sh
+git lfs install --local
 git lfs pull --include="weights/*.pt"
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r well_processor/requirements-develop.txt
