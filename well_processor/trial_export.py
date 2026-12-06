@@ -13,7 +13,18 @@ from .records import read_json, sha256, write_json
 from .trial import replay
 
 
-def export(root, target, preview=None, *, node=None, artifact_modules=None):
+def timed_ore(root):
+    """Read ore annotations from the finished geometry, independently of rock labels."""
+    from .ore_observations import measure
+
+    start = time.perf_counter()
+    request = read_json(root / "request/request.json")
+    folder = read_json(root / "source.json")["folder"]
+    assays = measure(root, request, folder)
+    return assays, start, time.perf_counter()
+
+
+def export(root, target, preview=None, *, node=None, artifact_modules=None, prepared_ore=None):
     root, target = map(Path, (root, target))
     review = root / "review"
     profile = read_json(root / "times.json")
@@ -40,15 +51,17 @@ def export(root, target, preview=None, *, node=None, artifact_modules=None):
     validate_geometry(req)
     labels = validate_result(root / "request", read_json(root / "labels.json"))
     profile["validate"] = max(previous, time.perf_counter() - t)
-    from .ore_observations import measure
-
     ore_file = root / "ore-observations.json"
-    if ore_file.exists() and "ore" in profile:
+    if prepared_ore is None and ore_file.exists() and "ore" in profile:
         assays = read_json(ore_file)
     else:
-        t = time.perf_counter()
-        assays = measure(root, req, photo["folder"])
-        profile["ore"] = time.perf_counter() - t
+        if prepared_ore is None:
+            assays, start, stop = timed_ore(root)
+            seconds, overlap = stop - start, 0.0
+        else:
+            assays, seconds, overlap = prepared_ore
+        profile["ore"] = seconds
+        profile["ore_visual_overlap"] = overlap
         write_json(ore_file, assays)
     for w in req["wells"]:
         w["ore"] = assays.get(w["id"], [])
@@ -74,7 +87,7 @@ def export(root, target, preview=None, *, node=None, artifact_modules=None):
         "validate",
         "ore",
     ]
-    base = sum(profile.get(k, 0) for k in phases)
+    base = sum(profile.get(k, 0) for k in phases) - min(profile.get("ore_visual_overlap", 0), profile["visual"])
     table = [
         profile.get("source", 0),
         profile["ocr"],

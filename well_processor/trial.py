@@ -149,7 +149,8 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
 def live_workbook(source, root, target, folder, page, raster, expected, threads, config, workers=4, *, canny_report=None,
                   detector="unet", checkpoint=None, threshold=None, progress=None, catalog=None, device="auto"):
     """Run the same observed raster-to-single-sheet path on a PDF member or a standalone image."""
-    from .trial_export import export
+    from concurrent.futures import ThreadPoolExecutor
+    from .trial_export import export, timed_ore
     from .visual_reader import label_request
 
     if canny_report is not None and canny_report.resolve() == target.resolve():
@@ -186,15 +187,23 @@ def live_workbook(source, root, target, folder, page, raster, expected, threads,
                 raise ValueError("Сохранённые пересечения рассчитаны другими весами")
     if progress:
         progress("vlm", "Сопоставляем интервалы с печатными образцами.")
+    prepared_ore = None
     if not (root / "labels.json").exists():
-        if reader == "local":
-            from .alternate_readers import label_local
-            label_local(root / "request", root / "labels.json", root / "review")
-        elif reader == "develop":
-            from .alternate_readers import label_develop
-            label_develop(root / "request", root / "labels.json", root / "review", config, workers)
-        else:
-            label_request(root / "request", root / "labels.json", config, workers=workers, audit=root / "review")
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            ore_work = pool.submit(timed_ore, root)
+            visual_start = time.perf_counter()
+            if reader == "local":
+                from .alternate_readers import label_local
+                label_local(root / "request", root / "labels.json", root / "review")
+            elif reader == "develop":
+                from .alternate_readers import label_develop
+                label_develop(root / "request", root / "labels.json", root / "review", config, workers)
+            else:
+                label_request(root / "request", root / "labels.json", config, workers=workers, audit=root / "review")
+            visual_stop = time.perf_counter()
+            assays, ore_start, ore_stop = ore_work.result()
+            overlap = max(0.0, min(ore_stop, visual_stop) - max(ore_start, visual_start))
+            prepared_ore = (assays, ore_stop - ore_start, overlap)
     elif read_json(root / "review/batches.json").get("provider") != config["VLM_MODEL"]:
         raise ValueError("Имеющиеся ответы относятся к другому визуальному читателю")
     if canny_report is not None:
@@ -204,7 +213,7 @@ def live_workbook(source, root, target, folder, page, raster, expected, threads,
     if progress:
         progress("excel", "Проверяем привязки и записываем один лист Excel.")
     runtime = {k:config[k] for k in ("node", "artifact_modules") if config.get(k)}
-    return export(root, target, **runtime)
+    return export(root, target, prepared_ore=prepared_ore, **runtime)
 
 
 def single(args):

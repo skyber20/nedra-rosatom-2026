@@ -128,6 +128,8 @@ def measure(root, request, folder):
 
     manifest = read_json(Path(root) / "extraction/manifest.json")
     result = {w["id"]: [] for w in request["wells"]}
+    if not result:
+        return result
     with (
         tempfile.TemporaryDirectory() as work,
         LocalOCR(work) as ocr,
