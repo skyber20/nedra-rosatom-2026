@@ -24,6 +24,19 @@ from well_processor.workflow_web import WorkflowHandler
 
 
 class WorkflowTest(unittest.TestCase):
+    def test_packaged_plotly_enables_3d_in_a_fresh_install(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            bundle = root / "well_processor/node_modules/plotly.js-dist-min/plotly.min.js"
+            bundle.parent.mkdir(parents=True)
+            bundle.write_text("/* Plotly */")
+            with patch("well_processor.workflow.ROOT", root):
+                app = Workflow()
+                self.assertEqual(app.plotly, bundle)
+                self.assertTrue(app.capabilities()["scene_available"])
+                write_json(root / "config.json", {"plotly_js": "custom.js"})
+                self.assertEqual(Workflow(root / "config.json").plotly, root / "custom.js")
+
     def test_lfs_pointer_does_not_make_a_model_available(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

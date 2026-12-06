@@ -6,6 +6,7 @@
     "@tesseract.js-data/eng": "1.0.0",
     "@tesseract.js-data/rus": "1.0.0",
     "exceljs": "4.4.0",
+    "plotly.js-dist-min": "3.3.0",
     "tesseract.js": "7.0.0"
   }
 }

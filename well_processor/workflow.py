@@ -96,7 +96,10 @@ class Workflow:
                     "model": env.get("VLM_MODEL", "deepseek-v4.1-flash-1017"),
                     "timeout": 30, "reasoning_effort": "none", **cfg.get("vlm", {})}
         self.api_key = env.get("VLM_API_KEY") or env.get("SELECTEL_API_KEY")
-        self.plotly = locate(cfg.get("plotly_js", str(ROOT / "outputs/synthetic-wells/plotly-3.3.0.min.js")))
+        plotly = ROOT / "outputs/synthetic-wells/plotly-3.3.0.min.js"
+        if not plotly.is_file():
+            plotly = ROOT / "well_processor/node_modules/plotly.js-dist-min/plotly.min.js"
+        self.plotly = locate(cfg.get("plotly_js", str(plotly)))
         runtime = Path.home()/".cache/codex-runtimes/codex-primary-runtime/dependencies/node"
         self.artifact_modules = cfg.get("artifact_modules") or os.environ.get("NEDRA_ARTIFACT_MODULES") or str(runtime/"node_modules")
         self.explicit_modules = cfg.get("artifact_modules")

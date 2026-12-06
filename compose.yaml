@@ -1,0 +1,17 @@
+name: nedra-demo
+services:
+  web:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${NEDRA_PORT:-8766}:8765"
+    environment:
+      VLM_BASE_URL: ${VLM_BASE_URL:-https://api.tf.selcloud.ru/v1}
+      VLM_MODEL: ${VLM_MODEL:-deepseek-v4.1-flash-1017}
+      VLM_API_KEY: ${VLM_API_KEY:-${SELECTEL_API_KEY:-}}
+    volumes:
+      - jobs:/app/outputs/workbench-jobs
+
+volumes:
+  jobs:

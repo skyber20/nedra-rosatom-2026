@@ -1,0 +1,26 @@
+# Include only the service, model code and published weights in the build context.
+**
+!Dockerfile
+!find_wellheads.py
+!weights/
+!weights/manifest.json
+!weights/unet.pt
+!weights/segformer-b2.pt
+!experiments/
+!experiments/georas2vec/
+!experiments/georas2vec/pixel_refinement.py
+!experiments/synthetic_contacts/
+!experiments/synthetic_contacts/model.py
+!experiments/well_contacts/
+!experiments/well_contacts/*.py
+!experiments/well_contacts/requirements*.txt
+!well_processor/
+!well_processor/*.py
+!well_processor/*.cjs
+!well_processor/*.js
+!well_processor/*.css
+!well_processor/*.html
+!well_processor/requirements*.txt
+!well_processor/package*.json
+!well_processor/develop_assets/
+!well_processor/develop_assets/**
