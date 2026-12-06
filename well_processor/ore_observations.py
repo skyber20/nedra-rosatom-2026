@@ -17,7 +17,7 @@ SEP = r"\s*[-–—]\s*"
 ASSAY = re.compile(r"(?<![\d.,])" + SEP.join([VALUE] * 5) + r"(?![\d.,])")
 
 
-def _bars(image, well):
+def _bars(image, well, *, below=False):
     rate = well["vertical_metres_per_pixel"]
     toe = well["toe"]
     if not rate or not toe:
@@ -32,6 +32,9 @@ def _bars(image, well):
         & (rgb[:, :, 0] - rgb[:, :, 1] > 65)
         & (rgb[:, :, 0] - rgb[:, :, 2] > 45)
     )
+    if below:
+        red = ((rgb[:, :, 1] > 110) & (rgb[:, :, 1]-rgb[:, :, 0] > 55)
+               & (rgb[:, :, 1]-rgb[:, :, 2] > 44))
     axis = np.interp(np.arange(y, ty + 1), [y, ty], [x - left, tx - left]).round().astype(int)
     rows = np.arange(len(axis))
     runs = []
@@ -58,8 +61,8 @@ def _bars(image, well):
         dict(
             from_m=(a + 0.0) * rate,
             to_m=(b - 1) * rate,
-            grade_min_pct=0.01,
-            method="red_bar_series_legend",
+            **({"grade_max_exclusive_pct": 0.01, "method": "green_bar_series_legend"} if below
+               else {"grade_min_pct": 0.01, "method": "red_bar_series_legend"}),
         )
         for a, b in merged
         if b - a > 2
@@ -93,7 +96,7 @@ def _printed(image, section, part, wells, ocr):
                 start, end, thick, grade, product = [
                     float(z.replace(",", ".")) for z in match.groups()
                 ]
-                if end <= start or abs(end - start - thick) > 0.15 or grade < 0.01 or grade > 5:
+                if end <= start or abs(end - start - thick) > 0.15 or grade > 5:
                     continue
                 # The fifth column is the metre-percent product and checks the grade column's role.
                 if abs(thick * grade - product) > max(0.025, 0.25 * product):
@@ -126,19 +129,27 @@ def measure(root, request, folder):
     manifest = read_json(Path(root) / "extraction/manifest.json")
     result = {w["id"]: [] for w in request["wells"]}
     with (
-        Image.open(Path(root) / "extraction" / manifest["sources"][0]["source"]) as image,
         tempfile.TemporaryDirectory() as work,
         LocalOCR(work) as ocr,
     ):
-        for section in manifest["sections"]:
-            for j, part in enumerate(section["parts"], 1):
-                group = [w for w in request["wells"] if w["part_id"] == f"{section['id']}:p{j}"]
-                if not group:
-                    continue
-                printed = _printed(image, section, part, group, ocr) if folder == 2 else {}
-                for w in group:
-                    if w["id"] in printed:
-                        result[w["id"]] = printed[w["id"]]
-                    elif folder in (1, 3):
-                        result[w["id"]] = _bars(image, w)
+        for source in manifest["sources"]:
+            sections = [s for s in manifest["sections"] if s["source_id"] == source["id"]]
+            if not sections:
+                continue
+            from .source import load_saved_pixels
+            with load_saved_pixels(Path(root)/"extraction", source) as image:
+                for section in sections:
+                    for j, part in enumerate(section["parts"], 1):
+                        group = [w for w in request["wells"] if w["part_id"] == f"{section['id']}:p{j}"]
+                        if not group:
+                            continue
+                        printed = _printed(image, section, part, group, ocr)
+                        for w in group:
+                            hits = list(printed.get(w["id"], ()))
+                            if folder in (1, 3):
+                                for below in (False, True):
+                                    for bar in _bars(image, w, below=below):
+                                        if not any(h["from_m"] < bar["to_m"] and bar["from_m"] < h["to_m"] for h in hits):
+                                            hits.append(bar)
+                            result[w["id"]] = sorted(hits, key=lambda hit: hit["from_m"])
     return result

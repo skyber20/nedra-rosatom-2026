@@ -16,7 +16,7 @@ LEGENDS = Path(__file__).with_name("develop_assets") / "legends"
 SERIES = {1: "folder1-page9", 2: "folder2-page24", 3: "folder3-page1"}
 
 
-def prepare(source, root, folder, page, raster, expected, threads, *, live=False):
+def prepare(source, root, folder, page, raster, expected, threads, *, live=False, reader="overview"):
     from pypdf import PdfReader
     from .pipeline import process_upload
     from .contacts import trace_extraction
@@ -26,7 +26,9 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
     root.mkdir(exist_ok=True, parents=True)
     t0 = time.time()
     start = time.perf_counter()
-    if folder not in SERIES or page < 1 or raster < 1:
+    requested_folder = folder
+    requested_raster = raster
+    if folder not in (0, *SERIES) or page < 1 or (raster is not None and raster < 1) or threads < 1:
         raise ValueError("Укажите существующую серию, страницу и растр (нумерация с 1)")
     with source.open("rb") as stream:
         is_pdf = b"%PDF-" in stream.read(1024)
@@ -39,13 +41,14 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
         objects = objects.get_object() if objects else {}
         jpeg_keys = [key for key in objects if objects[key].get("/Subtype") == "/Image"
                      and "/DCTDecode" in objects[key].get("/Filter", [])]
-        if raster > max(1, len(jpeg_keys)):
+        if raster is not None and raster > max(1, len(jpeg_keys)):
             raise ValueError("Номер растра выходит за границы выбранной страницы PDF.")
-        key = jpeg_keys[raster - 1] if jpeg_keys else None
+        key = jpeg_keys[raster - 1] if raster is not None and jpeg_keys else None
         digest = hashlib.sha256(objects[key].get_data()).hexdigest() if key else sha256(source)
     else:
-        if raster != 1:
+        if raster not in (1, None):
             raise ValueError("У изображения один растр")
+        raster = 1
         key = None
         digest = sha256(source)
     if expected and digest != expected:
@@ -70,12 +73,12 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
             read_well_marks=True,
         ),
     )
-    if is_pdf:
-        series_by_hash = {read_json(LEGENDS / (stem + ".json"))["source"]["source_sha256"]: n
-                          for n, stem in SERIES.items()}
-        original_hash = read_json(root / "extraction/manifest.json")["source"]["sha256"]
-        if original_hash in series_by_hash and folder != series_by_hash[original_hash]:
-            raise ValueError(f"Исходный PDF соответствует печатной легенде папки {series_by_hash[original_hash]}")
+    from .legend_reference import known_series
+    original_hash = read_json(root / "extraction/manifest.json")["source"]["sha256"]
+    matched = known_series(original_hash, digest)
+    if folder and matched and folder != matched:
+        raise ValueError(f"Исходный растр соответствует печатной легенде папки {matched}")
+    folder = folder or matched
     phase(
         "contacts",
         lambda: trace_extraction(
@@ -84,6 +87,7 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
             Path(__file__).resolve().parents[1] / "weights/unet.pt",
             threshold=0.35,
             threads=threads,
+            focused=live,
         ),
     )
 
@@ -93,7 +97,8 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
                 root / "extraction",
                 root / "traces",
                 out,
-                legend_catalog=LEGENDS / (SERIES[folder] + ".json"),
+                legend_catalog=LEGENDS / (SERIES[folder] + ".json") if folder else None,
+                combined=not folder, reader=reader if live else None,
             )
 
     phase("panels", panels)
@@ -104,8 +109,12 @@ def prepare(source, root, folder, page, raster, expected, threads, *, live=False
     write_json(
         root / "source.json",
         {
-            "id": f"F{folder}_p{page:02}_img{raster}" if is_pdf else source.stem,
+            "id": (f"{'F'+str(folder) if folder else source.stem}_p{page:02}" + (f"_img{raster}" if raster else "")
+                   if is_pdf else source.stem if page == 1 else f"{source.stem}_p{page:02}"),
             "folder": folder,
+            "requested_folder": requested_folder,
+            "requested_raster": requested_raster,
+            "reader": reader if live else "replay",
             "page": page,
             "object_index": raster,
             "object": str(key) if key is not None else None,
@@ -123,17 +132,36 @@ def live_workbook(source, root, target, folder, page, raster, expected, threads,
 
     if canny_report is not None and canny_report.resolve() == target.resolve():
         raise ValueError("Для отчёта Canny и для Excel нужны разные пути")
+    reader = config.get("reader", "overview")
     if not (root / "source.json").exists():
-        prepare(source, root, folder, page, raster, expected, threads, live=True)
+        from .develop import new_directory
+        if root.is_dir() and not any(root.iterdir()):
+            # Support an existing empty destination without replacing its permissions.
+            with TemporaryDirectory(dir=root) as work:
+                staged = Path(work)/"prepared"
+                prepare(source, staged, folder, page, raster, expected, threads, live=True, reader=reader)
+                for item in sorted(staged.iterdir(), key=lambda p: p.name == "source.json"):
+                    item.rename(root/item.name)
+        else:
+            with new_directory(root) as staged:
+                prepare(source, staged, folder, page, raster, expected, threads, live=True, reader=reader)
     else:
         metadata = read_json(root / "source.json")
         original = read_json(root / "extraction/manifest.json")["source"]
-        if (metadata["folder"], metadata["page"], metadata["object_index"]) != (folder, page, raster):
+        if ((metadata.get("requested_folder", metadata["folder"]), metadata["page"], metadata.get("requested_raster", metadata["object_index"])) != (folder, page, raster)
+                or metadata.get("reader", reader) != reader):
             raise ValueError("Каталог прогона относится к другому растру или серии")
         if sha256(source) != original["sha256"] or (expected and metadata["sha256"] != expected):
             raise ValueError("Исходный файл изменился")
     if not (root / "labels.json").exists():
-        label_request(root / "request", root / "labels.json", config, workers=workers, audit=root / "review")
+        if reader == "local":
+            from .alternate_readers import label_local
+            label_local(root / "request", root / "labels.json", root / "review")
+        elif reader == "develop":
+            from .alternate_readers import label_develop
+            label_develop(root / "request", root / "labels.json", root / "review", config, workers)
+        else:
+            label_request(root / "request", root / "labels.json", config, workers=workers, audit=root / "review")
     elif read_json(root / "review/batches.json").get("provider") != config["VLM_MODEL"]:
         raise ValueError("Имеющиеся ответы относятся к другому визуальному читателю")
     if canny_report is not None:
@@ -148,7 +176,11 @@ def single(args):
 
     if args.output.exists():
         raise FileExistsError(args.output)
-    config = load_config(args.env_file)
+    config = load_config(args.env_file, offline=args.reader == "local")
+    if args.reader != "auto":
+        if config.get("reader") == "local" and args.reader != "local":
+            raise ValueError("Для выбранного DeepSeek укажите --env-file или переменные VLM_*")
+        config["reader"] = args.reader
     if args.run_dir is not None:
         return live_workbook(args.input, args.run_dir, args.output, args.series, args.page,
                              args.raster, None, args.threads, config, args.workers, canny_report=getattr(args, "canny_report", None))

@@ -21,10 +21,11 @@ def main():
     contacts.add_argument("--checkpoint", type=Path, required=True, help="Веса ContactNet")
     contacts.add_argument("--threshold", type=float, help="Порог опоры на границу (по умолчанию из весов)")
     contacts.add_argument("--threads", type=int, default=4)
-    from .develop import register_parser
+    from .develop import register_parser, workbook_args
+    workbook_args(commands.add_parser("workbook", help="Чертёж → скважины, породы и отметки в XLSX"))
     register_parser(commands.add_parser("develop", help="От чертежа к Excel и 3D"))
     args = parser.parse_args()
-    if args.command == "develop":
+    if args.command in ("develop", "workbook"):
         try:
             args.action(args)
         except (ValueError, OSError) as error:

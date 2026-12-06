@@ -90,17 +90,22 @@ def _well_geometry(well, trace, part, scale, evidence, *, repeated_surface=None)
                 raise ValueError(f"{well_id}: неположительная вертикальная глубина")
             reviewed = printed_depth / (toe[1] - collar[1])
             if vertical is not None and abs(reviewed / vertical - 1) > .08:
-                vertical, vertical_source = None, "conflicting_vertical_references"
+                # Two labelled horizons independently fix metres per pixel even if the toe OCR drops a digit.
+                if vertical_source in {"part_elevation_lines", "elevation_marks"} and len(scale["elevation_marks"]) >= 2:
+                    vertical_source = "horizons_disagree_with_printed_depth"
+                else:
+                    vertical, vertical_source = None, "conflicting_vertical_references"
             elif vertical_source not in {"part_elevation_lines", "part_horizon_and_collars"}:
                 vertical, vertical_source = reviewed, ("printed_depth_and_detected_toe" if evidence.get("method") else "printed_depth_and_reviewed_toe")
     ore = evidence.get("ore", [])
-    if any(not (0 <= hit["from_m"] < hit["to_m"] and hit["grade_pct"] >= .01
+    if any(not (0 <= hit["from_m"] < hit["to_m"] and hit["grade_pct"] >= 0
                 and (printed_depth is None or hit["to_m"] <= printed_depth)) for hit in ore):
         raise ValueError(f"{well_id}: проверьте глубины и порог 0.01% в наблюдениях оруднения")
     if water_depth is not None and not (0 <= water_depth and (printed_depth is None or water_depth <= printed_depth)):
         raise ValueError(f"{well_id}: проверьте напечатанную глубину уровня воды")
 
     track_index = {tuple(c["point_in_source_px"]): c["track"] for c in trace["candidates"] if "track" in c}
+    slopes = {tuple(c["point_in_source_px"]): c["slope"] for c in trace["candidates"] if "slope" in c}
 
     def endpoint(point_px, status):
         depth = None if vertical is None else (point_px[1] - collar[1]) * vertical
@@ -110,6 +115,8 @@ def _well_geometry(well, trace, part, scale, evidence, *, repeated_surface=None)
                  "along_m": along, "status": status}
         if tuple(point_px) in track_index:
             value["track"] = track_index[tuple(point_px)]
+        if tuple(point_px) in slopes:
+            value["slope"] = slopes[tuple(point_px)]
         return value
 
     points = [(collar, "collar")]
@@ -301,7 +308,8 @@ def _well_panels(image, part, well, root, tracks=None):
             "context_source_bbox_px": [left, top, right, bottom], "context_header_px": header, "batches": batches}
 
 
-def prepare_request(extraction, traces, root, legend=None, legend_page=None, well_evidence=None, *, legend_catalog=None):
+def prepare_request(extraction, traces, root, legend=None, legend_page=None, well_evidence=None, *,
+                    legend_catalog=None, combined=False, reader=None):
     """Prepare geometry and raster evidence bound to the exact inference run."""
     from PIL import Image
     from .collar_surface import repeated_surface_track
@@ -318,7 +326,11 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
         from .legend_reference import SERIES_CATALOGS
         legend_catalog = next((path for (digest, _), path in SERIES_CATALOGS.items()
                                if digest == original["sha256"]), None)
-    legend_data = _prepare_legend(root, legend, legend_page, legend_catalog)
+    if combined:
+        from .legend_reference import prepare_combined
+        legend_data = prepare_combined(root)
+    else:
+        legend_data = _prepare_legend(root, legend, legend_page, legend_catalog)
     request = {"schema": REQUEST_SCHEMA, "source": {k: original[k] for k in ("filename", "page", "sha256")},
                "manifest_sha256": sha256(manifest), "contacts_sha256": sha256(contacts),
                "checkpoint_sha256": found["checkpoint_sha256"], "settings": found["settings"],
@@ -354,8 +366,20 @@ def prepare_request(extraction, traces, root, legend=None, legend_page=None, wel
                     if trace["well_id"] != well["id"] or (key in checked and evidence["number"] != well["id"]):
                         raise ValueError(f"{key}: номер скважины расходится с паспортом")
                     surface = repeated_surface_track(image, descriptor, well, trace, tracks)
+                    if reader:
+                        from .native_contacts import bilateral_contacts
+                        extra = bilateral_contacts(image, descriptor, trace, well["mouth_px"], evidence)
+                        trace = dict(trace, candidates=trace["candidates"]+extra)
                     record = _well_geometry(well, trace, descriptor, descriptor["scale"], evidence, repeated_surface=surface)
-                    record["panels"] = _well_panels(image, dict(descriptor, sampling_axes=axes), record, root, tracks)
+                    panel = dict(descriptor, sampling_axes=axes)
+                    if reader == "overview":
+                        from .interval_overview import overview_panels
+                        record["panels"] = overview_panels(image, panel, record, root)
+                    elif reader == "local":
+                        from .interval_crops import local_panels
+                        record["panels"] = local_panels(image, panel, record, tracks, root)
+                    else:
+                        record["panels"] = _well_panels(image, panel, record, root, tracks)
                     request["wells"].append(record)
                     used.add(key)
     if set(checked) - used:
@@ -463,18 +487,16 @@ def check_canny(args):
     print(f"Проверено интервалов {len(report['rows'])}, расхождений {report['counts'].get('disagree', 0)}. {args.output}")
 
 
-def register_parser(parser):
-    from .legend_vlm import label
+def workbook_args(single_sheet):
     from .trial import single
-
-    stage = parser.add_subparsers(dest="develop_stage", required=True)
-    single_sheet = stage.add_parser("single", help="Из растра в XLSX с одним листом, ID фото и замерами")
     single_sheet.add_argument("input", type=Path)
     single_sheet.add_argument("output", type=Path)
-    single_sheet.add_argument("--series", type=int, choices=(1, 2, 3), required=True,
-                              help="Номер папки с печатной легендой входного чертежа")
+    single_sheet.add_argument("--series", type=int, choices=(1, 2, 3), default=0,
+                              help="Известная папка легенды. По умолчанию определяется по исходнику")
+    single_sheet.add_argument("--reader", choices=("auto", "overview", "develop", "local"), default="auto",
+                              help="Авто: DeepSeek с контекстом А–Б при настроенном API, иначе локальный OpenCV")
     single_sheet.add_argument("--page", type=int, default=1)
-    single_sheet.add_argument("--raster", type=int, default=1, help="Номер растра на странице PDF, начиная с 1")
+    single_sheet.add_argument("--raster", type=int, help="Только указанный растр PDF (с 1). По умолчанию вся страница")
     single_sheet.add_argument("--threads", type=int, default=4)
     single_sheet.add_argument("--workers", type=int, default=3)
     single_sheet.add_argument("--env-file", type=Path)
@@ -482,6 +504,13 @@ def register_parser(parser):
     single_sheet.add_argument("--canny-report", type=Path, metavar="JSON",
                               help="Сравнить ID DeepSeek с контурами штриховок и сохранить отчёт для проверки")
     single_sheet.set_defaults(action=single)
+
+
+def register_parser(parser):
+    from .legend_vlm import label
+
+    stage = parser.add_subparsers(dest="develop_stage", required=True)
+    workbook_args(stage.add_parser("single", help="Из растра в XLSX с одним листом, ID фото и замерами"))
     check = stage.add_parser("check-canny", help="Сверить готовые ответы с контурами штриховок на сохранённых панелях")
     check.add_argument("request", type=Path, help="Каталог с request.json и панелями")
     check.add_argument("labels", type=Path, help="Готовые labels.json для этого запроса")

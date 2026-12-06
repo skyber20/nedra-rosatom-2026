@@ -30,6 +30,8 @@ def load_tracks(directory, part):
 def contact_y(endpoint, xs, tracks, origin):
     x, y = endpoint["source_px"]
     index = endpoint.get("track")
+    if "slope" in endpoint:
+        return y + (xs-x)*endpoint["slope"], np.abs(xs-x) <= 67
     if index is None or index >= len(tracks) or not len(tracks[index]):
         return np.full(len(xs), y), np.abs(xs - x) <= (
             245
@@ -151,3 +153,14 @@ def make_board(image, part, well, batch, tracks, root, filename):
             board.paste(patch.resize((x1 - x0, y1 - y0), Image.Resampling.NEAREST), (x0, y0))
     board.save(root / filename, compress_level=2)
     return {"image": filename, "sha256": sha256(root / filename)}
+
+
+def local_panels(image, part, well, tracks, root):
+    batches = []
+    stem = well["id"].replace(":", "-")
+    for offset in range(0, len(well["intervals"]), 12):
+        batch = well["intervals"][offset:offset+12]
+        name = f"panels/{stem}-strokes-{offset//12+1}.png"
+        board = make_board(image, part, well, batch, tracks or [], root, name)
+        batches.append({**board, "adaptive": board, "interval_ids": [i["id"] for i in batch]})
+    return {"batches": batches}

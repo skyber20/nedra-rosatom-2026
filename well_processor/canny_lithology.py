@@ -90,7 +90,7 @@ def _unique_top(scores):
     return None
 
 
-def board_votes(png, intervals, codes, references):
+def board_votes(png, intervals, codes, references, *, with_scores=False):
     """Bind each vote to the full interval ID, also when short row IDs repeat in other wells."""
     with Image.open(BytesIO(png)) as image:
         if image.size != (BOARD_WIDTH, ROW_HEIGHT * len(intervals)):
@@ -105,11 +105,16 @@ def board_votes(png, intervals, codes, references):
             if len(strokes.sizes):
                 sides.append(np.array([_similarity(strokes, ref) for ref in references]))
         best = _unique_top(np.mean(sides, axis=0)) if sides else None
+        scores = np.mean(sides, axis=0) if sides else None
         votes[interval["id"]] = {
             "candidate": codes[best] if best is not None else None,
             "sides_with_strokes": len(sides),
             "both_sides_agree": best is not None and len(sides) == 2 and all(_unique_top(s) == best for s in sides),
         }
+        if with_scores:
+            votes[interval["id"]].update(
+                similarity=float(scores[best]) if best is not None else None,
+                margin=float(scores[best]-np.delete(scores, best).max()) if best is not None and len(codes)>1 else None)
     return votes
 
 

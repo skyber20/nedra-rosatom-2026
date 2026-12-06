@@ -80,9 +80,11 @@ class Handler(BaseHTTPRequestHandler):
             page = int(args.get("page", ["1"])[0])
             if target.path == "/api/workbook":
                 series = int(args.get("series", ["0"])[0])
-                raster = int(args.get("raster", ["1"])[0])
-                if series not in (1, 2, 3) or raster < 1:
-                    raise ValueError("Выберите папку легенды от 1 до 3 и номер растра от 1.")
+                raster = int(args["raster"][0]) if "raster" in args else None
+                if raster is None and Path(args.get("name", [""])[0]).suffix.lower() in {".jpg", ".jpeg", ".tif", ".tiff", ".png"}:
+                    raster = 1
+                if series not in (0, 1, 2, 3) or (raster is not None and raster < 1):
+                    raise ValueError("Автоматический справочник или папка 1–3, номер растра от 1.")
             keep = args.get("include_wells", ["1"])[0].lower()
             if keep not in {"1", "0", "true", "false"}:
                 raise ValueError("Параметр include_wells принимает 1 или 0.")

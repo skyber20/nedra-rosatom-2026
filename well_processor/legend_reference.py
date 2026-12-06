@@ -1,6 +1,9 @@
 """Эталонные литологии и растровые образцы, привязанные к источнику легенды."""
 
 from pathlib import Path
+from functools import lru_cache
+from hashlib import sha256 as bytes_hash
+from io import BytesIO
 import shutil
 import tempfile
 
@@ -18,6 +21,53 @@ SERIES_CATALOGS = {
     ("ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509",1): DEFAULT_CATALOG.with_name("folder3-page1.json"),
 }
 
+
+def _catalog_manifest():
+    return tuple((str(p), sha256(p), sha256(p.with_suffix(".png"))) for p in SERIES_CATALOGS.values())
+
+
+@lru_cache(maxsize=2)
+def _combined(manifest):
+    """Keep literal printed names. The first matching entry supplies its original ID and swatch."""
+    from PIL import Image
+
+    entries, cards, aliases = {}, [], {}
+    for path, _, _ in manifest:
+        catalog = read_catalog(path)
+        with Image.open(Path(path).with_name(catalog["swatches"]["image"])) as swatches:
+            for index, row in enumerate(catalog["legend"]):
+                if row["name"] not in entries:
+                    entries[row["name"]] = dict(row)
+                    x, y = index % 4 * 272, index // 4 * 167
+                    cards.append(swatches.crop((x, y, x+272, y+105)).convert("RGB"))
+                aliases[row["code"]] = entries[row["name"]]["code"]
+    board = Image.new("RGB", (1088, 105*((len(cards)+3)//4)), "white")
+    for index, card in enumerate(cards):
+        board.paste(card, (index % 4 * 272, index // 4 * 105))
+    data = BytesIO()
+    board.save(data, format="PNG")
+    return list(entries.values()), aliases, data.getvalue()
+
+
+def prepare_combined(root):
+    entries, aliases, data = _combined(_catalog_manifest())
+    target = root / "legend-ids.png"
+    target.write_bytes(data)
+    return {"kind": "combined-id-atlas", "entries": entries, "aliases": aliases,
+            "swatches": {"image": target.name, "sha256": bytes_hash(data).hexdigest()}}
+
+
+def known_series(source_hash, raster_hash):
+    for number, (digest, _) in enumerate(SERIES_CATALOGS, 1):
+        if source_hash == digest:
+            return number
+    index = DEFAULT_CATALOG.with_name("source-rasters.json")
+    return _raster_series(index).get(raster_hash, 0)
+
+
+@lru_cache(maxsize=1)
+def _raster_series(index):
+    return read_json(index)
 
 
 def legend_codes(entries):
@@ -103,6 +153,14 @@ def request_reference(root, portal):
     """Resolve the codebook even for an older request containing just an image of page 9."""
     entries = portal.get("entries")
     swatches = portal.get("swatches")
+    if portal.get("kind") == "combined-id-atlas":
+        canonical, aliases, reference = _combined(_catalog_manifest())
+        check_catalog_entries(entries, canonical)
+        if (portal.get("aliases") != aliases or not swatches or swatches.get("image") != "legend-ids.png"
+                or swatches.get("sha256") != bytes_hash(reference).hexdigest()
+                or sha256(root / "legend-ids.png") != swatches["sha256"]):
+            raise ValueError("Общий коллаж изменился относительно печатных справочников")
+        return canonical, (root / "legend-ids.png", swatches["sha256"])
     known = SERIES_CATALOGS.get((portal.get("source_sha256"), portal.get("page")))
     if known is not None:
         catalog = read_catalog(known)

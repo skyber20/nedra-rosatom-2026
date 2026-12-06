@@ -91,6 +91,7 @@ function scaleMethod(value) {
     pdf_size_and_printed_scale: "Размер PDF и печатный масштаб",
     printed_depth_and_reviewed_toe: "Печатная глубина и проверенный забой",
     conflicting_vertical_references: "Ориентиры противоречат друг другу",
+    horizons_disagree_with_printed_depth: "Высотные линии, глубина по OCR расходится",
   }[value] ?? value ?? "Нет калибровки";
 }
 
@@ -324,19 +325,45 @@ async function single(input, output, preview) {
   head.push(...meta);
   const overflow = Math.max(layerLimit,...request.wells.map(w => w.intervals.length));
   for(let i=layerLimit+1;i<=overflow;i++) head.push(`Абсолютная отметка подошвы слоя ${i}`,`Описание слоя ${i}`);
+  const maxOre = Math.max(1, ...request.wells.map(w => w.ore.length));
+  const oreHead = [];
+  for (let i=1; i<=maxOre; i++) oreHead.push(`Оруднение ${i}, от, м`, `Оруднение ${i}, до, м`,
+    `Оруднение ${i}, диапазон содержания`, `Оруднение ${i}, содержание, %`);
+  head.push(...oreHead, 'Проверка скважины', 'ID скважины на чертеже', 'Источник растра');
+  const unresolved = (request.unresolved_wells ?? []).map(w => ({number:String(w.well_id ?? ''),
+    id:`${w.section_id}:w${w.well_index}`, section_id:w.section_id, unresolved:true, intervals:[], ore:[]}));
+  const wells = [...request.wells, ...unresolved];
   const rows=[];
-  for(const w of request.wells.length ? request.wells : [null]) {
+  for(const w of wells.length ? wells : [null]) {
     const layers=w?.intervals ?? [];
     const pairs = layers.map(i => [i.bottom.elevation_m,byInterval.get(i.id)?.name ?? null]);
-    const row=[w ? wellNumber(w.number) : null, w?.collar.elevation_m ?? null,w?.water_m ?? null];
+    const row=[w ? wellNumber(w.number) : null, w?.collar?.elevation_m ?? null,w?.water_m ?? null];
     for(let i=0;i<layerLimit;i++) row.push(...(pairs[i] ?? [null,null]));
-    const ore=w?.ore?.length === 1 ? w.ore[0] : null;
+    const ore=(w?.ore ?? []).filter(hit => (hit.grade_pct ?? hit.grade_min_pct ?? 0) >= .01)
+      .sort((a,b) => a.from_m-b.from_m)[0];
     const part=parts.get(w?.part_id);
     row.push(ore?.from_m ?? null,ore?.to_m ?? null,photo.id,photo.file,photo.page,photo.object,part?.section_id ?? null,part?.part ?? null,part?.line ?? null,layers.length,pairs.filter(p => p[1]).length,layers.filter(i=>byInterval.get(i.id)?.geometry_review).length,w?.vertical_metres_per_pixel ?? null,scaleMethod(w?.vertical_source),...seconds, ore_seconds, w?.ore?.map(hit=>`${hit.from_m.toFixed(2)}–${hit.to_m.toFixed(2)}`).join(' | ') || null);
     for(let i=layerLimit;i<overflow;i++) row.push(...(pairs[i] ?? [null,null]));
+    for(let i=0;i<maxOre;i++) {
+      const hit = w?.ore[i];
+      row.push(hit?.from_m ?? null, hit?.to_m ?? null, hit ?
+        ((hit.grade_pct ?? hit.grade_min_pct ?? 0) >= .01 ? '≥ 0,01%' : '< 0,01%') : null, hit?.grade_pct ?? null);
+    }
+    const notes = [];
+    if (!w) notes.push('Скважины не обнаружены');
+    if (w?.unresolved) notes.push('Устье обнаружено, панель не установлена');
+    if (w && !w.number) notes.push('Номер требует проверки');
+    if (w && !w.toe && !w.unresolved) notes.push('Забой не подтверждён');
+    if (w && !w.vertical_metres_per_pixel) notes.push('Нет подтверждённого масштаба');
+    if (w?.vertical_source === 'horizons_disagree_with_printed_depth') notes.push('Проверить глубину по OCR');
+    const missing = layers.filter(i => !byInterval.get(i.id)?.code).length;
+    if (missing) notes.push(`Не определена порода в ${missing} интервалах`);
+    const degraded = layers.filter(i => byInterval.get(i.id)?.provider_error).length;
+    if (degraded) notes.push(`Запасной режим после ошибки API в ${degraded} интервалах`);
+    row.push(notes.join('. ') || null, w?.id ?? null, part?.source_id ?? w?.section_id ?? null);
     rows.push(row);
   }
-  const columnWidths = [17,20,24,...Array.from({length:layerLimit},()=>[18,41]).flat(),29,14,...meta.map((_,i)=>i===1?29:i===11?32:19),...Array.from({length:overflow-layerLimit},()=>[18,41]).flat()];
+  const columnWidths = [17,20,24,...Array.from({length:layerLimit},()=>[18,41]).flat(),29,14,...meta.map((_,i)=>i===1?29:i===11?32:19),...Array.from({length:overflow-layerLimit},()=>[18,41]).flat(),...oreHead.map(()=>19),46,28,21];
   if (mode === "single-portable") return writePortableSheet(output, head, rows, columnWidths);
   const wb = Workbook.create();
   const sheet = wb.worksheets.add('Sheet1');

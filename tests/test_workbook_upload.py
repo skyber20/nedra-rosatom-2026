@@ -41,7 +41,7 @@ class WorkbookUploadTests(unittest.TestCase):
     @patch("well_processor.web.live_workbook")
     @patch("well_processor.web.load_config", side_effect=ValueError("test"))
     def test_invalid_input_and_missing_configuration_skip_processing(self, load, live):
-        for params in ({"series": 0}, {"series": 3, "raster": 0}, {"series": 1, "page": -1}):
+        for params in ({"series": 4}, {"series": 3, "raster": 0}, {"series": 1, "page": -1}):
             self.upload(**params).send_response.assert_called_once_with(400)
         load.assert_not_called()
         self.upload(series=2).send_response.assert_called_once_with(503)

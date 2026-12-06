@@ -282,6 +282,32 @@ def load_sources(path, number, context, *, separate=True, pdf_image=None):
         yield Sheet(rgb, info, warnings)
 
 
+def load_saved_pixels(directory, source):
+    """Reopen the same upright frame for measurements in source coordinates."""
+    path = directory / source["source"]
+    if source["method"] == "rendered_pdf_page":
+        import pypdfium2 as pdfium
+        with pdfium.PdfDocument(path) as document:
+            page = document[0]
+            try:
+                w, h = page.get_size()
+                bitmap = page.render(scale=min(300/72, sqrt(65_000_000/(w*h))))
+                try:
+                    return bitmap.to_pil().convert("RGB")
+                finally:
+                    bitmap.close()
+            finally:
+                page.close()
+    with Image.open(path) as original:
+        if source["method"] == "native_image":
+            original.seek(source["page"]-1)
+            oriented = ImageOps.exif_transpose(original)
+        else:
+            oriented = original
+        rgb, _ = rgb_pixels(oriented, original.info.get("icc_profile"))
+        return rgb.copy() if rgb is original else rgb
+
+
 def load_source(path, number, context):
     """Одиночное изображение страницы для вызывающего кода прежней версии."""
     return next(load_sources(path, number, context, separate=False))

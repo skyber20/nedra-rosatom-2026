@@ -144,7 +144,23 @@ def _preview(path, rgb, tracks, wells, step):
     preview.save(path)
 
 
-def _section(section, input_dir, destination, model, settings, tile, stride):
+def _well_region(rgb, part, wells, tile, stride):
+    """Keep the original tile grid and one full tile of context beyond known endpoints."""
+    h, w = rgb.shape[:2]
+    a, b = part["source_bbox_px"][:2]
+    mouths = [well["mouth_px"] for _, well in wells]
+    toes = [(well.get("auto_marks") or {}).get("toe_px") for _, well in wells]
+    xlo, xhi, yhi = 0, w, h
+    ylo = max(0, (int(min(p[1] for p in mouths)-b)-tile)//stride*stride)
+    if all(toes):
+        points = [*mouths, *toes]
+        xlo = max(0, (int(min(p[0] for p in points)-a)-tile)//stride*stride)
+        xhi = min(w, int(np.ceil((max(p[0] for p in points)-a+tile)/stride))*stride+tile)
+        yhi = min(h, int(np.ceil((max(p[1] for p in toes)-b+tile)/stride))*stride+tile)
+    return xlo, ylo, xhi, yhi
+
+
+def _section(section, input_dir, destination, model, settings, tile, stride, *, focused=False):
     path = input_dir / section["image"]
     assigned, unresolved = assign_wells(section)
     scale = section.get("pixel_scale") or {}
@@ -156,26 +172,38 @@ def _section(section, input_dir, destination, model, settings, tile, stride):
             raise ValueError(f"Размер PNG расходится с паспортом {path}")
         for number, (part, wells) in enumerate(zip(section["parts"], assigned), 1):
             rgb = np.asarray(image.crop(part_box(part, image.size)).convert("RGB"))
-            probability = predict(model, "unet", rgb, tile=tile, stride=stride)
-            fragments = trace_fragments(probability, settings)
-            tracks = join_fragments(fragments, settings, rgb)
-            del probability, fragments
+            bounds = [0, 0, rgb.shape[1], rgb.shape[0]]
+            tracks = []
+            if wells or not focused:
+                if focused and wells:
+                    bounds = _well_region(rgb, part, wells, tile, stride)
+                l, t, r, bottom = bounds
+                window = rgb[t:bottom, l:r]
+                probability = predict(model, "unet", window, tile=tile, stride=stride)
+                fragments = trace_fragments(probability, settings)
+                tracks = join_fragments(fragments, settings, window)
+                for track in tracks:
+                    track[:, 0] += l
+                    track[:, 1] += t
+                del probability, fragments
             marks = [dict(mark, y_px=mark["y_px"]-part["source_bbox_px"][1])
                      for group in scale.get("elevation_marks_in_source", []) if group["part"] == number
                      for mark in group["marks"]]
             records = [_well_record(rgb, tracks, ordinal, well, part, marks, settings) for ordinal, well in wells]
             stem = destination.name + f"-part-{number:02d}"
             _save_tracks(destination.parent / (stem+".npz"), tracks)
-            _preview(destination.parent / (stem+".png"), rgb, tracks, records, settings.step)
+            if not focused:
+                _preview(destination.parent / (stem+".png"), rgb, tracks, records, settings.step)
             result["parts"].append({"part": number, "source_bbox_px": part["source_bbox_px"],
                                     "image_origin_px": part["image_origin_px"], "track_count": len(tracks),
-                                    "trace_file": stem+".npz", "preview": stem+".png", "wells": records})
+                                    "trace_file": stem+".npz", "inference_bbox_part_px": bounds,
+                                    "preview": None if focused else stem+".png", "wells": records})
             print(f"{section['id']}, часть {number}: скважин {len(records)}, "
                   f"пересечений {sum(len(w['candidates']) for w in records)}", flush=True)
     return result
 
 
-def trace_extraction(input_dir, output, checkpoint, *, threshold=None, threads=4):
+def trace_extraction(input_dir, output, checkpoint, *, threshold=None, threads=4, focused=False):
     """Publish one contact manifest with coordinates and trace files in a new directory."""
     input_dir, output, checkpoint = map(Path, (input_dir, output, checkpoint))
     if output.exists():
@@ -202,7 +230,7 @@ def trace_extraction(input_dir, output, checkpoint, *, threshold=None, threads=4
         root.mkdir()
         for index, section in enumerate(extraction["sections"], 1):
             result["sections"].append(_section(section, input_dir, root/f"section-{index:02d}",
-                                                model, settings, tile, stride))
+                                                model, settings, tile, stride, focused=focused))
         write_json(root/"contacts.json", result)
         root.rename(output)
     return result

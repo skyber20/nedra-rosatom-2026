@@ -20,13 +20,23 @@ from .records import sha256 as file_hash, write_json
 PROMPT = """На первой картинке эталоны геологических узоров с кодами, на второй строки с фрагментами разреза.
 Для каждой строки сравни форму, комбинацию, ориентацию и плотность печатных чёрных знаков с эталонами. Игнорируй надписи, окраску, каротаж и технические линии. Один составной узор может содержать несколько разных знаков. Если видны только фон или неполный знак и несколько кодов подходят, верни null. Если внутри слоя отчётливо видны две разные литологии, верни null и mixed=true. Для каждого ID верни один код и короткое наблюдение о видимых знаках."""
 
+OVERVIEW_PROMPT = """Первое изображение — легенда с ID. На втором каждая строка — один интервал скважины.
+Фиолетовая А указывает, где ствол входит в слой, Б — где выходит. Определи породу между этими отметками.
+Проследи тот же слой вбок между его границами до целых печатных знаков. Сопоставь их форму, ориентацию и сочетание с легендой.
+Подписи, ствол, каротаж, цветные линии и пометки А/Б не определяют породу. Верни код и кратко назови видимый признак.
+Если по видимым признакам нельзя выбрать один код, верни null. Если внутри интервала явно две породы, верни null и mixed=true."""
+
+LOCAL_MODEL = "OpenCV"
+
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
 
 
-def load_config(path):
+def load_config(path, *, offline=False):
+    if offline:
+        return {"VLM_MODEL": LOCAL_MODEL, "reader": "local"}
     env = {}
     if path:
         for line in Path(path).read_text().splitlines():
@@ -39,6 +49,8 @@ def load_config(path):
     missing = [
         key for key in ("VLM_BASE_URL", "VLM_MODEL", "VLM_API_KEY") if not env.get(key)
     ]
+    if not env and path is None:
+        return {"VLM_MODEL": LOCAL_MODEL, "reader": "local"}
     if missing:
         raise ValueError("Для подключения к VLM задайте " + ", ".join(missing))
     return env
@@ -49,6 +61,8 @@ def id_legend(directory, legend):
     if not resource or entries is None:
         raise ValueError("Для сравнения по ID нужен проверенный коллаж")
     path, digest = resource
+    if legend.get("kind") == "combined-id-atlas":
+        return path.read_bytes(), [e["code"] for e in entries]
     packaged = SERIES_CATALOGS.get((legend["source_sha256"], legend["page"]))
     if not packaged or read_json(packaged)["swatches"]["sha256"] != digest:
         raise ValueError("Неизвестная компоновка коллажа")
@@ -107,6 +121,20 @@ def classify(config, reference, fragments, ids, codes, *, prompt=PROMPT, timeout
                 "image_url": "data:image/png;base64," + b64encode(data).decode(),
             }
         )
+    def parse(value):
+        rows = value["rows"]
+        if sorted(r["id"] for r in rows) != sorted(ids) or any(
+                r["code"] not in [*codes, None] or not isinstance(r["mixed"], bool)
+                or not isinstance(r["seen"], str) for r in rows):
+            raise ValueError("Ответ не покрыл переданные строки или содержит посторонний код")
+        return rows
+
+    rows, audit = responses(config, content, schema, "lithologies", timeout, parse)
+    return {**audit, "rows": rows, "image_hashes": [sha256(img).hexdigest() for img in (reference, fragments)],
+            "prompt_sha256": sha256(prompt.encode()).hexdigest()}
+
+
+def responses(config, content, schema, name, timeout, parse):
     model = config["VLM_MODEL"]
     payload = {
         "model": model,
@@ -116,7 +144,7 @@ def classify(config, reference, fragments, ids, codes, *, prompt=PROMPT, timeout
         "text": {
             "format": {
                 "type": "json_schema",
-                "name": "lithologies",
+                "name": name,
                 "strict": True,
                 "schema": schema,
             }
@@ -154,18 +182,9 @@ def classify(config, reference, fragments, ids, codes, *, prompt=PROMPT, timeout
                 for c in msg.get("content", [])
                 if c["type"] == "output_text"
             ]
-            rows = json.loads("".join(chunks))["rows"]
-            if sorted(r["id"] for r in rows) != sorted(ids) or any(
-                r["code"] not in [*codes, None]
-                or not isinstance(r["mixed"], bool)
-                or not isinstance(r["seen"], str)
-                for r in rows
-            ):
-                raise ValueError(
-                    "Ответ не покрыл переданные строки или содержит посторонний код"
-                )
+            result = parse(json.loads("".join(chunks)))
             break
-        except (HTTPError, URLError, TimeoutError, ValueError, KeyError) as error:
+        except (HTTPError, URLError, TimeoutError, ValueError, KeyError, TypeError) as error:
             status = getattr(error, "code", None)
             attempts.append({"error": type(error).__name__, "status": status})
             if attempt == 2 or (
@@ -173,16 +192,13 @@ def classify(config, reference, fragments, ids, codes, *, prompt=PROMPT, timeout
             ):
                 raise
             time.sleep(0.5 * (2**attempt))
-    return {
-        "rows": rows,
+    return result, {
         "seconds": time.perf_counter() - start,
         "model": response["model"],
         "usage": response["usage"],
         "response_id": response["id"],
         "attempt_errors": attempts,
         "reasoning_effort": "none",
-        "image_hashes": [sha256(img).hexdigest() for img in (reference, fragments)],
-        "prompt_sha256": sha256(prompt.encode()).hexdigest(),
     }
 
 
@@ -263,7 +279,7 @@ def label_request(directory, output, config, *, workers=3, timeout=90, audit=Non
         path = directory / primary["image"]
         if file_hash(path) != primary["sha256"]:
             raise ValueError("Изменились фрагменты")
-        ans = ask("primary", list(keys), path.read_bytes(), PROMPT)
+        ans = ask("primary", list(keys), path.read_bytes(), OVERVIEW_PROMPT if batch.get("overview") else PROMPT)
         if "adaptive" in batch:
             blank = {
                 i["id"]
