@@ -13,5 +13,6 @@
     "reasoning_effort": "none"
   },
   "threads": 4,
+  "device": "auto",
   "max_jobs": 3
 }

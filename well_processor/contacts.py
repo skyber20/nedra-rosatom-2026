@@ -262,7 +262,11 @@ def trace_extraction(input_dir, output, checkpoint=None, *, threshold=None, thre
     manifest = input_dir / "manifest.json"
     extraction = read_json(manifest)
     if device == "auto":
-        device = "cuda" if torch.cuda.is_available() else "cpu"
+        device = "cpu"
+        if torch.cuda.is_available():
+            device = "cuda"
+        elif torch.backends.mps.is_available():
+            device = "mps"
     if device not in {"cpu", "cuda", "mps"} or (device == "cuda" and not torch.cuda.is_available()) or (
             device == "mps" and not torch.backends.mps.is_available()):
         raise ValueError(f"Недоступное устройство для детектора: {device}")
