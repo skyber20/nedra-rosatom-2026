@@ -9,7 +9,7 @@ from unittest.mock import patch
 import numpy as np
 from PIL import Image, ImageDraw
 
-from well_processor.develop import _part_scale, _prepare_legend, _scale_from_collars, _well_geometry
+from well_processor.develop import _part_scale, _prepare_legend, _scale_from_collars, _scale_from_printed_depths, _well_geometry
 from well_processor.legend_vlm import label, validate_result
 from well_processor.recognition import Word
 from well_processor.records import read_json, sha256, write_json
@@ -142,6 +142,27 @@ class DevelopTest(unittest.TestCase):
         }
         self.assertEqual(_part_scale(section, 1)["horizontal"], .127)
         self.assertIsNone(_part_scale(section, 1)["vertical"])
+
+    def test_part_scale_requires_three_independent_agreeing_depths(self):
+        wells = [{"mouth_px": [x, 200]} for x in (100, 200, 300, 400)]
+        traces = [{"well_index": i} for i in range(1, 5)]
+        observations = {
+            1: {"toe_px": [100, 400], "printed_depth_m": 25.4},
+            2: {"toe_px": [200, 500], "printed_depth_m": 38.1},
+            3: {"toe_px": [300, 600], "printed_depth_m": 50.8},
+            4: {"toe_px": [400, 460], "printed_depth_m": 62.9, "method": "shaft_end_and_printed_depth"},
+        }
+        scale = {"vertical": None, "vertical_source": None, "warnings": ["vertical_pixel_scale_unknown"]}
+        _scale_from_printed_depths(scale, traces[:2], wells, observations)
+        self.assertIsNone(scale["vertical"])
+        _scale_from_printed_depths(scale, traces, wells, observations)
+        self.assertAlmostEqual(scale["vertical"], .127)
+        self.assertEqual(scale["vertical_source"], "printed_depths_in_part")
+        self.assertEqual(scale["warnings"], [])
+        observations[2]["printed_depth_m"] = 48.1
+        scale["vertical"] = None
+        _scale_from_printed_depths(scale, traces, wells, observations)
+        self.assertIsNone(scale["vertical"])
 
     def test_part_does_not_inherit_other_part_elevation_origin(self):
         section = {

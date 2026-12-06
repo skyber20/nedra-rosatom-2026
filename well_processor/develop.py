@@ -8,6 +8,7 @@ from math import ceil, isfinite
 import os
 from pathlib import Path
 import shutil
+from statistics import median
 import subprocess
 import tempfile
 
@@ -260,6 +261,28 @@ def _scale_from_collars(scale, traces, wells, observations):
             scale["warnings"] = [flag for flag in scale["warnings"] if flag != "vertical_pixel_scale_unknown"]
 
 
+def _scale_from_printed_depths(scale, traces, wells, observations):
+    """Recover a common scale within one panel from independent measured shafts."""
+    if scale["vertical"] is not None:
+        return
+    ratios = []
+    for trace in traces:
+        ordinal = trace["well_index"]
+        evidence = observations[ordinal]
+        depth, toe = evidence.get("printed_depth_m"), evidence.get("toe_px")
+        if toe is None or depth is None or evidence.get("method") == "shaft_end_and_printed_depth":
+            continue
+        span = toe[1] - wells[ordinal-1]["mouth_px"][1]
+        if span >= 64 and isfinite(depth) and depth > 0:
+            ratios.append(depth / span)
+    if len(ratios) < 3:
+        return
+    rate = median(ratios)
+    if all(abs(value / rate - 1) <= .015 for value in ratios):
+        scale.update(vertical=rate, vertical_source="printed_depths_in_part")
+        scale["warnings"] = [flag for flag in scale["warnings"] if flag != "vertical_pixel_scale_unknown"]
+
+
 def _interval_strips(strip, left, top, intervals, root, name, font):
     """One wide, labelled row per interval; keep the original aspect ratio in tall overviews."""
     from PIL import Image, ImageDraw
@@ -483,6 +506,7 @@ def _prepare_wells(meta, found, checked, request, used, extraction, traces, root
                 descriptor["confirmed_plan"] = confirmed_plan_y(local, geometry, section["wells"], ocr)
                 observations = _scan_well_marks(local, descriptor, part["wells"], section["wells"], checked, ocr)
                 _scale_from_collars(descriptor["scale"], part["wells"], section["wells"], observations)
+                _scale_from_printed_depths(descriptor["scale"], part["wells"], section["wells"], observations)
                 from .interval_crops import load_tracks
                 tracks = load_tracks(traces, part) if part.get("trace_file") else []
                 axes = [(f"{descriptor['id']}:w{tr['well_index']:03}", tr["axis_in_part_px"]) for tr in part["wells"]]

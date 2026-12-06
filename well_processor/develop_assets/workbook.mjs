@@ -116,6 +116,7 @@ function scaleMethod(value) {
     part_horizon_and_collars: "Высотная линия и отметки устьев своей части",
     elevation_marks: "Высотные линии",
     printed_collar_references: "Печатные высоты и линии той же части",
+    printed_depths_in_part: "Согласованные глубины скважин этой части",
     pdf_size_and_printed_scale: "Размер PDF и печатный масштаб",
     image_density_and_printed_scale: "Плотность растра и печатный масштаб",
     printed_depth_and_reviewed_toe: "Печатная глубина и проверенный забой",
