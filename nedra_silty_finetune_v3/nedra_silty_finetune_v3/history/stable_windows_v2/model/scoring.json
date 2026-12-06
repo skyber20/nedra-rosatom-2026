@@ -1,0 +1,6 @@
+{
+  "head_weight": 0.5,
+  "reference_temperature": 0.04,
+  "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+  "selection": "Previous mixing retained unchanged. Reference bank rebuilt from corrected train masks; no new calibration or accuracy estimate."
+}

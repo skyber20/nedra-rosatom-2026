@@ -1,0 +1,82 @@
+{
+  "weather_17363": {
+    "class_id": "weathered_basement",
+    "split": "train",
+    "windows": 96
+  },
+  "weather_18118": {
+    "class_id": "weathered_basement",
+    "split": "val",
+    "windows": 51
+  },
+  "tuff_18108": {
+    "class_id": "tuff_coarse",
+    "split": "train",
+    "windows": 9
+  },
+  "tuff_18118": {
+    "class_id": "tuff_coarse",
+    "split": "val",
+    "windows": 42
+  },
+  "granite_18108": {
+    "class_id": "granite_leucocratic",
+    "split": "train",
+    "windows": 66
+  },
+  "granite_17363": {
+    "class_id": "granite_leucocratic",
+    "split": "train",
+    "windows": 96
+  },
+  "weather_18108": {
+    "class_id": "weathered_basement",
+    "split": "train",
+    "windows": 67
+  },
+  "tuff_18108_upper": {
+    "class_id": "tuff_coarse",
+    "split": "train",
+    "windows": 27
+  },
+  "basalt_17363": {
+    "class_id": "basalt_dense",
+    "split": "train",
+    "windows": 96
+  },
+  "clay_folder3": {
+    "class_id": "clay",
+    "split": "train",
+    "windows": 96
+  },
+  "granite_17435": {
+    "class_id": "granite_leucocratic",
+    "split": "test",
+    "windows": 69
+  },
+  "weather_17435": {
+    "class_id": "weathered_basement",
+    "split": "test",
+    "windows": 61
+  },
+  "original_weather_demo": {
+    "class_id": "weathered_basement",
+    "split": "regression",
+    "windows": 2
+  },
+  "silt_17435": {
+    "class_id": "silt",
+    "split": "test",
+    "windows": 96
+  },
+  "original_clay_demo": {
+    "class_id": "clay",
+    "split": "regression",
+    "windows": 3
+  },
+  "original_meta_demo": {
+    "class_id": "metamorph_sandstone",
+    "split": "regression",
+    "windows": 12
+  }
+}

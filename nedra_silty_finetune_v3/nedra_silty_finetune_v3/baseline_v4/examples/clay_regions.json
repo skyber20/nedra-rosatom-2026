@@ -1,0 +1,13 @@
+[
+  {
+    "region": "clay",
+    "bbox": [
+      270,
+      63,
+      366,
+      111
+    ],
+    "layer_mask": "clay_mask.png",
+    "mask_source": "manual_demo_contour"
+  }
+]

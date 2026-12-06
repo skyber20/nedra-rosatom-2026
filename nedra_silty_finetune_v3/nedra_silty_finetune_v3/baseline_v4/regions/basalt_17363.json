@@ -1,0 +1,12 @@
+[
+  {
+    "region": "basalt_17363",
+    "bbox": [
+      432,
+      144,
+      480,
+      154
+    ],
+    "layer_mask": "basalt_17363_mask.png"
+  }
+]

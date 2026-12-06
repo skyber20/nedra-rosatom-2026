@@ -1,0 +1,421 @@
+{
+  "region": "D049_18118_p018",
+  "target": "Пески алевритистые, слабосвязанные",
+  "target_class": "rock_c111f43faa",
+  "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+  "bank_sha256": "b878dd967db0b7bb8a67ecf5f021513d4c023f5b19921449e31b600a1b50452c",
+  "implementation_sha256": "c8798e901a039de6ca66a602a48809baf8c2b91dcf12a3d4e82c344018ff5263",
+  "excluded_components": [
+    {
+      "label": 1,
+      "bbox": [
+        153,
+        0,
+        260,
+        36
+      ],
+      "area": 3852,
+      "kind": "caption_exclusion"
+    },
+    {
+      "label": 2,
+      "bbox": [
+        0,
+        46,
+        736,
+        58
+      ],
+      "area": 8832,
+      "kind": "lower_contact_exclusion"
+    }
+  ],
+  "records": [
+    {
+      "case": "original_support",
+      "predicted": "rock_c111f43faa",
+      "name": "Пески алевритистые, слабосвязанные",
+      "correct": true,
+      "score": 0.4192698895931244,
+      "window_count": 10,
+      "boxes": [
+        [
+          0,
+          0,
+          192,
+          58
+        ],
+        [
+          64,
+          0,
+          256,
+          58
+        ],
+        [
+          128,
+          0,
+          320,
+          58
+        ],
+        [
+          192,
+          0,
+          384,
+          58
+        ],
+        [
+          256,
+          0,
+          448,
+          58
+        ],
+        [
+          320,
+          0,
+          512,
+          58
+        ],
+        [
+          384,
+          0,
+          576,
+          58
+        ],
+        [
+          448,
+          0,
+          640,
+          58
+        ],
+        [
+          512,
+          0,
+          704,
+          58
+        ],
+        [
+          544,
+          0,
+          736,
+          58
+        ]
+      ],
+      "top3": [
+        {
+          "class_id": "rock_c111f43faa",
+          "name": "Пески алевритистые, слабосвязанные",
+          "legend_id": "F18118_10",
+          "entry_id": "F18118_10",
+          "score": 0.4192698895931244,
+          "training_support": "legend_only"
+        },
+        {
+          "class_id": "rock_bdf29c3c99",
+          "name": "Галечно-песчаные отложения, слабосвязанные",
+          "legend_id": "F18118_16",
+          "entry_id": "F18118_16",
+          "score": 0.09455771744251251,
+          "training_support": "real_regions"
+        },
+        {
+          "class_id": "silt",
+          "name": "Алевриты",
+          "legend_id": "F18118_06",
+          "entry_id": "F18118_06",
+          "score": 0.08626801520586014,
+          "training_support": "v4"
+        }
+      ]
+    },
+    {
+      "case": "only_caption_exclusion",
+      "predicted": "rock_c111f43faa",
+      "name": "Пески алевритистые, слабосвязанные",
+      "correct": true,
+      "score": 0.5032253265380859,
+      "window_count": 10,
+      "boxes": [
+        [
+          0,
+          0,
+          192,
+          58
+        ],
+        [
+          64,
+          0,
+          256,
+          58
+        ],
+        [
+          128,
+          0,
+          320,
+          58
+        ],
+        [
+          192,
+          0,
+          384,
+          58
+        ],
+        [
+          256,
+          0,
+          448,
+          58
+        ],
+        [
+          320,
+          0,
+          512,
+          58
+        ],
+        [
+          384,
+          0,
+          576,
+          58
+        ],
+        [
+          448,
+          0,
+          640,
+          58
+        ],
+        [
+          512,
+          0,
+          704,
+          58
+        ],
+        [
+          544,
+          0,
+          736,
+          58
+        ]
+      ],
+      "top3": [
+        {
+          "class_id": "rock_c111f43faa",
+          "name": "Пески алевритистые, слабосвязанные",
+          "legend_id": "F18118_10",
+          "entry_id": "F18118_10",
+          "score": 0.5032253265380859,
+          "training_support": "legend_only"
+        },
+        {
+          "class_id": "rock_bdf29c3c99",
+          "name": "Галечно-песчаные отложения, слабосвязанные",
+          "legend_id": "F18118_16",
+          "entry_id": "F18118_16",
+          "score": 0.1386595368385315,
+          "training_support": "real_regions"
+        },
+        {
+          "class_id": "silt",
+          "name": "Алевриты",
+          "legend_id": "F18118_06",
+          "entry_id": "F18118_06",
+          "score": 0.08865424990653992,
+          "training_support": "v4"
+        }
+      ]
+    },
+    {
+      "case": "only_lower_contact_exclusion",
+      "predicted": "rock_15886115c1",
+      "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+      "correct": false,
+      "score": 0.2581286132335663,
+      "window_count": 10,
+      "boxes": [
+        [
+          0,
+          0,
+          192,
+          58
+        ],
+        [
+          64,
+          0,
+          256,
+          58
+        ],
+        [
+          128,
+          0,
+          320,
+          58
+        ],
+        [
+          192,
+          0,
+          384,
+          58
+        ],
+        [
+          256,
+          0,
+          448,
+          58
+        ],
+        [
+          320,
+          0,
+          512,
+          58
+        ],
+        [
+          384,
+          0,
+          576,
+          58
+        ],
+        [
+          448,
+          0,
+          640,
+          58
+        ],
+        [
+          512,
+          0,
+          704,
+          58
+        ],
+        [
+          544,
+          0,
+          736,
+          58
+        ]
+      ],
+      "top3": [
+        {
+          "class_id": "rock_15886115c1",
+          "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+          "legend_id": "F18118_11",
+          "entry_id": "F18118_11",
+          "score": 0.2581286132335663,
+          "training_support": "real_regions"
+        },
+        {
+          "class_id": "sand_varigrained",
+          "name": "Пески разнозернистые, слабосвязанные",
+          "legend_id": "F18118_08",
+          "entry_id": "F18118_08",
+          "score": 0.20937612652778625,
+          "training_support": "v4"
+        },
+        {
+          "class_id": "rock_bdf29c3c99",
+          "name": "Галечно-песчаные отложения, слабосвязанные",
+          "legend_id": "F18118_16",
+          "entry_id": "F18118_16",
+          "score": 0.18432381749153137,
+          "training_support": "real_regions"
+        }
+      ]
+    },
+    {
+      "case": "audited_support",
+      "predicted": "rock_15886115c1",
+      "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+      "correct": false,
+      "score": 0.3745788037776947,
+      "window_count": 10,
+      "boxes": [
+        [
+          0,
+          0,
+          192,
+          58
+        ],
+        [
+          64,
+          0,
+          256,
+          58
+        ],
+        [
+          128,
+          0,
+          320,
+          58
+        ],
+        [
+          192,
+          0,
+          384,
+          58
+        ],
+        [
+          256,
+          0,
+          448,
+          58
+        ],
+        [
+          320,
+          0,
+          512,
+          58
+        ],
+        [
+          384,
+          0,
+          576,
+          58
+        ],
+        [
+          448,
+          0,
+          640,
+          58
+        ],
+        [
+          512,
+          0,
+          704,
+          58
+        ],
+        [
+          544,
+          0,
+          736,
+          58
+        ]
+      ],
+      "top3": [
+        {
+          "class_id": "rock_15886115c1",
+          "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+          "legend_id": "F18118_11",
+          "entry_id": "F18118_11",
+          "score": 0.3745788037776947,
+          "training_support": "real_regions"
+        },
+        {
+          "class_id": "sand_varigrained",
+          "name": "Пески разнозернистые, слабосвязанные",
+          "legend_id": "F18118_08",
+          "entry_id": "F18118_08",
+          "score": 0.2971445918083191,
+          "training_support": "v4"
+        },
+        {
+          "class_id": "rock_bdf29c3c99",
+          "name": "Галечно-песчаные отложения, слабосвязанные",
+          "legend_id": "F18118_16",
+          "entry_id": "F18118_16",
+          "score": 0.21461991965770721,
+          "training_support": "real_regions"
+        }
+      ]
+    }
+  ],
+  "post_selection_exploratory_only": true,
+  "not_used_for_parameter_selection": true,
+  "masks_on_disk_unchanged": true
+}

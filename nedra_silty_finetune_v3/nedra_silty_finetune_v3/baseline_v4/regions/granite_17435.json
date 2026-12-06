@@ -1,0 +1,12 @@
+[
+  {
+    "region": "granite_17435",
+    "bbox": [
+      480,
+      96,
+      528,
+      106
+    ],
+    "layer_mask": "granite_17435_mask.png"
+  }
+]

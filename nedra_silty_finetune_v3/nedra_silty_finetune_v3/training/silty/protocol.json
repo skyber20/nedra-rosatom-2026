@@ -1,0 +1,54 @@
+{
+  "seed": 6113,
+  "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+  "label_lock_sha256": "45c286d85f375d137396b90f8687eb78ec8cefa8aef72c11f5e2368db54d4cf3",
+  "manifest_sha256": "9e880dd5d98467b4db96ff5f999f7c31aaddc01a635c61cba9f69d42b2252ec0",
+  "target_class": "rock_c111f43faa",
+  "steps": 80,
+  "batch": 256,
+  "validation_interval": 5,
+  "arms": [
+    {
+      "name": "target_row",
+      "lr": 0.006,
+      "trainable": "one 1280-dimensional row and bias"
+    },
+    {
+      "name": "full_head",
+      "lr": 0.001,
+      "trainable": "82-way linear head only"
+    }
+  ],
+  "encoder_frozen": true,
+  "origin_sampling": {
+    "new_real": 0.25,
+    "old_real": 0.3,
+    "prototype": 0.25,
+    "old8": 0.2
+  },
+  "loss": "Per-source/geometry masked CE + .75 * temperature-2 KL on replay inputs; new real target inputs have no teacher penalty. Add the 230 original source symbols to supervised replay.",
+  "weight_decay": 0,
+  "selection": "Require all original nine validation regions correct AND no regression on any source symbol initially correct (training-related preservation constraint). Maximize joint VAL macro class accuracy, then new-class VAL correct count, then joint mean log true-class score. Includes original and expanded-bank epoch 0; ties earlier. No test/legacy predictions.",
+  "validation_ids": [
+    "R014_18108_p007",
+    "R020_17905_p003",
+    "R021_17905_p003",
+    "R023_17905_p003",
+    "R049_17435_p003",
+    "R050_17435_p012",
+    "D040_18108_p010",
+    "D043_17905_p015",
+    "D044_17905_p015",
+    "SILT_V30",
+    "SILT_V35"
+  ],
+  "train_parent_group_count": 42,
+  "new_train_parent_groups": 4,
+  "new_train_native_regions": 41,
+  "new_train_augmentation": "Two additional label-preserving views per clean new native window: 0.75/0.9 scale on white canvas, contrast .95/1.05. No flips, no orientation change.",
+  "scoring": {
+    "head_weight": 0.5,
+    "reference_temperature": 0.04
+  },
+  "control_warning": "Old test images have already been inspected in earlier turns. Phase1 failed to improve that repeated check; phase2 adds another real source style and source-symbol preservation. Later checks remain development diagnostics, not a fresh benchmark. Original early encoder training provenance is incomplete."
+}

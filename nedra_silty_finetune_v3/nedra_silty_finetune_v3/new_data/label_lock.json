@@ -1,0 +1,42 @@
+{
+  "annotations_sha256": "8c61a9e50c107e58c8d516c0e3e1a6237264e7115b4095721be405bd2a20332d",
+  "parents_sha256": "353460188049d6e10c55e31dc0256dbe21f5f2d7ef69648814afc8d168a883d6",
+  "split_counts": {
+    "train": 41,
+    "val": 2
+  },
+  "train_sources": [
+    [
+      "18108",
+      4
+    ],
+    [
+      "2",
+      11
+    ],
+    [
+      "2",
+      39
+    ],
+    [
+      "2",
+      40
+    ]
+  ],
+  "validation_sources": [
+    [
+      "2",
+      30
+    ],
+    [
+      "2",
+      35
+    ]
+  ],
+  "new_train_parent_groups": 4,
+  "validation_parent_groups": 2,
+  "reserved_pdf18118_not_used": true,
+  "no_old_control_crop_reused": true,
+  "windows_are_correlated_not_independent_examples": true,
+  "labels_locked_without_model_predictions": true
+}

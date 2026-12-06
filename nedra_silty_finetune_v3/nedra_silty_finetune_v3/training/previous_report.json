@@ -1,0 +1,455 @@
+{
+  "seed": 53,
+  "steps": 300,
+  "selected_step": 300,
+  "classes": 82,
+  "backbone_frozen": true,
+  "base_weights_sha256": "be02902d57be4fcf71af2e8fdd21d68fd1789eafc5d8742d2f2e256de83beed1",
+  "weights_sha256": "38fbff35daefd8b321fa875d3b6e014c1d666a9b951a5121c637aa19bff3f931",
+  "previous_weights_sha256": "95bb8d39c9786ded431d445d3772dcd7d7a505f9cebbc0336d81c5affa066fc0",
+  "real_train_windows": 400,
+  "real_train_regions": 16,
+  "real_train_classes": 10,
+  "validation": {
+    "correct": 6,
+    "total": 6,
+    "mean_log_target_score": -0.59119517220768,
+    "records": [
+      {
+        "region": "R014_18108_p007",
+        "target": "rock_bdf29c3c99",
+        "prediction": "rock_bdf29c3c99",
+        "correct": true,
+        "target_score": 0.4597245156764984
+      },
+      {
+        "region": "R020_17905_p003",
+        "target": "rock_c38e739c87",
+        "prediction": "rock_c38e739c87",
+        "correct": true,
+        "target_score": 0.3547138273715973
+      },
+      {
+        "region": "R021_17905_p003",
+        "target": "rock_868d7e974c",
+        "prediction": "rock_868d7e974c",
+        "correct": true,
+        "target_score": 0.5970751643180847
+      },
+      {
+        "region": "R023_17905_p003",
+        "target": "rock_f1453e6b20",
+        "prediction": "rock_f1453e6b20",
+        "correct": true,
+        "target_score": 0.3584139943122864
+      },
+      {
+        "region": "R049_17435_p003",
+        "target": "silt",
+        "prediction": "silt",
+        "correct": true,
+        "target_score": 0.8881911039352417
+      },
+      {
+        "region": "R050_17435_p012",
+        "target": "silt",
+        "prediction": "silt",
+        "correct": true,
+        "target_score": 0.9293665289878845
+      }
+    ]
+  },
+  "history": [
+    {
+      "step": 0,
+      "validation": {
+        "correct": 4,
+        "total": 6,
+        "mean_log_target_score": -0.866720072970418,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "target": "rock_bdf29c3c99",
+            "prediction": "sand_varigrained",
+            "correct": false,
+            "target_score": 0.16063342988491058
+          },
+          {
+            "region": "R020_17905_p003",
+            "target": "rock_c38e739c87",
+            "prediction": "rock_02796aaa84",
+            "correct": false,
+            "target_score": 0.1606018841266632
+          },
+          {
+            "region": "R021_17905_p003",
+            "target": "rock_868d7e974c",
+            "prediction": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.5686068534851074
+          },
+          {
+            "region": "R023_17905_p003",
+            "target": "rock_f1453e6b20",
+            "prediction": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.45541709661483765
+          },
+          {
+            "region": "R049_17435_p003",
+            "target": "silt",
+            "prediction": "silt",
+            "correct": true,
+            "target_score": 0.8882653117179871
+          },
+          {
+            "region": "R050_17435_p012",
+            "target": "silt",
+            "prediction": "silt",
+            "correct": true,
+            "target_score": 0.9293490052223206
+          }
+        ]
+      }
+    },
+    {
+      "step": 50,
+      "validation": {
+        "correct": 6,
+        "total": 6,
+        "mean_log_target_score": -0.7000158479017293,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "target": "rock_bdf29c3c99",
+            "prediction": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.257589727640152
+          },
+          {
+            "region": "R020_17905_p003",
+            "target": "rock_c38e739c87",
+            "prediction": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.31215429306030273
+          },
+          {
+            "region": "R021_17905_p003",
+            "target": "rock_868d7e974c",
+            "prediction": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.5987129807472229
+          },
+          {
+            "region": "R023_17905_p003",
+            "target": "rock_f1453e6b20",
+            "prediction": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.37722450494766235
+          },
+          {
+            "region": "R049_17435_p003",
+            "target": "silt",
+            "prediction": "silt",
+            "correct": true,
+            "target_score": 0.8884302377700806
+          },
+          {
+            "region": "R050_17435_p012",
+            "target": "silt",
+            "prediction": "silt",
+            "correct": true,
+            "target_score": 0.929356038570404
+          }
+        ]
+      }
+    },
+    {
+      "step": 100,
+      "validation": {
+        "correct": 6,
+        "total": 6,
+        "mean_log_target_score": -0.6412057267284418,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "target": "rock_bdf29c3c99",
+            "prediction": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.34224462509155273
+          },
+          {
+            "region": "R020_17905_p003",
+            "target": "rock_c38e739c87",
+            "prediction": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3496379852294922
+          },
+          {
+            "region": "R021_17905_p003",
+            "target": "rock_868d7e974c",
+            "prediction": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.599901556968689
+          },
+          {
+            "region": "R023_17905_p003",
+            "target": "rock_f1453e6b20",
+            "prediction": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.3600844442844391
+          },
+          {
+            "region": "R049_17435_p003",
+            "target": "silt",
+            "prediction": "silt",
+            "correct": true,
+            "target_score": 0.888282060623169
+          },
+          {
+            "region": "R050_17435_p012",
+            "target": "silt",
+            "prediction": "silt",
+            "correct": true,
+            "target_score": 0.9293447732925415
+          }
+        ]
+      }
+    },
+    {
+      "step": 150,
+      "validation": {
+        "correct": 6,
+        "total": 6,
+        "mean_log_target_score": -0.6123317095133367,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "target": "rock_bdf29c3c99",
+            "prediction": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.40138912200927734
+          },
+          {
+            "region": "R020_17905_p003",
+            "target": "rock_c38e739c87",
+            "prediction": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.35836735367774963
+          },
+          {
+            "region": "R021_17905_p003",
+            "target": "rock_868d7e974c",
+            "prediction": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.5986253619194031
+          },
+          {
+            "region": "R023_17905_p003",
+            "target": "rock_f1453e6b20",
+            "prediction": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.3569777309894562
+          },
+          {
+            "region": "R049_17435_p003",
+            "target": "silt",
+            "prediction": "silt",
+            "correct": true,
+            "target_score": 0.8882538676261902
+          },
+          {
+            "region": "R050_17435_p012",
+            "target": "silt",
+            "prediction": "silt",
+            "correct": true,
+            "target_score": 0.9293491840362549
+          }
+        ]
+      }
+    },
+    {
+      "step": 200,
+      "validation": {
+        "correct": 6,
+        "total": 6,
+        "mean_log_target_score": -0.5995579586505663,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "target": "rock_bdf29c3c99",
+            "prediction": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.43437305092811584
+          },
+          {
+            "region": "R020_17905_p003",
+            "target": "rock_c38e739c87",
+            "prediction": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3577534854412079
+          },
+          {
+            "region": "R021_17905_p003",
+            "target": "rock_868d7e974c",
+            "prediction": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.5976402163505554
+          },
+          {
+            "region": "R023_17905_p003",
+            "target": "rock_f1453e6b20",
+            "prediction": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.3573566675186157
+          },
+          {
+            "region": "R049_17435_p003",
+            "target": "silt",
+            "prediction": "silt",
+            "correct": true,
+            "target_score": 0.8882254958152771
+          },
+          {
+            "region": "R050_17435_p012",
+            "target": "silt",
+            "prediction": "silt",
+            "correct": true,
+            "target_score": 0.9293515682220459
+          }
+        ]
+      }
+    },
+    {
+      "step": 250,
+      "validation": {
+        "correct": 6,
+        "total": 6,
+        "mean_log_target_score": -0.5939417991619035,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "target": "rock_bdf29c3c99",
+            "prediction": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.4514033794403076
+          },
+          {
+            "region": "R020_17905_p003",
+            "target": "rock_c38e739c87",
+            "prediction": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.35598281025886536
+          },
+          {
+            "region": "R021_17905_p003",
+            "target": "rock_868d7e974c",
+            "prediction": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.5971826910972595
+          },
+          {
+            "region": "R023_17905_p003",
+            "target": "rock_f1453e6b20",
+            "prediction": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.3577069044113159
+          },
+          {
+            "region": "R049_17435_p003",
+            "target": "silt",
+            "prediction": "silt",
+            "correct": true,
+            "target_score": 0.8882074952125549
+          },
+          {
+            "region": "R050_17435_p012",
+            "target": "silt",
+            "prediction": "silt",
+            "correct": true,
+            "target_score": 0.9293586015701294
+          }
+        ]
+      }
+    },
+    {
+      "step": 300,
+      "validation": {
+        "correct": 6,
+        "total": 6,
+        "mean_log_target_score": -0.59119517220768,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "target": "rock_bdf29c3c99",
+            "prediction": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.4597245156764984
+          },
+          {
+            "region": "R020_17905_p003",
+            "target": "rock_c38e739c87",
+            "prediction": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3547138273715973
+          },
+          {
+            "region": "R021_17905_p003",
+            "target": "rock_868d7e974c",
+            "prediction": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.5970751643180847
+          },
+          {
+            "region": "R023_17905_p003",
+            "target": "rock_f1453e6b20",
+            "prediction": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.3584139943122864
+          },
+          {
+            "region": "R049_17435_p003",
+            "target": "silt",
+            "prediction": "silt",
+            "correct": true,
+            "target_score": 0.8881911039352417
+          },
+          {
+            "region": "R050_17435_p012",
+            "target": "silt",
+            "prediction": "silt",
+            "correct": true,
+            "target_score": 0.9293665289878845
+          }
+        ]
+      }
+    }
+  ],
+  "original_reference_count": 7360,
+  "reserved_real_test_pdf": "18118",
+  "real_train_region_ids": [
+    "R001_18108_p003",
+    "R002_18108_p003",
+    "R004_18108_p003",
+    "R007_18108_p013",
+    "R010_18108_p021",
+    "R011_18108_p031",
+    "R013_18108_p031",
+    "R015_17363_p001",
+    "R016_17363_p001",
+    "R017_17363_p009",
+    "R019_17363_p013",
+    "R024_17905_p007",
+    "R025_17905_p007",
+    "R026_17905_p009",
+    "R027_17905_p009",
+    "R028_17905_p009"
+  ],
+  "warnings": [
+    "No real test regions used in training, reference support, or checkpoint selection.",
+    "All supplied legend references, including PDF18118, remain allowed.",
+    "Historical v4 backbone/old-bank training sources are incompletely known.",
+    "Real labels are provisional assistant visual matches.",
+    "Some validation pages share source PDFs with different training pages."
+  ]
+}

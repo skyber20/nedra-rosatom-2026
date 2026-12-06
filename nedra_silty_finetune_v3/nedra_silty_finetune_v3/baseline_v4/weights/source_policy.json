@@ -1,0 +1,29 @@
+{
+  "version": "2.0",
+  "image_size": 256,
+  "patch_size": [
+    192,
+    96
+  ],
+  "weights": "weights/lithology.pt",
+  "weights_sha256": "cee216383aa1b4c88cbb3a57f54d4aac659adb61e4c21c44f26fff4929b678dc",
+  "reference_bank": "texture_references.npz",
+  "reference_bank_sha256": "ec87e9b2875b090a38de65522ed2409d7df3bf0bc48c4404298cf1a0c1e1b946",
+  "neighbors": 5,
+  "min_score": 0.7,
+  "min_margin": 0.2,
+  "min_window_agreement": 0.75,
+  "min_reference_support": 0.75,
+  "min_reference_in_range": 0.75,
+  "min_nonoverlapping_patches": 2,
+  "class_distance_limits": {
+    "basalt_dense": 0.048262663185596466,
+    "clay": 0.4420621693134308,
+    "metamorph_sandstone": 0.09643350541591644,
+    "sand_varigrained": 0.6079580783843994,
+    "silt": 0.10681857168674469,
+    "weathered_basement": 0.24842263758182526
+  },
+  "calibration": "Train references; true-class val 95th distance percentile + 0.02. Other thresholds are fixed engineering defaults.",
+  "validation_warning": "Val patches are correlated within six regions and were used in previous training. No statistical coverage or OOD guarantee."
+}

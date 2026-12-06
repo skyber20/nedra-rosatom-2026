@@ -1,0 +1,12 @@
+[
+  {
+    "region": "weather_17435",
+    "bbox": [
+      816,
+      80,
+      864,
+      90
+    ],
+    "layer_mask": "weather_17435_mask.png"
+  }
+]

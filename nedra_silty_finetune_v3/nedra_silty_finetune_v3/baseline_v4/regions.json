@@ -1,0 +1,345 @@
+[
+  {
+    "id": "weather_17363",
+    "class_id": "weathered_basement",
+    "legend_id": "F17363_26",
+    "split": "train",
+    "group": "17363",
+    "source_page": "17363_p009",
+    "source_image": "nedra_yolo_expanded/pages/17363_p009.png",
+    "source_image_sha256": "61b24ca310d2ca14aedc1c16864a965c2ab4dd1d10417f2bf0c6b60271894a2d",
+    "source_bbox": [
+      1700,
+      1860,
+      2900,
+      2160
+    ],
+    "image": "regions/weather_17363.png",
+    "mask": "regions/weather_17363_mask.png",
+    "bbox": [
+      968,
+      100,
+      1016,
+      110
+    ],
+    "status": "manual_visual_provisional",
+    "mask_scope": "interior_annotation_not_complete_layer"
+  },
+  {
+    "id": "weather_18118",
+    "class_id": "weathered_basement",
+    "legend_id": "F18118_20",
+    "split": "val",
+    "group": "18118",
+    "source_page": "18118_p025",
+    "source_image": "nedra_yolo_expanded/pages/18118_p025.png",
+    "source_image_sha256": "2777d09af1c8a7d6d022911d6b44d7efb31e9e70a66a3193d0a65738c7701252",
+    "source_bbox": [
+      750,
+      1360,
+      1750,
+      1560
+    ],
+    "image": "regions/weather_18118.png",
+    "mask": "regions/weather_18118_mask.png",
+    "bbox": [
+      384,
+      116,
+      432,
+      126
+    ],
+    "status": "manual_visual_provisional",
+    "mask_scope": "interior_annotation_not_complete_layer"
+  },
+  {
+    "id": "tuff_18108",
+    "class_id": "tuff_coarse",
+    "legend_id": "F18108_03",
+    "split": "train",
+    "group": "18108",
+    "source_page": "18108_p009",
+    "source_image": "tmp/lithology_next/work/pages/18108_p009.png",
+    "source_image_sha256": "bae2c0450a3e56f0d3ce5d8516243efd926c36f7bff80a04018a47bf140995c6",
+    "source_bbox": [
+      800,
+      870,
+      1500,
+      955
+    ],
+    "image": "regions/tuff_18108.png",
+    "mask": "regions/tuff_18108_mask.png",
+    "bbox": [
+      232,
+      48,
+      280,
+      58
+    ],
+    "status": "manual_visual_provisional",
+    "mask_scope": "interior_annotation_not_complete_layer"
+  },
+  {
+    "id": "tuff_18118",
+    "class_id": "tuff_coarse",
+    "legend_id": "F18118_03",
+    "split": "val",
+    "group": "18118",
+    "source_page": "18118_p027",
+    "source_image": "tmp/lithology_next/work/pages/18118_p027.png",
+    "source_image_sha256": "80dfbab21407c4b5fe32ad28d89d594feaeb531e37635c88146a37ca829bab17",
+    "source_bbox": [
+      800,
+      655,
+      1600,
+      790
+    ],
+    "image": "regions/tuff_18118.png",
+    "mask": "regions/tuff_18118_mask.png",
+    "bbox": [
+      280,
+      64,
+      328,
+      74
+    ],
+    "status": "manual_visual_provisional",
+    "mask_scope": "interior_annotation_not_complete_layer"
+  },
+  {
+    "id": "granite_18108",
+    "class_id": "granite_leucocratic",
+    "legend_id": "F18108_24",
+    "split": "train",
+    "group": "18108",
+    "source_page": "18108_p003",
+    "source_image": "tmp/lithology_next/work/pages/18108_p003.png",
+    "source_image_sha256": "7e3300924f3396a9686b5f5a46829e81f3f41e8e66bbcb5fdce247ad62a55911",
+    "source_bbox": [
+      1800,
+      1960,
+      2600,
+      2160
+    ],
+    "image": "regions/granite_18108.png",
+    "mask": "regions/granite_18108_mask.png",
+    "bbox": [
+      24,
+      120,
+      72,
+      130
+    ],
+    "status": "manual_visual_provisional",
+    "mask_scope": "interior_annotation_not_complete_layer"
+  },
+  {
+    "id": "granite_17363",
+    "class_id": "granite_leucocratic",
+    "legend_id": "F17363_23",
+    "split": "train",
+    "group": "17363",
+    "source_page": "17363_p009",
+    "source_image": "nedra_yolo_expanded/pages/17363_p009.png",
+    "source_image_sha256": "61b24ca310d2ca14aedc1c16864a965c2ab4dd1d10417f2bf0c6b60271894a2d",
+    "source_bbox": [
+      1700,
+      2130,
+      2600,
+      2400
+    ],
+    "image": "regions/granite_17363.png",
+    "mask": "regions/granite_17363_mask.png",
+    "bbox": [
+      16,
+      128,
+      64,
+      138
+    ],
+    "status": "manual_visual_provisional",
+    "mask_scope": "interior_annotation_not_complete_layer"
+  },
+  {
+    "id": "weather_18108",
+    "class_id": "weathered_basement",
+    "legend_id": "F18108_27",
+    "split": "train",
+    "group": "18108",
+    "source_page": "18108_p009",
+    "source_image": "tmp/lithology_next/work/pages/18108_p009.png",
+    "source_bbox": [
+      1980,
+      1570,
+      2610,
+      1710
+    ],
+    "source_image_sha256": "bae2c0450a3e56f0d3ce5d8516243efd926c36f7bff80a04018a47bf140995c6",
+    "image": "regions/weather_18108.png",
+    "mask": "regions/weather_18108_mask.png",
+    "status": "manual_visual_provisional",
+    "mask_scope": "interior_annotation_not_complete_layer"
+  },
+  {
+    "id": "tuff_18108_upper",
+    "class_id": "tuff_coarse",
+    "legend_id": "F18108_03",
+    "split": "train",
+    "group": "18108",
+    "source_page": "18108_p009",
+    "source_image": "tmp/lithology_next/work/pages/18108_p009.png",
+    "source_bbox": [
+      2000,
+      760,
+      2610,
+      837
+    ],
+    "source_image_sha256": "bae2c0450a3e56f0d3ce5d8516243efd926c36f7bff80a04018a47bf140995c6",
+    "image": "regions/tuff_18108_upper.png",
+    "mask": "regions/tuff_18108_upper_mask.png",
+    "status": "manual_visual_provisional",
+    "mask_scope": "interior_annotation_not_complete_layer"
+  },
+  {
+    "id": "basalt_17363",
+    "class_id": "basalt_dense",
+    "legend_id": "F17363_01",
+    "split": "train",
+    "group": "17363",
+    "source_page": "17363_p009",
+    "source_image": "nedra_yolo_expanded/pages/17363_p009.png",
+    "source_bbox": [
+      1430,
+      450,
+      2340,
+      745
+    ],
+    "source_image_sha256": "61b24ca310d2ca14aedc1c16864a965c2ab4dd1d10417f2bf0c6b60271894a2d",
+    "image": "regions/basalt_17363.png",
+    "mask": "regions/basalt_17363_mask.png",
+    "status": "manual_visual_provisional",
+    "mask_scope": "interior_annotation_not_complete_layer"
+  },
+  {
+    "id": "clay_folder3",
+    "class_id": "clay",
+    "legend_id": "P3_07",
+    "split": "train",
+    "group": "folder3",
+    "source_page": "folder3_p012",
+    "source_image": "nedra_yolo_expanded/pages/folder3_p012.png",
+    "source_bbox": [
+      2900,
+      1260,
+      4100,
+      1420
+    ],
+    "source_image_sha256": "ae142b8f260bc7213f1015a533ba24e44a53ec468e8ba25293cd13bb603a6110",
+    "image": "regions/clay_folder3.png",
+    "mask": "regions/clay_folder3_mask.png",
+    "status": "manual_visual_provisional",
+    "mask_scope": "interior_annotation_not_complete_layer"
+  },
+  {
+    "id": "granite_17435",
+    "class_id": "granite_leucocratic",
+    "legend_id": "F17435_15",
+    "split": "test",
+    "group": "17435",
+    "source_page": "17435_p003",
+    "source_image": "tmp/lithology_training/check_pages/pages/17435_p003.png",
+    "source_bbox": [
+      1000,
+      970,
+      2000,
+      1170
+    ],
+    "source_image_sha256": "844a40d85c9b37a9792a002a885295612a0577e2beeac14eb56910aca8dce073",
+    "image": "regions/granite_17435.png",
+    "mask": "regions/granite_17435_mask.png",
+    "status": "manual_visual_provisional",
+    "mask_scope": "interior_annotation_not_complete_layer"
+  },
+  {
+    "id": "weather_17435",
+    "class_id": "weathered_basement",
+    "legend_id": "F17435_17",
+    "split": "test",
+    "group": "17435",
+    "source_page": "17435_p003",
+    "source_image": "tmp/lithology_training/check_pages/pages/17435_p003.png",
+    "source_bbox": [
+      1000,
+      840,
+      2300,
+      970
+    ],
+    "source_image_sha256": "844a40d85c9b37a9792a002a885295612a0577e2beeac14eb56910aca8dce073",
+    "image": "regions/weather_17435.png",
+    "mask": "regions/weather_17435_mask.png",
+    "status": "manual_visual_provisional",
+    "mask_scope": "interior_annotation_not_complete_layer"
+  },
+  {
+    "id": "original_weather_demo",
+    "class_id": "weathered_basement",
+    "group": "legacy_demo",
+    "source_page": "legacy_demo",
+    "image": "examples/weather_sheet.png",
+    "mask": "examples/weather_mask.png",
+    "bbox": [
+      161,
+      145,
+      257,
+      193
+    ],
+    "split": "regression",
+    "status": "legacy_manual_demo"
+  },
+  {
+    "id": "silt_17435",
+    "class_id": "silt",
+    "legend_id": "F17435_04",
+    "split": "test",
+    "group": "17435",
+    "source_page": "17435_p003",
+    "source_bbox": [
+      1000,
+      285,
+      2100,
+      590
+    ],
+    "source_image": "tmp/lithology_training/check_pages/pages/17435_p003.png",
+    "source_image_sha256": "844a40d85c9b37a9792a002a885295612a0577e2beeac14eb56910aca8dce073",
+    "image": "regions/silt_17435.png",
+    "mask": "regions/silt_17435_mask.png",
+    "status": "manual_visual_provisional"
+  },
+  {
+    "id": "original_clay_demo",
+    "class_id": "clay",
+    "group": "legacy_demo",
+    "source_page": "legacy_demo",
+    "image": "examples/clay_sheet.png",
+    "mask": "examples/clay_mask.png",
+    "bbox": [
+      270,
+      63,
+      366,
+      111
+    ],
+    "split": "regression",
+    "status": "legacy_manual_demo"
+  },
+  {
+    "id": "original_meta_demo",
+    "class_id": "metamorph_sandstone",
+    "group": "legacy_demo",
+    "source_page": "legacy_demo",
+    "image": "examples/meta_sheet.png",
+    "mask": "examples/meta_mask.png",
+    "bbox": [
+      248,
+      151,
+      344,
+      199
+    ],
+    "split": "regression",
+    "status": "legacy_manual_demo"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "selected_id": "stable_2",
+  "parameters": {
+    "width": 192,
+    "height": 96,
+    "stride_fraction": 0.3333333333333333,
+    "min_coverage": 0.15,
+    "min_support_pixels": 480,
+    "min_supported_rows": 10,
+    "min_ink_pixels": 8,
+    "max_windows": 96
+  },
+  "selection_sha256": "7bc3eed246928f45c2372eb3f1a98d080d0970285a520075af01b1de07500e21",
+  "protocol_sha256": "f868a48255e1f3e6df0a44e939e3525d67eb3414a570a60ea1df761a8b56e628",
+  "implementation_sha256": "c8798e901a039de6ca66a602a48809baf8c2b91dcf12a3d4e82c344018ff5263",
+  "source_weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+  "source_bank_sha256": "2916ea0bbc3b599f213027ea27396447b391ecb58feccbe73de1c0bc8bffc011",
+  "train_val_only": true
+}

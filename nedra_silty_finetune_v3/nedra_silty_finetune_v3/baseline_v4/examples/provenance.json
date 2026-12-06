@@ -1,0 +1,135 @@
+{
+  "note": "Native-scale crops with changed local origin. All example masks are manual demonstrations, not outputs of the geometric algorithm and not independent test annotations.",
+  "coordinate_rule": "Original source coordinate = example coordinate + source_box left/top. No resizing.",
+  "examples": [
+    {
+      "name": "clay",
+      "source": "sources/example.jpeg",
+      "source_box": [
+        2370,
+        700,
+        2850,
+        900
+      ],
+      "roi": [
+        270,
+        63,
+        366,
+        111
+      ],
+      "target": "clay",
+      "polygon": [
+        [
+          0,
+          31
+        ],
+        [
+          479,
+          31
+        ],
+        [
+          479,
+          90
+        ],
+        [
+          360,
+          99
+        ],
+        [
+          240,
+          108
+        ],
+        [
+          120,
+          115
+        ],
+        [
+          0,
+          118
+        ]
+      ]
+    },
+    {
+      "name": "weather",
+      "source": "sources/example.jpeg",
+      "source_box": [
+        2320,
+        900,
+        2780,
+        1220
+      ],
+      "roi": [
+        161,
+        145,
+        257,
+        193
+      ],
+      "target": "weathered_basement",
+      "polygon": [
+        [
+          20,
+          132
+        ],
+        [
+          459,
+          69
+        ],
+        [
+          459,
+          160
+        ],
+        [
+          340,
+          189
+        ],
+        [
+          220,
+          217
+        ],
+        [
+          100,
+          243
+        ],
+        [
+          20,
+          262
+        ]
+      ]
+    },
+    {
+      "name": "meta",
+      "source": "sources/p016.jpeg",
+      "source_box": [
+        1390,
+        2500,
+        1900,
+        2840
+      ],
+      "roi": [
+        248,
+        151,
+        344,
+        199
+      ],
+      "target": "metamorph_sandstone",
+      "polygon": [
+        [
+          100,
+          60
+        ],
+        [
+          489,
+          60
+        ],
+        [
+          489,
+          330
+        ],
+        [
+          70,
+          330
+        ]
+      ]
+    }
+  ]
+}

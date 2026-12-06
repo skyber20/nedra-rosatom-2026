@@ -1,0 +1,54 @@
+{
+  "seed": 6113,
+  "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+  "label_lock_sha256": "94dd0a4eafadc9e0c254a8f847baba2ab24966f1caaa9cd4b48c81dc7b25fd19",
+  "manifest_sha256": "c1546aa2b41e4810cf5af07db37e3f259c6985e4e7689c83b7596e1a765889fd",
+  "target_class": "rock_c111f43faa",
+  "steps": 80,
+  "batch": 256,
+  "validation_interval": 5,
+  "arms": [
+    {
+      "name": "target_row",
+      "lr": 0.006,
+      "trainable": "one 1280-dimensional row and bias"
+    },
+    {
+      "name": "full_head",
+      "lr": 0.001,
+      "trainable": "82-way linear head only"
+    }
+  ],
+  "encoder_frozen": true,
+  "origin_sampling": {
+    "new_real": 0.25,
+    "old_real": 0.3,
+    "prototype": 0.25,
+    "old8": 0.2
+  },
+  "loss": "Per-source/geometry masked CE + .75 * temperature-2 KL on replay inputs; new real target inputs have no teacher penalty",
+  "weight_decay": 0,
+  "selection": "Require all original nine validation regions correct. Maximize joint VAL macro class accuracy, then new-class VAL correct count, then joint mean log true-class score. Includes expanded-bank epoch 0; ties earlier. No test/legacy predictions.",
+  "validation_ids": [
+    "R014_18108_p007",
+    "R020_17905_p003",
+    "R021_17905_p003",
+    "R023_17905_p003",
+    "R049_17435_p003",
+    "R050_17435_p012",
+    "D040_18108_p010",
+    "D043_17905_p015",
+    "D044_17905_p015",
+    "SILT_V30",
+    "SILT_V35"
+  ],
+  "train_parent_group_count": 41,
+  "new_train_parent_groups": 3,
+  "new_train_native_regions": 31,
+  "new_train_augmentation": "Two additional label-preserving views per clean new native window: 0.75/0.9 scale on white canvas, contrast .95/1.05. No flips, no orientation change.",
+  "scoring": {
+    "head_weight": 0.5,
+    "reference_temperature": 0.04
+  },
+  "control_warning": "Old test images have already been inspected in earlier turns. Later comparisons are repeated development checks. Original early encoder training provenance is incomplete."
+}

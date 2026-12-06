@@ -1,0 +1,12 @@
+[
+  {
+    "region": "silt_17435",
+    "bbox": [
+      528,
+      148,
+      576,
+      158
+    ],
+    "layer_mask": "silt_17435_mask.png"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "dataset_version": "v4_all_layers_masks_connected_01",
+  "catalog_classes": 82,
+  "catalog_variants": 230,
+  "original_legend_rows": 207,
+  "inventory_regions": 70,
+  "active_regions": 59,
+  "quarantined_regions": 11,
+  "windows": 1270,
+  "train_regions": 38,
+  "train_windows": 881,
+  "new_bank_entries": 8241,
+  "known_legend_prefix": 7360,
+  "weights_unchanged": true,
+  "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+  "reference_bank_sha256": "2916ea0bbc3b599f213027ea27396447b391ecb58feccbe73de1c0bc8bffc011",
+  "features_rebuilt_for_current_masks": true,
+  "train_only_reference_bank": true,
+  "corrected_basalt_entry": "F17363_01_v3",
+  "frozen_future_nontrain_cases": 21,
+  "future_field_accuracy_run": false,
+  "model_training_run": false,
+  "runtime_train_smoke_cases": 2,
+  "cache_compatibility": {
+    "identical_pixel_windows": 876,
+    "minimum_cosine": 0.9999998807907104,
+    "mean_cosine": 1.0,
+    "maximum_absolute_difference": 2.8461217880249023e-06,
+    "note": "Numerical encoder compatibility, not classification accuracy"
+  }
+}

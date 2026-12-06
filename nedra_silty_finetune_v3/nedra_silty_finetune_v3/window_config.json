@@ -1,0 +1,14 @@
+{
+  "version": "stable_native_frames_v2",
+  "parameters": {
+    "width": 192,
+    "height": 96,
+    "stride_fraction": 0.3333333333333333,
+    "min_coverage": 0.15,
+    "min_support_pixels": 480,
+    "min_supported_rows": 10,
+    "min_ink_pixels": 8,
+    "max_windows": 96
+  },
+  "selection": "train/val only; see selection.json"
+}

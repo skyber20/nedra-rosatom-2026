@@ -1,0 +1,3416 @@
+{
+  "summary": {
+    "val": {
+      "regions": 9,
+      "original_correct": 9,
+      "updated_correct": 9
+    }
+  },
+  "records": [
+    {
+      "region_id": "R014_18108_p007",
+      "split": "val",
+      "target_class": "rock_bdf29c3c99",
+      "target_entry": "F18108_18",
+      "original_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "18108",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 3,
+        "patch_boxes_global": [
+          [
+            1,
+            1,
+            193,
+            51
+          ],
+          [
+            97,
+            1,
+            289,
+            51
+          ],
+          [
+            184,
+            1,
+            376,
+            51
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "rock_bdf29c3c99",
+          "name": "Галечно-песчаные отложения, слабосвязанные",
+          "legend_id": "F18108_18",
+          "entry_id": "F18108_18",
+          "score": 0.5052849650382996,
+          "training_support": "real_regions"
+        },
+        "label": "Галечно-песчаные отложения, слабосвязанные",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "rock_bdf29c3c99",
+            "name": "Галечно-песчаные отложения, слабосвязанные",
+            "legend_id": "F18108_18",
+            "entry_id": "F18108_18",
+            "score": 0.5052849650382996,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_15886115c1",
+            "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+            "legend_id": "F18108_13",
+            "entry_id": "F18108_13",
+            "score": 0.16829048097133636,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "sand_varigrained",
+            "name": "Пески разнозернистые, слабосвязанные",
+            "legend_id": "F18108_10",
+            "entry_id": "F18108_10",
+            "score": 0.12595199048519135,
+            "training_support": "v4"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation",
+          "low_score",
+          "insufficient_spatial_evidence"
+        ],
+        "diagnostics": {
+          "window_agreement": 0.6666666666666666,
+          "margin": 0.336994469165802,
+          "nonoverlapping_patches": 1,
+          "median_reference_cosine_distance": 0.06023991107940674,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            164,
+            21,
+            212,
+            31
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "updated_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "18108",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 3,
+        "patch_boxes_global": [
+          [
+            1,
+            1,
+            193,
+            51
+          ],
+          [
+            97,
+            1,
+            289,
+            51
+          ],
+          [
+            184,
+            1,
+            376,
+            51
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "rock_bdf29c3c99",
+          "name": "Галечно-песчаные отложения, слабосвязанные",
+          "legend_id": "F18108_18",
+          "entry_id": "F18108_18",
+          "score": 0.5052849650382996,
+          "training_support": "real_regions"
+        },
+        "label": "Галечно-песчаные отложения, слабосвязанные",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "rock_bdf29c3c99",
+            "name": "Галечно-песчаные отложения, слабосвязанные",
+            "legend_id": "F18108_18",
+            "entry_id": "F18108_18",
+            "score": 0.5052849650382996,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_15886115c1",
+            "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+            "legend_id": "F18108_13",
+            "entry_id": "F18108_13",
+            "score": 0.16829048097133636,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "sand_varigrained",
+            "name": "Пески разнозернистые, слабосвязанные",
+            "legend_id": "F18108_10",
+            "entry_id": "F18108_10",
+            "score": 0.12595199048519135,
+            "training_support": "v4"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation",
+          "low_score",
+          "insufficient_spatial_evidence"
+        ],
+        "diagnostics": {
+          "window_agreement": 0.6666666666666666,
+          "margin": 0.336994469165802,
+          "nonoverlapping_patches": 1,
+          "median_reference_cosine_distance": 0.06023991107940674,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            164,
+            21,
+            212,
+            31
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "original_correct": true,
+      "updated_correct": true
+    },
+    {
+      "region_id": "R020_17905_p003",
+      "split": "val",
+      "target_class": "rock_c38e739c87",
+      "target_entry": "F17905_02",
+      "original_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "17905",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 19,
+        "patch_boxes_global": [
+          [
+            1,
+            1,
+            193,
+            29
+          ],
+          [
+            97,
+            1,
+            289,
+            29
+          ],
+          [
+            193,
+            1,
+            385,
+            29
+          ],
+          [
+            289,
+            1,
+            481,
+            29
+          ],
+          [
+            321,
+            1,
+            513,
+            29
+          ],
+          [
+            56,
+            1,
+            248,
+            29
+          ],
+          [
+            152,
+            1,
+            344,
+            29
+          ],
+          [
+            248,
+            1,
+            440,
+            29
+          ],
+          [
+            344,
+            1,
+            536,
+            29
+          ],
+          [
+            376,
+            1,
+            568,
+            29
+          ],
+          [
+            440,
+            1,
+            632,
+            29
+          ],
+          [
+            472,
+            1,
+            664,
+            29
+          ],
+          [
+            536,
+            1,
+            728,
+            29
+          ],
+          [
+            568,
+            1,
+            760,
+            29
+          ],
+          [
+            330,
+            1,
+            522,
+            29
+          ],
+          [
+            426,
+            1,
+            618,
+            29
+          ],
+          [
+            522,
+            1,
+            714,
+            29
+          ],
+          [
+            618,
+            1,
+            810,
+            29
+          ],
+          [
+            650,
+            1,
+            842,
+            29
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "rock_c38e739c87",
+          "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+          "legend_id": "F17905_02",
+          "entry_id": "F17905_02",
+          "score": 0.3561394512653351,
+          "training_support": "real_regions"
+        },
+        "label": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "rock_c38e739c87",
+            "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+            "legend_id": "F17905_02",
+            "entry_id": "F17905_02",
+            "score": 0.3561394512653351,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_8506fd28ae",
+            "name": "Гравелисто-галечные отложения",
+            "legend_id": "F17905_13",
+            "entry_id": "F17905_13",
+            "score": 0.1685887724161148,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_f58bcc9acf",
+            "name": "Щебеночник",
+            "legend_id": "F17905_14",
+            "entry_id": "F17905_14",
+            "score": 0.1411309689283371,
+            "training_support": "real_regions"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation",
+          "low_score",
+          "windows_disagree"
+        ],
+        "diagnostics": {
+          "window_agreement": 0.5263157894736842,
+          "margin": 0.18755067884922028,
+          "nonoverlapping_patches": 4,
+          "median_reference_cosine_distance": 0.07279396057128906,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            397,
+            10,
+            445,
+            20
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "updated_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "17905",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 19,
+        "patch_boxes_global": [
+          [
+            1,
+            6,
+            193,
+            29
+          ],
+          [
+            97,
+            6,
+            289,
+            29
+          ],
+          [
+            193,
+            6,
+            385,
+            29
+          ],
+          [
+            289,
+            6,
+            481,
+            29
+          ],
+          [
+            321,
+            6,
+            513,
+            29
+          ],
+          [
+            56,
+            6,
+            248,
+            29
+          ],
+          [
+            152,
+            6,
+            344,
+            29
+          ],
+          [
+            248,
+            6,
+            440,
+            29
+          ],
+          [
+            344,
+            6,
+            536,
+            29
+          ],
+          [
+            376,
+            6,
+            568,
+            29
+          ],
+          [
+            440,
+            6,
+            632,
+            29
+          ],
+          [
+            472,
+            6,
+            664,
+            29
+          ],
+          [
+            536,
+            6,
+            728,
+            29
+          ],
+          [
+            568,
+            6,
+            760,
+            29
+          ],
+          [
+            330,
+            6,
+            522,
+            29
+          ],
+          [
+            426,
+            6,
+            618,
+            29
+          ],
+          [
+            522,
+            6,
+            714,
+            29
+          ],
+          [
+            618,
+            6,
+            810,
+            29
+          ],
+          [
+            650,
+            6,
+            842,
+            29
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "rock_c38e739c87",
+          "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+          "legend_id": "F17905_02",
+          "entry_id": "F17905_02",
+          "score": 0.3578709661960602,
+          "training_support": "real_regions"
+        },
+        "label": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "rock_c38e739c87",
+            "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+            "legend_id": "F17905_02",
+            "entry_id": "F17905_02",
+            "score": 0.3578709661960602,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_02796aaa84",
+            "name": "Пепловые туфы",
+            "legend_id": "F17905_03",
+            "entry_id": "F17905_03",
+            "score": 0.1796979457139969,
+            "training_support": "legend_only"
+          },
+          {
+            "class_id": "rock_f1453e6b20",
+            "name": "Глинисто-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+            "legend_id": "F17905_11",
+            "entry_id": "F17905_11",
+            "score": 0.09348531067371368,
+            "training_support": "legend_only"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation",
+          "low_score",
+          "windows_disagree"
+        ],
+        "diagnostics": {
+          "window_agreement": 0.5789473684210527,
+          "margin": 0.1781730204820633,
+          "nonoverlapping_patches": 4,
+          "median_reference_cosine_distance": 0.07010531425476074,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            397,
+            10,
+            445,
+            20
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "original_correct": true,
+      "updated_correct": true
+    },
+    {
+      "region_id": "R021_17905_p003",
+      "split": "val",
+      "target_class": "rock_868d7e974c",
+      "target_entry": "F17905_09",
+      "original_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "17905",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 19,
+        "patch_boxes_global": [
+          [
+            1,
+            1,
+            193,
+            36
+          ],
+          [
+            97,
+            1,
+            289,
+            36
+          ],
+          [
+            193,
+            1,
+            385,
+            36
+          ],
+          [
+            289,
+            1,
+            481,
+            36
+          ],
+          [
+            321,
+            1,
+            513,
+            36
+          ],
+          [
+            56,
+            1,
+            248,
+            36
+          ],
+          [
+            152,
+            1,
+            344,
+            36
+          ],
+          [
+            248,
+            1,
+            440,
+            36
+          ],
+          [
+            344,
+            1,
+            536,
+            36
+          ],
+          [
+            376,
+            1,
+            568,
+            36
+          ],
+          [
+            440,
+            1,
+            632,
+            36
+          ],
+          [
+            472,
+            1,
+            664,
+            36
+          ],
+          [
+            536,
+            1,
+            728,
+            36
+          ],
+          [
+            568,
+            1,
+            760,
+            36
+          ],
+          [
+            262,
+            1,
+            454,
+            36
+          ],
+          [
+            358,
+            1,
+            550,
+            36
+          ],
+          [
+            454,
+            1,
+            646,
+            36
+          ],
+          [
+            550,
+            1,
+            742,
+            36
+          ],
+          [
+            582,
+            1,
+            774,
+            36
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "rock_868d7e974c",
+          "name": "Пески глинистые",
+          "legend_id": "F17905_09",
+          "entry_id": "F17905_09",
+          "score": 0.6014041900634766,
+          "training_support": "real_regions"
+        },
+        "label": "Пески глинистые",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "rock_868d7e974c",
+            "name": "Пески глинистые",
+            "legend_id": "F17905_09",
+            "entry_id": "F17905_09",
+            "score": 0.6014041900634766,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "clay",
+            "name": "Глины",
+            "legend_id": "F17905_05",
+            "entry_id": "F17905_05",
+            "score": 0.10173185169696808,
+            "training_support": "v4"
+          },
+          {
+            "class_id": "rock_487f8035a0",
+            "name": "Туфопесчаники разнозернистые",
+            "legend_id": "F17905_04",
+            "entry_id": "F17905_04",
+            "score": 0.06483019888401031,
+            "training_support": "real_regions"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation",
+          "low_score"
+        ],
+        "diagnostics": {
+          "window_agreement": 1.0,
+          "margin": 0.4996723532676697,
+          "nonoverlapping_patches": 3,
+          "median_reference_cosine_distance": 0.11538106203079224,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            363,
+            13,
+            411,
+            23
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "updated_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "17905",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 19,
+        "patch_boxes_global": [
+          [
+            1,
+            1,
+            193,
+            36
+          ],
+          [
+            97,
+            1,
+            289,
+            36
+          ],
+          [
+            193,
+            1,
+            385,
+            36
+          ],
+          [
+            289,
+            1,
+            481,
+            36
+          ],
+          [
+            321,
+            1,
+            513,
+            36
+          ],
+          [
+            56,
+            1,
+            248,
+            36
+          ],
+          [
+            152,
+            1,
+            344,
+            36
+          ],
+          [
+            248,
+            1,
+            440,
+            36
+          ],
+          [
+            344,
+            1,
+            536,
+            36
+          ],
+          [
+            376,
+            1,
+            568,
+            36
+          ],
+          [
+            440,
+            1,
+            632,
+            36
+          ],
+          [
+            472,
+            1,
+            664,
+            36
+          ],
+          [
+            536,
+            1,
+            728,
+            36
+          ],
+          [
+            568,
+            1,
+            760,
+            36
+          ],
+          [
+            262,
+            1,
+            454,
+            36
+          ],
+          [
+            358,
+            1,
+            550,
+            36
+          ],
+          [
+            454,
+            1,
+            646,
+            36
+          ],
+          [
+            550,
+            1,
+            742,
+            36
+          ],
+          [
+            582,
+            1,
+            774,
+            36
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "rock_868d7e974c",
+          "name": "Пески глинистые",
+          "legend_id": "F17905_09",
+          "entry_id": "F17905_09",
+          "score": 0.6014041900634766,
+          "training_support": "real_regions"
+        },
+        "label": "Пески глинистые",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "rock_868d7e974c",
+            "name": "Пески глинистые",
+            "legend_id": "F17905_09",
+            "entry_id": "F17905_09",
+            "score": 0.6014041900634766,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "clay",
+            "name": "Глины",
+            "legend_id": "F17905_05",
+            "entry_id": "F17905_05",
+            "score": 0.10173185169696808,
+            "training_support": "v4"
+          },
+          {
+            "class_id": "rock_487f8035a0",
+            "name": "Туфопесчаники разнозернистые",
+            "legend_id": "F17905_04",
+            "entry_id": "F17905_04",
+            "score": 0.06483019888401031,
+            "training_support": "real_regions"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation",
+          "low_score"
+        ],
+        "diagnostics": {
+          "window_agreement": 1.0,
+          "margin": 0.4996723532676697,
+          "nonoverlapping_patches": 3,
+          "median_reference_cosine_distance": 0.11538106203079224,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            363,
+            13,
+            411,
+            23
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "original_correct": true,
+      "updated_correct": true
+    },
+    {
+      "region_id": "R023_17905_p003",
+      "split": "val",
+      "target_class": "rock_f1453e6b20",
+      "target_entry": "F17905_11",
+      "original_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "17905",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 4,
+        "patch_boxes_global": [
+          [
+            1,
+            1,
+            193,
+            83
+          ],
+          [
+            97,
+            1,
+            289,
+            83
+          ],
+          [
+            193,
+            1,
+            385,
+            83
+          ],
+          [
+            246,
+            1,
+            438,
+            83
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "rock_f1453e6b20",
+          "name": "Глинисто-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+          "legend_id": "F17905_11",
+          "entry_id": "F17905_11",
+          "score": 0.3528916537761688,
+          "training_support": "legend_only"
+        },
+        "label": "Глинисто-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "rock_f1453e6b20",
+            "name": "Глинисто-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+            "legend_id": "F17905_11",
+            "entry_id": "F17905_11",
+            "score": 0.3528916537761688,
+            "training_support": "legend_only"
+          },
+          {
+            "class_id": "rock_f58bcc9acf",
+            "name": "Щебеночник",
+            "legend_id": "F17905_14",
+            "entry_id": "F17905_14",
+            "score": 0.3312058448791504,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_c38e739c87",
+            "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+            "legend_id": "F17905_02",
+            "entry_id": "F17905_02",
+            "score": 0.10860195010900497,
+            "training_support": "real_regions"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation",
+          "legend_only_class",
+          "low_score",
+          "small_class_margin",
+          "windows_disagree"
+        ],
+        "diagnostics": {
+          "window_agreement": 0.5,
+          "margin": 0.021685808897018433,
+          "nonoverlapping_patches": 2,
+          "median_reference_cosine_distance": 0.1052708625793457,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            195,
+            37,
+            243,
+            47
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "updated_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "17905",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 4,
+        "patch_boxes_global": [
+          [
+            1,
+            1,
+            193,
+            83
+          ],
+          [
+            97,
+            1,
+            289,
+            83
+          ],
+          [
+            193,
+            1,
+            385,
+            83
+          ],
+          [
+            246,
+            1,
+            438,
+            83
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "rock_f1453e6b20",
+          "name": "Глинисто-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+          "legend_id": "F17905_11",
+          "entry_id": "F17905_11",
+          "score": 0.3528916537761688,
+          "training_support": "legend_only"
+        },
+        "label": "Глинисто-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "rock_f1453e6b20",
+            "name": "Глинисто-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+            "legend_id": "F17905_11",
+            "entry_id": "F17905_11",
+            "score": 0.3528916537761688,
+            "training_support": "legend_only"
+          },
+          {
+            "class_id": "rock_f58bcc9acf",
+            "name": "Щебеночник",
+            "legend_id": "F17905_14",
+            "entry_id": "F17905_14",
+            "score": 0.3312058448791504,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_c38e739c87",
+            "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+            "legend_id": "F17905_02",
+            "entry_id": "F17905_02",
+            "score": 0.10860195010900497,
+            "training_support": "real_regions"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation",
+          "legend_only_class",
+          "low_score",
+          "small_class_margin",
+          "windows_disagree"
+        ],
+        "diagnostics": {
+          "window_agreement": 0.5,
+          "margin": 0.021685808897018433,
+          "nonoverlapping_patches": 2,
+          "median_reference_cosine_distance": 0.1052708625793457,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            195,
+            37,
+            243,
+            47
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "original_correct": true,
+      "updated_correct": true
+    },
+    {
+      "region_id": "R049_17435_p003",
+      "split": "val",
+      "target_class": "silt",
+      "target_entry": "F17435_04",
+      "original_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "17435",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 57,
+        "patch_boxes_global": [
+          [
+            1,
+            1,
+            193,
+            97
+          ],
+          [
+            97,
+            1,
+            289,
+            97
+          ],
+          [
+            193,
+            1,
+            385,
+            97
+          ],
+          [
+            289,
+            1,
+            481,
+            97
+          ],
+          [
+            321,
+            1,
+            513,
+            97
+          ],
+          [
+            1,
+            49,
+            193,
+            145
+          ],
+          [
+            97,
+            49,
+            289,
+            145
+          ],
+          [
+            193,
+            49,
+            385,
+            145
+          ],
+          [
+            289,
+            49,
+            481,
+            145
+          ],
+          [
+            321,
+            49,
+            513,
+            145
+          ],
+          [
+            1,
+            74,
+            193,
+            170
+          ],
+          [
+            97,
+            74,
+            289,
+            170
+          ],
+          [
+            193,
+            74,
+            385,
+            170
+          ],
+          [
+            289,
+            74,
+            481,
+            170
+          ],
+          [
+            321,
+            74,
+            513,
+            170
+          ],
+          [
+            56,
+            1,
+            248,
+            97
+          ],
+          [
+            152,
+            1,
+            344,
+            97
+          ],
+          [
+            248,
+            1,
+            440,
+            97
+          ],
+          [
+            344,
+            1,
+            536,
+            97
+          ],
+          [
+            376,
+            1,
+            568,
+            97
+          ],
+          [
+            56,
+            49,
+            248,
+            145
+          ],
+          [
+            152,
+            49,
+            344,
+            145
+          ],
+          [
+            248,
+            49,
+            440,
+            145
+          ],
+          [
+            344,
+            49,
+            536,
+            145
+          ],
+          [
+            376,
+            49,
+            568,
+            145
+          ],
+          [
+            56,
+            74,
+            248,
+            170
+          ],
+          [
+            152,
+            74,
+            344,
+            170
+          ],
+          [
+            248,
+            74,
+            440,
+            170
+          ],
+          [
+            344,
+            74,
+            536,
+            170
+          ],
+          [
+            376,
+            74,
+            568,
+            170
+          ],
+          [
+            440,
+            1,
+            632,
+            97
+          ],
+          [
+            472,
+            1,
+            664,
+            97
+          ],
+          [
+            440,
+            49,
+            632,
+            145
+          ],
+          [
+            472,
+            49,
+            664,
+            145
+          ],
+          [
+            440,
+            74,
+            632,
+            170
+          ],
+          [
+            472,
+            74,
+            664,
+            170
+          ],
+          [
+            536,
+            1,
+            728,
+            97
+          ],
+          [
+            568,
+            1,
+            760,
+            97
+          ],
+          [
+            536,
+            49,
+            728,
+            145
+          ],
+          [
+            568,
+            49,
+            760,
+            145
+          ],
+          [
+            536,
+            74,
+            728,
+            170
+          ],
+          [
+            568,
+            74,
+            760,
+            170
+          ],
+          [
+            342,
+            1,
+            534,
+            97
+          ],
+          [
+            438,
+            1,
+            630,
+            97
+          ],
+          [
+            534,
+            1,
+            726,
+            97
+          ],
+          [
+            630,
+            1,
+            822,
+            97
+          ],
+          [
+            662,
+            1,
+            854,
+            97
+          ],
+          [
+            342,
+            49,
+            534,
+            145
+          ],
+          [
+            438,
+            49,
+            630,
+            145
+          ],
+          [
+            534,
+            49,
+            726,
+            145
+          ],
+          [
+            630,
+            49,
+            822,
+            145
+          ],
+          [
+            662,
+            49,
+            854,
+            145
+          ],
+          [
+            342,
+            74,
+            534,
+            170
+          ],
+          [
+            438,
+            74,
+            630,
+            170
+          ],
+          [
+            534,
+            74,
+            726,
+            170
+          ],
+          [
+            630,
+            74,
+            822,
+            170
+          ],
+          [
+            662,
+            74,
+            854,
+            170
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "silt",
+          "name": "Алевриты",
+          "legend_id": "F17435_04",
+          "entry_id": "F17435_04",
+          "score": 0.8881908655166626,
+          "training_support": "v4"
+        },
+        "label": "Алевриты",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "silt",
+            "name": "Алевриты",
+            "legend_id": "F17435_04",
+            "entry_id": "F17435_04",
+            "score": 0.8881908655166626,
+            "training_support": "v4"
+          },
+          {
+            "class_id": "rock_14122b7003",
+            "name": "Супеси",
+            "legend_id": "F17435_05",
+            "entry_id": "F17435_05",
+            "score": 0.09740778803825378,
+            "training_support": "legend_only"
+          },
+          {
+            "class_id": "basalt_dense",
+            "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+            "legend_id": "F17435_01",
+            "entry_id": "F17435_01_v1",
+            "score": 0.006494784262031317,
+            "training_support": "v4"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation"
+        ],
+        "diagnostics": {
+          "window_agreement": 1.0,
+          "margin": 0.7907830476760864,
+          "nonoverlapping_patches": 4,
+          "median_reference_cosine_distance": 0.04231142997741699,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            403,
+            80,
+            451,
+            90
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "updated_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "17435",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 45,
+        "patch_boxes_global": [
+          [
+            1,
+            1,
+            193,
+            97
+          ],
+          [
+            97,
+            1,
+            289,
+            97
+          ],
+          [
+            193,
+            1,
+            385,
+            97
+          ],
+          [
+            289,
+            1,
+            481,
+            97
+          ],
+          [
+            321,
+            1,
+            513,
+            97
+          ],
+          [
+            1,
+            49,
+            193,
+            145
+          ],
+          [
+            97,
+            49,
+            289,
+            145
+          ],
+          [
+            193,
+            49,
+            385,
+            145
+          ],
+          [
+            289,
+            49,
+            481,
+            145
+          ],
+          [
+            321,
+            49,
+            513,
+            145
+          ],
+          [
+            1,
+            74,
+            193,
+            170
+          ],
+          [
+            97,
+            74,
+            289,
+            170
+          ],
+          [
+            193,
+            74,
+            385,
+            170
+          ],
+          [
+            289,
+            74,
+            481,
+            170
+          ],
+          [
+            321,
+            74,
+            513,
+            170
+          ],
+          [
+            16,
+            1,
+            208,
+            97
+          ],
+          [
+            112,
+            1,
+            304,
+            97
+          ],
+          [
+            208,
+            1,
+            400,
+            97
+          ],
+          [
+            304,
+            1,
+            496,
+            97
+          ],
+          [
+            336,
+            1,
+            528,
+            97
+          ],
+          [
+            16,
+            49,
+            208,
+            145
+          ],
+          [
+            112,
+            49,
+            304,
+            145
+          ],
+          [
+            208,
+            49,
+            400,
+            145
+          ],
+          [
+            304,
+            49,
+            496,
+            145
+          ],
+          [
+            336,
+            49,
+            528,
+            145
+          ],
+          [
+            16,
+            74,
+            208,
+            170
+          ],
+          [
+            112,
+            74,
+            304,
+            170
+          ],
+          [
+            208,
+            74,
+            400,
+            170
+          ],
+          [
+            304,
+            74,
+            496,
+            170
+          ],
+          [
+            336,
+            74,
+            528,
+            170
+          ],
+          [
+            342,
+            1,
+            534,
+            97
+          ],
+          [
+            438,
+            1,
+            630,
+            97
+          ],
+          [
+            534,
+            1,
+            726,
+            97
+          ],
+          [
+            630,
+            1,
+            822,
+            97
+          ],
+          [
+            662,
+            1,
+            854,
+            97
+          ],
+          [
+            342,
+            49,
+            534,
+            145
+          ],
+          [
+            438,
+            49,
+            630,
+            145
+          ],
+          [
+            534,
+            49,
+            726,
+            145
+          ],
+          [
+            630,
+            49,
+            822,
+            145
+          ],
+          [
+            662,
+            49,
+            854,
+            145
+          ],
+          [
+            342,
+            74,
+            534,
+            170
+          ],
+          [
+            438,
+            74,
+            630,
+            170
+          ],
+          [
+            534,
+            74,
+            726,
+            170
+          ],
+          [
+            630,
+            74,
+            822,
+            170
+          ],
+          [
+            662,
+            74,
+            854,
+            170
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "silt",
+          "name": "Алевриты",
+          "legend_id": "F17435_04",
+          "entry_id": "F17435_04",
+          "score": 0.8904500603675842,
+          "training_support": "v4"
+        },
+        "label": "Алевриты",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "silt",
+            "name": "Алевриты",
+            "legend_id": "F17435_04",
+            "entry_id": "F17435_04",
+            "score": 0.8904500603675842,
+            "training_support": "v4"
+          },
+          {
+            "class_id": "rock_14122b7003",
+            "name": "Супеси",
+            "legend_id": "F17435_05",
+            "entry_id": "F17435_05",
+            "score": 0.09542009234428406,
+            "training_support": "legend_only"
+          },
+          {
+            "class_id": "basalt_dense",
+            "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+            "legend_id": "F17435_01",
+            "entry_id": "F17435_01_v1",
+            "score": 0.006750606000423431,
+            "training_support": "v4"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation"
+        ],
+        "diagnostics": {
+          "window_agreement": 1.0,
+          "margin": 0.7950299978256226,
+          "nonoverlapping_patches": 4,
+          "median_reference_cosine_distance": 0.04135549068450928,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            403,
+            80,
+            451,
+            90
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "original_correct": true,
+      "updated_correct": true
+    },
+    {
+      "region_id": "R050_17435_p012",
+      "split": "val",
+      "target_class": "silt",
+      "target_entry": "F17435_04",
+      "original_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "17435",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 45,
+        "patch_boxes_global": [
+          [
+            1,
+            1,
+            193,
+            97
+          ],
+          [
+            97,
+            1,
+            289,
+            97
+          ],
+          [
+            193,
+            1,
+            385,
+            97
+          ],
+          [
+            289,
+            1,
+            481,
+            97
+          ],
+          [
+            321,
+            1,
+            513,
+            97
+          ],
+          [
+            1,
+            49,
+            193,
+            145
+          ],
+          [
+            97,
+            49,
+            289,
+            145
+          ],
+          [
+            193,
+            49,
+            385,
+            145
+          ],
+          [
+            289,
+            49,
+            481,
+            145
+          ],
+          [
+            321,
+            49,
+            513,
+            145
+          ],
+          [
+            1,
+            96,
+            193,
+            192
+          ],
+          [
+            97,
+            96,
+            289,
+            192
+          ],
+          [
+            193,
+            96,
+            385,
+            192
+          ],
+          [
+            289,
+            96,
+            481,
+            192
+          ],
+          [
+            321,
+            96,
+            513,
+            192
+          ],
+          [
+            56,
+            1,
+            248,
+            97
+          ],
+          [
+            152,
+            1,
+            344,
+            97
+          ],
+          [
+            248,
+            1,
+            440,
+            97
+          ],
+          [
+            344,
+            1,
+            536,
+            97
+          ],
+          [
+            376,
+            1,
+            568,
+            97
+          ],
+          [
+            56,
+            49,
+            248,
+            145
+          ],
+          [
+            152,
+            49,
+            344,
+            145
+          ],
+          [
+            248,
+            49,
+            440,
+            145
+          ],
+          [
+            344,
+            49,
+            536,
+            145
+          ],
+          [
+            376,
+            49,
+            568,
+            145
+          ],
+          [
+            56,
+            96,
+            248,
+            192
+          ],
+          [
+            152,
+            96,
+            344,
+            192
+          ],
+          [
+            248,
+            96,
+            440,
+            192
+          ],
+          [
+            344,
+            96,
+            536,
+            192
+          ],
+          [
+            376,
+            96,
+            568,
+            192
+          ],
+          [
+            131,
+            1,
+            323,
+            97
+          ],
+          [
+            227,
+            1,
+            419,
+            97
+          ],
+          [
+            323,
+            1,
+            515,
+            97
+          ],
+          [
+            419,
+            1,
+            611,
+            97
+          ],
+          [
+            451,
+            1,
+            643,
+            97
+          ],
+          [
+            131,
+            49,
+            323,
+            145
+          ],
+          [
+            227,
+            49,
+            419,
+            145
+          ],
+          [
+            323,
+            49,
+            515,
+            145
+          ],
+          [
+            419,
+            49,
+            611,
+            145
+          ],
+          [
+            451,
+            49,
+            643,
+            145
+          ],
+          [
+            131,
+            96,
+            323,
+            192
+          ],
+          [
+            227,
+            96,
+            419,
+            192
+          ],
+          [
+            323,
+            96,
+            515,
+            192
+          ],
+          [
+            419,
+            96,
+            611,
+            192
+          ],
+          [
+            451,
+            96,
+            643,
+            192
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "silt",
+          "name": "Алевриты",
+          "legend_id": "F17435_04",
+          "entry_id": "F17435_04",
+          "score": 0.929366409778595,
+          "training_support": "v4"
+        },
+        "label": "Алевриты",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "silt",
+            "name": "Алевриты",
+            "legend_id": "F17435_04",
+            "entry_id": "F17435_04",
+            "score": 0.929366409778595,
+            "training_support": "v4"
+          },
+          {
+            "class_id": "rock_14122b7003",
+            "name": "Супеси",
+            "legend_id": "F17435_05",
+            "entry_id": "F17435_05",
+            "score": 0.042486123740673065,
+            "training_support": "legend_only"
+          },
+          {
+            "class_id": "basalt_dense",
+            "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+            "legend_id": "F17435_01",
+            "entry_id": "F17435_01_v1",
+            "score": 0.009215234778821468,
+            "training_support": "v4"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation"
+        ],
+        "diagnostics": {
+          "window_agreement": 1.0,
+          "margin": 0.8868802785873413,
+          "nonoverlapping_patches": 3,
+          "median_reference_cosine_distance": 0.041730403900146484,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            298,
+            91,
+            346,
+            101
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "updated_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "17435",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 44,
+        "patch_boxes_global": [
+          [
+            1,
+            26,
+            193,
+            122
+          ],
+          [
+            97,
+            26,
+            289,
+            122
+          ],
+          [
+            193,
+            26,
+            385,
+            122
+          ],
+          [
+            289,
+            26,
+            481,
+            122
+          ],
+          [
+            321,
+            26,
+            513,
+            122
+          ],
+          [
+            1,
+            74,
+            193,
+            170
+          ],
+          [
+            97,
+            74,
+            289,
+            170
+          ],
+          [
+            193,
+            74,
+            385,
+            170
+          ],
+          [
+            289,
+            74,
+            481,
+            170
+          ],
+          [
+            321,
+            74,
+            513,
+            170
+          ],
+          [
+            1,
+            96,
+            193,
+            192
+          ],
+          [
+            97,
+            96,
+            289,
+            192
+          ],
+          [
+            193,
+            96,
+            385,
+            192
+          ],
+          [
+            289,
+            96,
+            481,
+            192
+          ],
+          [
+            321,
+            96,
+            513,
+            192
+          ],
+          [
+            37,
+            26,
+            229,
+            122
+          ],
+          [
+            133,
+            26,
+            325,
+            122
+          ],
+          [
+            229,
+            26,
+            421,
+            122
+          ],
+          [
+            325,
+            26,
+            517,
+            122
+          ],
+          [
+            357,
+            26,
+            549,
+            122
+          ],
+          [
+            37,
+            74,
+            229,
+            170
+          ],
+          [
+            133,
+            74,
+            325,
+            170
+          ],
+          [
+            229,
+            74,
+            421,
+            170
+          ],
+          [
+            325,
+            74,
+            517,
+            170
+          ],
+          [
+            357,
+            74,
+            549,
+            170
+          ],
+          [
+            37,
+            96,
+            229,
+            192
+          ],
+          [
+            133,
+            96,
+            325,
+            192
+          ],
+          [
+            229,
+            96,
+            421,
+            192
+          ],
+          [
+            325,
+            96,
+            517,
+            192
+          ],
+          [
+            357,
+            96,
+            549,
+            192
+          ],
+          [
+            112,
+            26,
+            304,
+            122
+          ],
+          [
+            208,
+            26,
+            400,
+            122
+          ],
+          [
+            304,
+            26,
+            496,
+            122
+          ],
+          [
+            400,
+            26,
+            592,
+            122
+          ],
+          [
+            112,
+            74,
+            304,
+            170
+          ],
+          [
+            208,
+            74,
+            400,
+            170
+          ],
+          [
+            304,
+            74,
+            496,
+            170
+          ],
+          [
+            400,
+            74,
+            592,
+            170
+          ],
+          [
+            432,
+            74,
+            624,
+            170
+          ],
+          [
+            112,
+            96,
+            304,
+            192
+          ],
+          [
+            208,
+            96,
+            400,
+            192
+          ],
+          [
+            304,
+            96,
+            496,
+            192
+          ],
+          [
+            400,
+            96,
+            592,
+            192
+          ],
+          [
+            432,
+            96,
+            624,
+            192
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "silt",
+          "name": "Алевриты",
+          "legend_id": "F17435_04",
+          "entry_id": "F17435_04",
+          "score": 0.900673508644104,
+          "training_support": "v4"
+        },
+        "label": "Алевриты",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "silt",
+            "name": "Алевриты",
+            "legend_id": "F17435_04",
+            "entry_id": "F17435_04",
+            "score": 0.900673508644104,
+            "training_support": "v4"
+          },
+          {
+            "class_id": "rock_14122b7003",
+            "name": "Супеси",
+            "legend_id": "F17435_05",
+            "entry_id": "F17435_05",
+            "score": 0.05516885221004486,
+            "training_support": "legend_only"
+          },
+          {
+            "class_id": "basalt_dense",
+            "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+            "legend_id": "F17435_01",
+            "entry_id": "F17435_01_v1",
+            "score": 0.021384550258517265,
+            "training_support": "v4"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation"
+        ],
+        "diagnostics": {
+          "window_agreement": 1.0,
+          "margin": 0.845504641532898,
+          "nonoverlapping_patches": 3,
+          "median_reference_cosine_distance": 0.047954171895980835,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            298,
+            91,
+            346,
+            101
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "original_correct": true,
+      "updated_correct": true
+    },
+    {
+      "region_id": "D040_18108_p010",
+      "split": "val",
+      "target_class": "rock_bdf29c3c99",
+      "target_entry": "F18108_18",
+      "original_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "18108",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 15,
+        "patch_boxes_global": [
+          [
+            1,
+            1,
+            193,
+            53
+          ],
+          [
+            97,
+            1,
+            289,
+            53
+          ],
+          [
+            193,
+            1,
+            385,
+            53
+          ],
+          [
+            289,
+            1,
+            481,
+            53
+          ],
+          [
+            321,
+            1,
+            513,
+            53
+          ],
+          [
+            56,
+            1,
+            248,
+            53
+          ],
+          [
+            152,
+            1,
+            344,
+            53
+          ],
+          [
+            248,
+            1,
+            440,
+            53
+          ],
+          [
+            344,
+            1,
+            536,
+            53
+          ],
+          [
+            376,
+            1,
+            568,
+            53
+          ],
+          [
+            82,
+            1,
+            274,
+            53
+          ],
+          [
+            178,
+            1,
+            370,
+            53
+          ],
+          [
+            274,
+            1,
+            466,
+            53
+          ],
+          [
+            370,
+            1,
+            562,
+            53
+          ],
+          [
+            402,
+            1,
+            594,
+            53
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "rock_bdf29c3c99",
+          "name": "Галечно-песчаные отложения, слабосвязанные",
+          "legend_id": "F18108_18",
+          "entry_id": "F18108_18",
+          "score": 0.4796973466873169,
+          "training_support": "real_regions"
+        },
+        "label": "Галечно-песчаные отложения, слабосвязанные",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "rock_bdf29c3c99",
+            "name": "Галечно-песчаные отложения, слабосвязанные",
+            "legend_id": "F18108_18",
+            "entry_id": "F18108_18",
+            "score": 0.4796973466873169,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_c0a7d2b5b6",
+            "name": "Щебнисто-дресвянистые отложения",
+            "legend_id": "F18108_15",
+            "entry_id": "F18108_15",
+            "score": 0.23493649065494537,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "clay",
+            "name": "Глины",
+            "legend_id": "F18108_07",
+            "entry_id": "F18108_07",
+            "score": 0.05610611289739609,
+            "training_support": "v4"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation",
+          "low_score"
+        ],
+        "diagnostics": {
+          "window_agreement": 0.6666666666666666,
+          "margin": 0.24476085603237152,
+          "nonoverlapping_patches": 3,
+          "median_reference_cosine_distance": 0.19424551725387573,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            273,
+            22,
+            321,
+            32
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "updated_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "18108",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 10,
+        "patch_boxes_global": [
+          [
+            193,
+            1,
+            385,
+            53
+          ],
+          [
+            289,
+            1,
+            481,
+            53
+          ],
+          [
+            321,
+            1,
+            513,
+            53
+          ],
+          [
+            248,
+            1,
+            440,
+            53
+          ],
+          [
+            344,
+            1,
+            536,
+            53
+          ],
+          [
+            376,
+            1,
+            568,
+            53
+          ],
+          [
+            178,
+            1,
+            370,
+            53
+          ],
+          [
+            274,
+            1,
+            466,
+            53
+          ],
+          [
+            370,
+            1,
+            562,
+            53
+          ],
+          [
+            402,
+            1,
+            594,
+            53
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "rock_bdf29c3c99",
+          "name": "Галечно-песчаные отложения, слабосвязанные",
+          "legend_id": "F18108_18",
+          "entry_id": "F18108_18",
+          "score": 0.6695761680603027,
+          "training_support": "real_regions"
+        },
+        "label": "Галечно-песчаные отложения, слабосвязанные",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "rock_bdf29c3c99",
+            "name": "Галечно-песчаные отложения, слабосвязанные",
+            "legend_id": "F18108_18",
+            "entry_id": "F18108_18",
+            "score": 0.6695761680603027,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_c0a7d2b5b6",
+            "name": "Щебнисто-дресвянистые отложения",
+            "legend_id": "F18108_15",
+            "entry_id": "F18108_15",
+            "score": 0.14440062642097473,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_a009365c4f",
+            "name": "Галечно-гравийные отложения",
+            "legend_id": "F18108_16",
+            "entry_id": "F18108_16",
+            "score": 0.0422038808465004,
+            "training_support": "real_regions"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation"
+        ],
+        "diagnostics": {
+          "window_agreement": 1.0,
+          "margin": 0.5251755714416504,
+          "nonoverlapping_patches": 2,
+          "median_reference_cosine_distance": 0.1969742774963379,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            273,
+            22,
+            321,
+            32
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "original_correct": true,
+      "updated_correct": true
+    },
+    {
+      "region_id": "D043_17905_p015",
+      "split": "val",
+      "target_class": "rock_be6db3ef68",
+      "target_entry": "F17905_10",
+      "original_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "17905",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 17,
+        "patch_boxes_global": [
+          [
+            1,
+            1,
+            193,
+            67
+          ],
+          [
+            97,
+            1,
+            289,
+            67
+          ],
+          [
+            193,
+            1,
+            385,
+            67
+          ],
+          [
+            289,
+            1,
+            481,
+            67
+          ],
+          [
+            321,
+            1,
+            513,
+            67
+          ],
+          [
+            56,
+            1,
+            248,
+            67
+          ],
+          [
+            152,
+            1,
+            344,
+            67
+          ],
+          [
+            248,
+            1,
+            440,
+            67
+          ],
+          [
+            344,
+            1,
+            536,
+            67
+          ],
+          [
+            376,
+            1,
+            568,
+            67
+          ],
+          [
+            440,
+            1,
+            632,
+            67
+          ],
+          [
+            472,
+            1,
+            664,
+            67
+          ],
+          [
+            215,
+            1,
+            407,
+            67
+          ],
+          [
+            311,
+            1,
+            503,
+            67
+          ],
+          [
+            407,
+            1,
+            599,
+            67
+          ],
+          [
+            503,
+            1,
+            695,
+            67
+          ],
+          [
+            535,
+            1,
+            727,
+            67
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "rock_be6db3ef68",
+          "name": "Песчано-дресвянистые отложения",
+          "legend_id": "F17905_10",
+          "entry_id": "F17905_10",
+          "score": 0.37732863426208496,
+          "training_support": "real_regions"
+        },
+        "label": "Песчано-дресвянистые отложения",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "rock_be6db3ef68",
+            "name": "Песчано-дресвянистые отложения",
+            "legend_id": "F17905_10",
+            "entry_id": "F17905_10",
+            "score": 0.37732863426208496,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_487f8035a0",
+            "name": "Туфопесчаники разнозернистые",
+            "legend_id": "F17905_04",
+            "entry_id": "F17905_04",
+            "score": 0.24924589693546295,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_90cb05c732",
+            "name": "Пески алевритистые",
+            "legend_id": "F17905_08",
+            "entry_id": "F17905_08",
+            "score": 0.17254690825939178,
+            "training_support": "real_regions"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation",
+          "low_score",
+          "small_class_margin"
+        ],
+        "diagnostics": {
+          "window_agreement": 0.6470588235294118,
+          "margin": 0.128082737326622,
+          "nonoverlapping_patches": 3,
+          "median_reference_cosine_distance": 0.14461421966552734,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            340,
+            29,
+            388,
+            39
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "updated_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "17905",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 17,
+        "patch_boxes_global": [
+          [
+            1,
+            1,
+            193,
+            67
+          ],
+          [
+            97,
+            1,
+            289,
+            67
+          ],
+          [
+            193,
+            1,
+            385,
+            67
+          ],
+          [
+            289,
+            1,
+            481,
+            67
+          ],
+          [
+            321,
+            1,
+            513,
+            67
+          ],
+          [
+            56,
+            1,
+            248,
+            67
+          ],
+          [
+            152,
+            1,
+            344,
+            67
+          ],
+          [
+            248,
+            1,
+            440,
+            67
+          ],
+          [
+            344,
+            1,
+            536,
+            67
+          ],
+          [
+            376,
+            1,
+            568,
+            67
+          ],
+          [
+            440,
+            1,
+            632,
+            67
+          ],
+          [
+            472,
+            1,
+            664,
+            67
+          ],
+          [
+            215,
+            1,
+            407,
+            67
+          ],
+          [
+            311,
+            1,
+            503,
+            67
+          ],
+          [
+            407,
+            1,
+            599,
+            67
+          ],
+          [
+            503,
+            1,
+            695,
+            67
+          ],
+          [
+            535,
+            1,
+            727,
+            67
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "rock_be6db3ef68",
+          "name": "Песчано-дресвянистые отложения",
+          "legend_id": "F17905_10",
+          "entry_id": "F17905_10",
+          "score": 0.37732863426208496,
+          "training_support": "real_regions"
+        },
+        "label": "Песчано-дресвянистые отложения",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "rock_be6db3ef68",
+            "name": "Песчано-дресвянистые отложения",
+            "legend_id": "F17905_10",
+            "entry_id": "F17905_10",
+            "score": 0.37732863426208496,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_487f8035a0",
+            "name": "Туфопесчаники разнозернистые",
+            "legend_id": "F17905_04",
+            "entry_id": "F17905_04",
+            "score": 0.24924589693546295,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_90cb05c732",
+            "name": "Пески алевритистые",
+            "legend_id": "F17905_08",
+            "entry_id": "F17905_08",
+            "score": 0.17254690825939178,
+            "training_support": "real_regions"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation",
+          "low_score",
+          "small_class_margin"
+        ],
+        "diagnostics": {
+          "window_agreement": 0.6470588235294118,
+          "margin": 0.128082737326622,
+          "nonoverlapping_patches": 3,
+          "median_reference_cosine_distance": 0.14461421966552734,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            340,
+            29,
+            388,
+            39
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "original_correct": true,
+      "updated_correct": true
+    },
+    {
+      "region_id": "D044_17905_p015",
+      "split": "val",
+      "target_class": "rock_f58bcc9acf",
+      "target_entry": "F17905_14",
+      "original_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "17905",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 3,
+        "patch_boxes_global": [
+          [
+            1,
+            1,
+            193,
+            67
+          ],
+          [
+            97,
+            1,
+            289,
+            67
+          ],
+          [
+            150,
+            1,
+            342,
+            67
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "rock_f58bcc9acf",
+          "name": "Щебеночник",
+          "legend_id": "F17905_14",
+          "entry_id": "F17905_14",
+          "score": 0.4758698642253876,
+          "training_support": "real_regions"
+        },
+        "label": "Щебеночник",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "rock_f58bcc9acf",
+            "name": "Щебеночник",
+            "legend_id": "F17905_14",
+            "entry_id": "F17905_14",
+            "score": 0.4758698642253876,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_c38e739c87",
+            "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+            "legend_id": "F17905_02",
+            "entry_id": "F17905_02",
+            "score": 0.26227250695228577,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_02796aaa84",
+            "name": "Пепловые туфы",
+            "legend_id": "F17905_03",
+            "entry_id": "F17905_03",
+            "score": 0.08700487017631531,
+            "training_support": "legend_only"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation",
+          "low_score",
+          "insufficient_spatial_evidence"
+        ],
+        "diagnostics": {
+          "window_agreement": 1.0,
+          "margin": 0.2135973572731018,
+          "nonoverlapping_patches": 1,
+          "median_reference_cosine_distance": 0.060948967933654785,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            147,
+            29,
+            195,
+            39
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "updated_mask": {
+        "model_version": "v4_all_layers_masks_connected_01",
+        "legend_part": "17905",
+        "geometry": "layer",
+        "scoring_head_weight": 0.5,
+        "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+        "window_count": 3,
+        "patch_boxes_global": [
+          [
+            1,
+            1,
+            193,
+            67
+          ],
+          [
+            97,
+            1,
+            289,
+            67
+          ],
+          [
+            150,
+            1,
+            342,
+            67
+          ]
+        ],
+        "status": "candidate",
+        "candidate": {
+          "class_id": "rock_f58bcc9acf",
+          "name": "Щебеночник",
+          "legend_id": "F17905_14",
+          "entry_id": "F17905_14",
+          "score": 0.4758698642253876,
+          "training_support": "real_regions"
+        },
+        "label": "Щебеночник",
+        "prediction": null,
+        "top3": [
+          {
+            "class_id": "rock_f58bcc9acf",
+            "name": "Щебеночник",
+            "legend_id": "F17905_14",
+            "entry_id": "F17905_14",
+            "score": 0.4758698642253876,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_c38e739c87",
+            "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+            "legend_id": "F17905_02",
+            "entry_id": "F17905_02",
+            "score": 0.26227250695228577,
+            "training_support": "real_regions"
+          },
+          {
+            "class_id": "rock_02796aaa84",
+            "name": "Пепловые туфы",
+            "legend_id": "F17905_03",
+            "entry_id": "F17905_03",
+            "score": 0.08700487017631531,
+            "training_support": "legend_only"
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "expanded_head_requires_field_validation",
+          "low_score",
+          "insufficient_spatial_evidence"
+        ],
+        "diagnostics": {
+          "window_agreement": 1.0,
+          "margin": 0.2135973572731018,
+          "nonoverlapping_patches": 1,
+          "median_reference_cosine_distance": 0.060948967933654785,
+          "score_note": "Conditional head/reference score, not a calibrated probability"
+        },
+        "context": {
+          "mode": "multiple_contexts_in_seeded_component",
+          "seed_bbox": [
+            147,
+            29,
+            195,
+            39
+          ],
+          "coordinate_frame": "supplied sheet pixels"
+        }
+      },
+      "original_correct": true,
+      "updated_correct": true
+    }
+  ],
+  "method": "Same retained regions, corrected labels, fixed model and updated TRAIN reference bank; compare original support mask/seed versus audited mask/seed.",
+  "not_an_unseen_benchmark": true,
+  "field_plan_sha256": "3fb562a303ffb7c7d429353b9a21670befe3fdede0b4b305a484e25e4aaa2278",
+  "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+  "reference_bank_sha256": "2916ea0bbc3b599f213027ea27396447b391ecb58feccbe73de1c0bc8bffc011",
+  "all_results_require_review": true
+}

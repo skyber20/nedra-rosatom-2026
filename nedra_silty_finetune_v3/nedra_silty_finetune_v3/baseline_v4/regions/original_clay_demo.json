@@ -1,0 +1,12 @@
+[
+  {
+    "region": "original_clay_demo",
+    "bbox": [
+      270,
+      63,
+      366,
+      111
+    ],
+    "layer_mask": "clay_mask.png"
+  }
+]

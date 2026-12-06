@@ -1,0 +1,13 @@
+{
+  "source_weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+  "new_weights_sha256": "fd08ef0ab7721b3c454a616acfe7659a5210a089f040e8c86256f6cc93b01f4e",
+  "changed_parameters": [
+    "model.10.linear.weight",
+    "model.10.linear.bias"
+  ],
+  "encoder_parameters_exactly_equal": true,
+  "old_feature_array_sha256": "b64339fadd198bf4591ec82f9413a16ed18b156ff2fe0b7536d1d27960fe59fa",
+  "new_feature_array_sha256": "b64339fadd198bf4591ec82f9413a16ed18b156ff2fe0b7536d1d27960fe59fa",
+  "maximum_feature_absolute_change": 0.0,
+  "feature_rows": 894
+}

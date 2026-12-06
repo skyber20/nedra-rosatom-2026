@@ -1,0 +1,413 @@
+{
+  "inventory_regions": 113,
+  "quarantined_regions": 11,
+  "regions": 102,
+  "new_classes_with_real_training": 15,
+  "regions_by_split": {
+    "train": 79,
+    "val": 11,
+    "legacy_test": 6,
+    "test": 6
+  },
+  "windows_by_split": {
+    "train": 619,
+    "val": 128,
+    "legacy_test": 85,
+    "test": 62
+  },
+  "classes": [
+    {
+      "class_id": "rock_15886115c1",
+      "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+      "regions_by_split": {
+        "train": 4,
+        "val": 0,
+        "test": 1,
+        "legacy_test": 1
+      },
+      "pages": [
+        "18108:16",
+        "18108:2",
+        "18108:3",
+        "18108:6",
+        "18118:23",
+        "18118:3"
+      ],
+      "windows_by_split": {
+        "train": 107,
+        "val": 0,
+        "test": 8,
+        "legacy_test": 39
+      }
+    },
+    {
+      "class_id": "rock_1bd13d2dad",
+      "name": "Базальты крупнопористые, пузыристые, шлаковидные",
+      "regions_by_split": {
+        "train": 1,
+        "val": 0,
+        "test": 0,
+        "legacy_test": 0
+      },
+      "pages": [
+        "17363:8"
+      ],
+      "windows_by_split": {
+        "train": 29,
+        "val": 0,
+        "test": 0,
+        "legacy_test": 0
+      }
+    },
+    {
+      "class_id": "rock_42c5e08b01",
+      "name": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)",
+      "regions_by_split": {
+        "train": 4,
+        "val": 0,
+        "test": 0,
+        "legacy_test": 0
+      },
+      "pages": [
+        "18108:21",
+        "18108:3",
+        "18108:31",
+        "18108:6"
+      ],
+      "windows_by_split": {
+        "train": 25,
+        "val": 0,
+        "test": 0,
+        "legacy_test": 0
+      }
+    },
+    {
+      "class_id": "rock_487f8035a0",
+      "name": "Туфопесчаники разнозернистые",
+      "regions_by_split": {
+        "train": 1,
+        "val": 0,
+        "test": 0,
+        "legacy_test": 0
+      },
+      "pages": [
+        "17905:14"
+      ],
+      "windows_by_split": {
+        "train": 19,
+        "val": 0,
+        "test": 0,
+        "legacy_test": 0
+      }
+    },
+    {
+      "class_id": "rock_54307145cb",
+      "name": "Гранодиориты",
+      "regions_by_split": {
+        "train": 3,
+        "val": 0,
+        "test": 0,
+        "legacy_test": 0
+      },
+      "pages": [
+        "17363:12",
+        "17363:9",
+        "18108:23"
+      ],
+      "windows_by_split": {
+        "train": 68,
+        "val": 0,
+        "test": 0,
+        "legacy_test": 0
+      }
+    },
+    {
+      "class_id": "rock_8506fd28ae",
+      "name": "Гравелисто-галечные отложения",
+      "regions_by_split": {
+        "train": 1,
+        "val": 0,
+        "test": 0,
+        "legacy_test": 0
+      },
+      "pages": [
+        "17905:12"
+      ],
+      "windows_by_split": {
+        "train": 23,
+        "val": 0,
+        "test": 0,
+        "legacy_test": 0
+      }
+    },
+    {
+      "class_id": "rock_868d7e974c",
+      "name": "Пески глинистые",
+      "regions_by_split": {
+        "train": 3,
+        "val": 1,
+        "test": 0,
+        "legacy_test": 0
+      },
+      "pages": [
+        "17363:1",
+        "17905:3",
+        "17905:5",
+        "17905:9"
+      ],
+      "windows_by_split": {
+        "train": 42,
+        "val": 10,
+        "test": 0,
+        "legacy_test": 0
+      }
+    },
+    {
+      "class_id": "rock_89565cbeec",
+      "name": "Пески глинистые, слабосвязанные",
+      "regions_by_split": {
+        "train": 0,
+        "val": 0,
+        "test": 1,
+        "legacy_test": 0
+      },
+      "pages": [
+        "18118:18"
+      ],
+      "windows_by_split": {
+        "train": 0,
+        "val": 0,
+        "test": 22,
+        "legacy_test": 0
+      }
+    },
+    {
+      "class_id": "rock_90cb05c732",
+      "name": "Пески алевритистые",
+      "regions_by_split": {
+        "train": 1,
+        "val": 0,
+        "test": 0,
+        "legacy_test": 0
+      },
+      "pages": [
+        "17905:7"
+      ],
+      "windows_by_split": {
+        "train": 10,
+        "val": 0,
+        "test": 0,
+        "legacy_test": 0
+      }
+    },
+    {
+      "class_id": "rock_a009365c4f",
+      "name": "Галечно-гравийные отложения",
+      "regions_by_split": {
+        "train": 1,
+        "val": 0,
+        "test": 0,
+        "legacy_test": 0
+      },
+      "pages": [
+        "18108:29"
+      ],
+      "windows_by_split": {
+        "train": 12,
+        "val": 0,
+        "test": 0,
+        "legacy_test": 0
+      }
+    },
+    {
+      "class_id": "rock_bdf29c3c99",
+      "name": "Галечно-песчаные отложения, слабосвязанные",
+      "regions_by_split": {
+        "train": 6,
+        "val": 2,
+        "test": 0,
+        "legacy_test": 0
+      },
+      "pages": [
+        "18108:10",
+        "18108:11",
+        "18108:16",
+        "18108:2",
+        "18108:3",
+        "18108:31",
+        "18108:33",
+        "18108:7"
+      ],
+      "windows_by_split": {
+        "train": 143,
+        "val": 11,
+        "test": 0,
+        "legacy_test": 0
+      }
+    },
+    {
+      "class_id": "rock_be6db3ef68",
+      "name": "Песчано-дресвянистые отложения",
+      "regions_by_split": {
+        "train": 3,
+        "val": 1,
+        "test": 0,
+        "legacy_test": 0
+      },
+      "pages": [
+        "17905:15",
+        "17905:5",
+        "17905:8",
+        "17905:9"
+      ],
+      "windows_by_split": {
+        "train": 17,
+        "val": 9,
+        "test": 0,
+        "legacy_test": 0
+      }
+    },
+    {
+      "class_id": "rock_c0a7d2b5b6",
+      "name": "Щебнисто-дресвянистые отложения",
+      "regions_by_split": {
+        "train": 3,
+        "val": 0,
+        "test": 2,
+        "legacy_test": 2
+      },
+      "pages": [
+        "18108:11",
+        "18108:13",
+        "18108:2",
+        "18118:15",
+        "18118:18",
+        "18118:3",
+        "18118:32"
+      ],
+      "windows_by_split": {
+        "train": 15,
+        "val": 0,
+        "test": 17,
+        "legacy_test": 4
+      }
+    },
+    {
+      "class_id": "rock_c111f43faa",
+      "name": "Пески алевритистые, слабосвязанные",
+      "regions_by_split": {
+        "train": 41,
+        "val": 2,
+        "test": 1,
+        "legacy_test": 1
+      },
+      "pages": [
+        "18108:4",
+        "18118:18",
+        "18118:3",
+        "2:11",
+        "2:30",
+        "2:35",
+        "2:39",
+        "2:40"
+      ],
+      "windows_by_split": {
+        "train": 41,
+        "val": 14,
+        "test": 10,
+        "legacy_test": 8
+      }
+    },
+    {
+      "class_id": "rock_c38e739c87",
+      "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+      "regions_by_split": {
+        "train": 5,
+        "val": 1,
+        "test": 0,
+        "legacy_test": 0
+      },
+      "pages": [
+        "17363:1",
+        "17363:13",
+        "17363:14",
+        "17905:3",
+        "17905:5",
+        "17905:7"
+      ],
+      "windows_by_split": {
+        "train": 57,
+        "val": 11,
+        "test": 0,
+        "legacy_test": 0
+      }
+    },
+    {
+      "class_id": "rock_f1453e6b20",
+      "name": "Глинисто-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+      "regions_by_split": {
+        "train": 0,
+        "val": 1,
+        "test": 0,
+        "legacy_test": 0
+      },
+      "pages": [
+        "17905:3"
+      ],
+      "windows_by_split": {
+        "train": 0,
+        "val": 5,
+        "test": 0,
+        "legacy_test": 0
+      }
+    },
+    {
+      "class_id": "rock_f58bcc9acf",
+      "name": "Щебеночник",
+      "regions_by_split": {
+        "train": 2,
+        "val": 1,
+        "test": 0,
+        "legacy_test": 0
+      },
+      "pages": [
+        "17905:15",
+        "17905:8",
+        "17905:9"
+      ],
+      "windows_by_split": {
+        "train": 11,
+        "val": 3,
+        "test": 0,
+        "legacy_test": 0
+      }
+    },
+    {
+      "class_id": "silt",
+      "name": "Алевриты",
+      "regions_by_split": {
+        "train": 0,
+        "val": 2,
+        "test": 1,
+        "legacy_test": 2
+      },
+      "pages": [
+        "17435:12",
+        "17435:3",
+        "18118:21",
+        "18118:23",
+        "18118:7"
+      ],
+      "windows_by_split": {
+        "train": 0,
+        "val": 65,
+        "test": 5,
+        "legacy_test": 34
+      }
+    }
+  ],
+  "reserved_real_test_pdf": "18118",
+  "validation_page_split_note": "Whole pages assigned by split_plan.json; original val pages also retained. Validation PDFs can share different pages with training. New test uses only pages 18118:18,23,28,32. Prior test is legacy_test.",
+  "frequency_note": "Selected diverse interiors, not an exhaustive frequency ranking. Region/page counts are observations; window counts are correlated.",
+  "provenance_warning": "Assistant visual legend matching; provisional, no expert geologist approval. Only interiors annotated. v4 backbone and old-bank provenance is incomplete. All supplied legend references remain available, including the reserved document legend."
+}

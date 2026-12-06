@@ -1,0 +1,23 @@
+{
+  "files_sha256": {
+    "model/weights.pt": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+    "real_data/annotations.json": "1cd45a418037d6fe4ba1e913d4cbeb68408dc3451903060d9e9efd0124c36608",
+    "real_data/manifest.csv": "910456ba13cd207fc1a03f56f51457793abd7ffd63d033c53c73786780ef5601",
+    "real_data/features.npz": "b91a215d6e8960ff3b83bbe348f8e898e1abebb031ab058f6fdb801a1589043c",
+    "mask_support.py": "18afa0d9a1c23285378933ffcf90f9f87007473966cc4012f77b24e66492e55c",
+    "stable_windows.py": "c8798e901a039de6ca66a602a48809baf8c2b91dcf12a3d4e82c344018ff5263",
+    "window_config.json": "f76b7c3de91316c11aeadf3beaee5b2d6ae272baa0f012f0cdff641d762635a2",
+    "baseline_v4/windows.py": "f682bc5cb97310d3262c9b600107b91b557da62c236d161ba0696935d323f316",
+    "baseline_v4/lithology/evidence.py": "81d83f93b1ff783fbe34386f4204e71c177a32be6f4860b2aad5342f534c7692"
+  },
+  "windows": 839,
+  "feature_dimensions": 1280,
+  "mask_component_selection": "same seeded_component in preparation and inference",
+  "environment": {
+    "torch": "2.5.1+cpu",
+    "torchvision": "0.20.1+cpu",
+    "ultralytics": "8.4.227",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0"
+  }
+}

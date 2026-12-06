@@ -1,0 +1,23 @@
+{
+  "3": "Crosses a layer boundary",
+  "6": "Boundary and chemical labels; no identifiable triangle",
+  "8": "Ordinary dots without diagnostic silt strokes",
+  "9": "Crosses two layers",
+  "12": "Fine dot fill; geological subtype ambiguous",
+  "18": "Dashed boundary; missing diagnostic wavy pattern",
+  "22": "Dots only; no diagnostic silt strokes",
+  "29": "Mixed red ore boundary; insufficient diagnostic dots",
+  "30": "Ordinary sand, not clayey sand",
+  "31": "Silt without diagnostic supes dots",
+  "32": "Silt without diagnostic supes dots",
+  "33": "Water line and silt; not supes",
+  "34": "Mixed lens and layer boundary",
+  "41": "Mixed lens and layer boundary",
+  "43": "Mixed lens and layer boundary",
+  "45": "Layer too thin to keep intact diagnostic symbols",
+  "47": "Crosses basement boundary",
+  "46": "Boundary rather than an intact silt interior",
+  "48": "Mixed wavy-grus lenses; subtype ambiguous",
+  "5": "The only clear line is a logging overlay, not a diagnostic lithology stroke",
+  "51": "Native height after boundary erosion is below the 20-pixel inference minimum"
+}

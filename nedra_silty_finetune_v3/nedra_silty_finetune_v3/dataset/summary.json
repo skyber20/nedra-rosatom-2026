@@ -1,0 +1,17 @@
+{
+  "original_legend_entries": 207,
+  "expanded_entries": 230,
+  "classes": 82,
+  "augmented_views": 11040,
+  "synthetic_split_warning": "The same legend cell is used in train/val/test with different deterministic transformations. These splits measure augmentation robustness, NOT independent section accuracy.",
+  "entries_by_part": {
+    "1": 33,
+    "17363": 31,
+    "17435": 19,
+    "17905": 24,
+    "18108": 29,
+    "18118": 21,
+    "2": 37,
+    "3": 36
+  }
+}

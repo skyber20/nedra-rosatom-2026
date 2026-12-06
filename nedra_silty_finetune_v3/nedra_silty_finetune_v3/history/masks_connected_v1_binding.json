@@ -1,0 +1,23 @@
+{
+  "version": "v4_all_layers_masks_connected_01",
+  "files_sha256": {
+    "model/weights.pt": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+    "model/references.npz": "2916ea0bbc3b599f213027ea27396447b391ecb58feccbe73de1c0bc8bffc011",
+    "model/catalog.json": "8a9225ce1fcd5eac648fb7a317444b6c452dba7bdbcfbc5e5ebba5acce406c35",
+    "model/scoring.json": "4ca63aa6bc73e54f371c0c20921b012228216e132a47b5db49b52352275c781e",
+    "real_data/annotations.json": "1cd45a418037d6fe4ba1e913d4cbeb68408dc3451903060d9e9efd0124c36608",
+    "real_data/manifest.csv": "8f6b2568cc873f198a2319f30c291cd87b70e5c49c15300026446008b2481c19",
+    "real_data/features.npz": "e807dfdfad2dbed10d1f4c1141abed1205cbbf7e5d5afac4f915a4cc727aaea1",
+    "real_data/features_meta.json": "0b2a8e5cfd5e651e67c577a0bdaffb3bf641a524ae5ad068f7de4d3236575fd0",
+    "mask_support.py": "18afa0d9a1c23285378933ffcf90f9f87007473966cc4012f77b24e66492e55c",
+    "baseline_v4/windows.py": "f682bc5cb97310d3262c9b600107b91b557da62c236d161ba0696935d323f316",
+    "all_layers.py": "b8d89c7bece80c841ac67fca087d94f3d1a74fdde7abe6596833bc9a8fea46ff"
+  },
+  "train_regions": 38,
+  "train_windows": 881,
+  "known_legend_references": 7360,
+  "new_bank_entries": 8241,
+  "classes_with_this_dataset_train": 14,
+  "weights_unchanged": true,
+  "accuracy_evaluation_run": false
+}

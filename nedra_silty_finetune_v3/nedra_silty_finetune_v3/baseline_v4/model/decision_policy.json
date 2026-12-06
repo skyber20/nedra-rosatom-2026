@@ -1,0 +1,69 @@
+{
+  "version": "4.0-matched-windows",
+  "image_size": 256,
+  "patch_size": [
+    192,
+    96
+  ],
+  "weights": "weights/lithology.pt",
+  "weights_sha256": "be02902d57be4fcf71af2e8fdd21d68fd1789eafc5d8742d2f2e256de83beed1",
+  "reference_bank": "texture_references.npz",
+  "reference_bank_sha256": "922051ab85ce346db3a01427ff66ce2b0affdd4b647d77722fdd53f1e328420e",
+  "neighbors": 5,
+  "min_score": 0.7,
+  "min_margin": 0.2,
+  "min_window_agreement": 0.75,
+  "min_reference_support": 0.75,
+  "min_reference_in_range": 0.75,
+  "min_nonoverlapping_patches": 2,
+  "class_distance_limits": {
+    "basalt_dense": 0.04580368101596832,
+    "clay": 0.053500909358263016,
+    "metamorph_sandstone": 0.038848116993904114,
+    "sand_varigrained": 0.060747984796762466,
+    "silt": 0.07176096737384796,
+    "weathered_basement": 0.11221416294574738,
+    "tuff_coarse": 0.2135409563779831,
+    "granite_leucocratic": 0.04548990726470947
+  },
+  "calibration": "Correlated held-out source-bank features and mask-aware PDF18118 windows. Granite uses train LOO.",
+  "validation_warning": "Old bank validation is correlated. PDF17435 not used for head training or distance calibration. Historical backbone training pages unknown.",
+  "review_only_classes": [
+    "tuff_coarse",
+    "granite_leucocratic"
+  ],
+  "distance_limit_sources": {
+    "basalt_dense": {
+      "method": "validation_95th_percentile_plus_0.02",
+      "examples": 52
+    },
+    "clay": {
+      "method": "validation_95th_percentile_plus_0.02",
+      "examples": 33
+    },
+    "metamorph_sandstone": {
+      "method": "validation_95th_percentile_plus_0.02",
+      "examples": 44
+    },
+    "sand_varigrained": {
+      "method": "validation_95th_percentile_plus_0.02",
+      "examples": 33
+    },
+    "silt": {
+      "method": "validation_95th_percentile_plus_0.02",
+      "examples": 26
+    },
+    "weathered_basement": {
+      "method": "validation_95th_percentile_plus_0.02",
+      "examples": 92
+    },
+    "tuff_coarse": {
+      "method": "validation_95th_percentile_plus_0.02",
+      "examples": 42
+    },
+    "granite_leucocratic": {
+      "method": "train_leave_one_out_95th_percentile_plus_0.02",
+      "examples": 162
+    }
+  }
+}

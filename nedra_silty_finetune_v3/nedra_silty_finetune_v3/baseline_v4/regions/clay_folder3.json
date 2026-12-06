@@ -1,0 +1,12 @@
+[
+  {
+    "region": "clay_folder3",
+    "bbox": [
+      552,
+      80,
+      600,
+      90
+    ],
+    "layer_mask": "clay_folder3_mask.png"
+  }
+]

@@ -1,0 +1,8 @@
+BASELINE 9 0.6825396825396824 -0.6221442700687002
+CANDIDATE 0 8 stability 1.0 log -0.6406 train 382
+CANDIDATE 1 8 stability 1.0 log -0.6406 train 382
+CANDIDATE 2 8 stability 1.0 log -0.6406 train 382
+CANDIDATE 3 8 stability 1.0 log -0.6347 train 203
+CANDIDATE 4 8 stability 1.0 log -0.6347 train 203
+CANDIDATE 5 8 stability 1.0 log -0.6347 train 203
+LOCKED legacy

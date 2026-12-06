@@ -1,0 +1,32 @@
+{
+  "version": "v4_clean_silty_finetune_03",
+  "files_sha256": {
+    "model/weights.pt": "fd08ef0ab7721b3c454a616acfe7659a5210a089f040e8c86256f6cc93b01f4e",
+    "model/references.npz": "b3153a7a7316dd01a751586c6ae9d942bf78ef7c9ceaa9691f3a87571fa63b89",
+    "model/catalog.json": "185a19bd46d2c83bf773b2862fbca7234d0e26a36c287b68307059aa364f6ae8",
+    "model/scoring.json": "deb84ad51ad2fed437a60c5a518b87151ad84b7b8d218dafd3f4b3b2bc5d8a2e",
+    "real_data/annotations.json": "fb6dc1ecf05f06b38fb9c2473f61da5c71b29a4f6a72dde2c48ad1269aa32866",
+    "real_data/manifest.csv": "9e880dd5d98467b4db96ff5f999f7c31aaddc01a635c61cba9f69d42b2252ec0",
+    "real_data/features.npz": "21af89e45e76e7a929dabe671807d87432f3cf2e52b54723ca5c3287cb262034",
+    "real_data/features_meta.json": "f40033533f59c9ab403a30a52573436ff53f8291547d3752b31693756befda3f",
+    "stable_windows.py": "c8798e901a039de6ca66a602a48809baf8c2b91dcf12a3d4e82c344018ff5263",
+    "window_config.json": "f76b7c3de91316c11aeadf3beaee5b2d6ae272baa0f012f0cdff641d762635a2",
+    "mask_support.py": "18afa0d9a1c23285378933ffcf90f9f87007473966cc4012f77b24e66492e55c",
+    "all_layers.py": "ca64b8c0fa88426de670f5b04577ff64a881a2b26933c67351b6bb9c522797e4",
+    "new_data/annotations.json": "8c61a9e50c107e58c8d516c0e3e1a6237264e7115b4095721be405bd2a20332d",
+    "new_data/label_lock.json": "45c286d85f375d137396b90f8687eb78ec8cefa8aef72c11f5e2368db54d4cf3",
+    "training/silty/selection_lock.json": "fe7a7ed018a9e502f71ed933238530b7a9d7c1e5017b7d56dc5b02178fb63575"
+  },
+  "train_regions": 79,
+  "train_windows": 619,
+  "known_legend_references": 7360,
+  "new_bank_entries": 7979,
+  "classes_with_this_dataset_train": 15,
+  "weights_trained": true,
+  "encoder_unchanged": true,
+  "head_changed_rows": [
+    "rock_c111f43faa"
+  ],
+  "new_clean_native_train_regions": 41,
+  "new_clean_train_parent_groups": 4
+}

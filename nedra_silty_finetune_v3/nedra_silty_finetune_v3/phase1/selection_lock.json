@@ -1,0 +1,9 @@
+{
+  "selected_id": "legacy",
+  "parameters": null,
+  "selection_sha256": "d8bd66672f322f1754ed3317ec91828937d3a89d51187e86e0781116602e5ae1",
+  "protocol_sha256": "5f5a1c4460c1ac463641ffc093d06e9e223eb00bcb35e9d54ff2a7c0af51aae8",
+  "source_weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+  "source_bank_sha256": "2916ea0bbc3b599f213027ea27396447b391ecb58feccbe73de1c0bc8bffc011",
+  "train_val_only": true
+}

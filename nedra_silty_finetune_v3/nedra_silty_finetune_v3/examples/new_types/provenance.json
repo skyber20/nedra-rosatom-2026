@@ -1,0 +1,23 @@
+{
+  "section17905": {
+    "source": "nedra_yolo_expanded/pages/17905_p009.png",
+    "sha256": "6f391584b71c3aea319511b547eb725c892f2bc256cf472cabdfa50edebabfe4",
+    "crop_bbox": [
+      1700,
+      1170,
+      3900,
+      1450
+    ]
+  },
+  "granodiorite": {
+    "source": "nedra_yolo_expanded/pages/17363_p009.png",
+    "sha256": "61b24ca310d2ca14aedc1c16864a965c2ab4dd1d10417f2bf0c6b60271894a2d",
+    "crop_bbox": [
+      350,
+      1965,
+      900,
+      2400
+    ]
+  },
+  "warning": "These regions were visually selected for a small smoke check after training. They are not used for weight fitting. PDF17363 occurs in old-class training at other positions."
+}

@@ -1,0 +1,13 @@
+test_inventory_coordinates_and_splits_preserved (test_mask_audit.MaskAuditTests.test_inventory_coordinates_and_splits_preserved) ... ok
+test_labels_and_explicit_basalt_correction (test_mask_audit.MaskAuditTests.test_labels_and_explicit_basalt_correction) ... ok
+test_manifest_hashes_bounds_coordinates_and_mask_support (test_mask_audit.MaskAuditTests.test_manifest_hashes_bounds_coordinates_and_mask_support) ... ok
+test_masks_binary_dimensioned_and_only_exclude (test_mask_audit.MaskAuditTests.test_masks_binary_dimensioned_and_only_exclude) ... ok
+test_no_exact_windows_shared_across_splits (test_mask_audit.MaskAuditTests.test_no_exact_windows_shared_across_splits) ... ok
+test_quarantine_and_train_flag (test_mask_audit.MaskAuditTests.test_quarantine_and_train_flag) ... ok
+test_reconstruction_matches_prepared_windows (test_mask_audit.MaskAuditTests.test_reconstruction_matches_prepared_windows) ... ok
+test_seed_selects_only_intended_component (test_mask_audit.MaskAuditTests.test_seed_selects_only_intended_component) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.509s
+
+OK

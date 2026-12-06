@@ -1,0 +1,71 @@
+﻿region,split,status,reason,entry_before,entry_after,mask_changed_pixels,mask_coverage,seed_changed,windows
+R001_18108_p003,train,active_provisional,,F18108_13,F18108_13,0,1.0,False,74
+R002_18108_p003,train,active_provisional,saturated overlay ink excluded in visually reviewed crop; pale fill retained,F18108_18,F18108_18,3364,0.9894656741937201,False,96
+R004_18108_p003,train,active_provisional,saturated overlay ink excluded in visually reviewed crop; pale fill retained,F18108_20,F18108_20,893,0.9884589536807279,False,30
+R007_18108_p013,train,active_provisional,,F18108_15,F18108_15,0,1.0,False,3
+R010_18108_p021,train,active_provisional,,F18108_20,F18108_20,0,1.0,False,2
+R011_18108_p031,train,active_provisional,,F18108_18,F18108_18,0,1.0,False,21
+R013_18108_p031,train,active_provisional,,F18108_20,F18108_20,0,1.0,False,4
+R014_18108_p007,val,active_provisional,,F18108_18,F18108_18,0,1.0,False,3
+R015_17363_p001,train,active_provisional,,F17363_02,F17363_02,0,1.0,False,29
+R016_17363_p001,train,active_provisional,,F17363_10,F17363_10,0,1.0,False,35
+R017_17363_p009,train,active_provisional,,F17363_24_v2,F17363_24_v2,0,1.0,False,48
+R019_17363_p013,train,active_provisional,,F17363_02,F17363_02,0,1.0,False,2
+R020_17905_p003,val,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F17905_02,F17905_02,4215,0.8333333333333334,False,19
+R021_17905_p003,val,active_provisional,,F17905_09,F17905_09,0,1.0,False,19
+R023_17905_p003,val,active_provisional,,F17905_11,F17905_11,0,1.0,False,4
+R024_17905_p007,train,active_provisional,,F17905_02,F17905_02,0,1.0,False,27
+R025_17905_p007,train,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F17905_08,F17905_08,7925,0.8301725061609343,True,9
+R026_17905_p009,train,active_provisional,,F17905_10,F17905_10,0,1.0,False,4
+R027_17905_p009,train,active_provisional,,F17905_09,F17905_09,0,1.0,False,2
+R028_17905_p009,train,active_provisional,,F17905_14,F17905_14,0,1.0,False,4
+R035_18118_p003,legacy_test,active_provisional,,F18118_11,F18118_11,0,1.0,False,63
+R036_18118_p003,legacy_test,active_provisional,,F18118_10,F18118_10,0,1.0,False,15
+R037_18118_p003,legacy_test,active_provisional,,F18118_13,F18118_13,0,1.0,False,2
+R038_18118_p007,legacy_test,active_provisional,visually reviewed contact/text/arrow rectangles excluded; saturated overlay ink excluded in visually reviewed crop; pale fill retained,F18118_06,F18118_06,5666,0.9548158662817589,False,49
+R039_18118_p007,legacy_test,quarantined,27px high; arrow and line leave too little clean diagnostic texture,F18118_16,F18118_16,0,1.0,False,0
+R040_18118_p007,legacy_test,quarantined,"47px high; long line, arrows and markers; diagnostic glyph support uncertain",F18118_11,F18118_11,0,1.0,False,0
+R042_18118_p015,legacy_test,active_provisional,visually reviewed contact/text/arrow rectangles excluded; saturated overlay ink excluded in visually reviewed crop; pale fill retained,F18118_13,F18118_13,5580,0.7448326321565758,True,5
+R044_18118_p021,legacy_test,active_provisional,visually reviewed contact/text/arrow rectangles excluded; saturated overlay ink excluded in visually reviewed crop; pale fill retained,F18118_06,F18118_06,1624,0.9507878787878787,False,4
+R049_17435_p003,val,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F17435_04,F17435_04,1026,0.9929824561403509,False,45
+R050_17435_p012,val,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F17435_04,F17435_04,19730,0.8412609017474978,False,44
+D001_18108_p002,train,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F18108_13,F18108_13,1242,0.9770114942528736,False,15
+D002_18108_p002,train,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F18108_18,F18108_18,185,0.9967984217084314,False,26
+D003_18108_p002,train,active_provisional,,F18108_15,F18108_15,0,1.0,False,10
+D004_18108_p005,train,quarantined,Ovals and repeated triangles coexist; single legend class needs source-context review,F18108_18,F18108_18,0,1.0,False,0
+D006_18108_p006,train,quarantined,Ovals and repeated triangles coexist; single legend class needs source-context review,F18108_18,F18108_18,0,1.0,False,0
+D007_18108_p006,train,active_provisional,,F18108_13,F18108_13,0,1.0,False,15
+D008_18108_p006,train,active_provisional,,F18108_20,F18108_20,0,1.0,False,1
+D009_18108_p011,train,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F18108_18,F18108_18,220,0.9919117647058824,False,4
+D011_18108_p011,train,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F18108_15,F18108_15,4368,0.8993757054988597,False,12
+D014_18108_p016,train,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F18108_13,F18108_13,7560,0.9609294248976723,False,75
+D015_18108_p016,train,active_provisional,,F18108_18,F18108_18,0,1.0,False,30
+D016_18108_p016,train,quarantined,Thin crop crossed by red overlay and colored marks; too few complete lithology glyphs,F18108_15,F18108_15,0,1.0,False,0
+D017_18108_p023,train,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F18108_26,F18108_26,4878,0.9385487528344671,True,22
+D019_18108_p029,train,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F18108_16,F18108_16,1330,0.9723320158102767,False,24
+D022_18108_p033,train,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F18108_18,F18108_18,4165,0.7484599589322382,True,3
+D023_17363_p008,train,active_provisional,"label corrected: native hollow pore circle matches variant 3, not solid-dot variant 2",F17363_01_v2,F17363_01_v3,0,1.0,False,52
+D025_17363_p012,train,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F17363_24_v2,F17363_24_v2,5254,0.9678489254418172,False,51
+D026_17363_p014,train,active_provisional,,F17363_02,F17363_02,0,1.0,False,3
+D027_17905_p005,train,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F17905_09,F17905_09,888,0.9808501002781911,False,27
+D029_17905_p005,train,active_provisional,,F17905_10,F17905_10,0,1.0,False,1
+D030_17905_p005,train,active_provisional,,F17905_02,F17905_02,0,1.0,False,27
+D031_17905_p008,train,active_provisional,,F17905_10,F17905_10,0,1.0,False,19
+D032_17905_p008,train,active_provisional,,F17905_14,F17905_14,0,1.0,False,10
+D033_17905_p012,train,active_provisional,,F17905_13,F17905_13,0,1.0,False,35
+D034_17905_p014,train,quarantined,37px high crop crosses a sloping contact between textures,F17905_14,F17905_14,0,1.0,False,0
+D036_17905_p014,train,active_provisional,,F17905_04,F17905_04,0,1.0,False,29
+D040_18108_p010,val,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F18108_18,F18108_18,1750,0.9455337690631809,False,10
+D043_17905_p015,val,active_provisional,,F17905_10,F17905_10,0,1.0,False,17
+D044_17905_p015,val,active_provisional,,F17905_14,F17905_14,0,1.0,False,3
+D045_17905_p015,val,quarantined,30px high crop crossed by contact; insufficient clean height,F17905_02,F17905_02,0,1.0,False,0
+D047_18118_p018,test,active_provisional,,F18118_09,F18118_09,0,1.0,False,38
+D048_18118_p018,test,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F18118_13,F18118_13,3026,0.9377058629776021,True,9
+D049_18118_p018,test,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F18118_10,F18118_10,12684,0.7028673163418291,False,10
+D050_18118_p023,test,active_provisional,,F18118_11,F18118_11,0,1.0,False,17
+D051_18118_p023,test,quarantined,38px high crop crossed by sloping line and colored overlay,F18118_13,F18118_13,0,1.0,False,0
+D053_18118_p023,test,active_provisional,visually reviewed contact/text/arrow rectangles excluded,F18118_06,F18118_06,6306,0.8135422826729746,True,3
+D054_18118_p028,test,quarantined,32px high crop crosses contact; mixed symbols on either side,F18118_16,F18118_16,0,1.0,False,0
+D055_18118_p028,test,quarantined,23px high crop includes contact and foreign texture at upper edge,F18118_06,F18118_06,0,1.0,False,0
+D057_18118_p032,test,active_provisional,saturated overlay ink excluded in visually reviewed crop; pale fill retained,F18118_13,F18118_13,292,0.9866061189853677,False,10
+D058_18118_p032,test,quarantined,30px high crop between sloping contacts and arrows; insufficient clean height,F18118_10,F18118_10,0,1.0,False,0

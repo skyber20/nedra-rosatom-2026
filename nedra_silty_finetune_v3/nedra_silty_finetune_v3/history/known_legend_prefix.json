@@ -1,0 +1,10 @@
+{
+  "source_bank_sha256": "2916ea0bbc3b599f213027ea27396447b391ecb58feccbe73de1c0bc8bffc011",
+  "count": 7360,
+  "sha256": {
+    "features": "c59cc1b852deed7a309f78b39ccbc1bf0ed915faf212e36cdea60f42aa639ae1",
+    "labels": "621351c0593ba1efe5cd44e9a20049f675eed7806d14d6e82c0d04c8af350de4",
+    "parts": "af43779a86ee29f2bc035e150d6d08e8eeb99b7f44f98b5cabd8e4fdfc562d75",
+    "entry_ids": "9ef9854efee44a3286f802f9da2eb20a4060a11411e3318a7844ecc95069c128"
+  }
+}

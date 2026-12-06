@@ -1,0 +1,1404 @@
+[
+  {
+    "id": "SILT_T11_00",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 11,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p011.jpeg",
+    "source_image_sha256": "39565806394399b4a28405386781a963028aa71f8cfd7e9328181ef451af339d",
+    "source_bbox": [
+      1511,
+      827,
+      1703,
+      856
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T11_00.png",
+    "mask": "new_data/regions/SILT_T11_00_mask.png",
+    "bbox": [
+      72,
+      9,
+      120,
+      19
+    ],
+    "parent_group": "p011_silty_band",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T11",
+    "complete_dashes": [
+      [
+        62,
+        6,
+        97,
+        7
+      ]
+    ],
+    "image_sha256": "13abcbc02a9b076b630e9a1b1316f237feb9577561a2bdef6d705535655a88b0",
+    "mask_sha256": "134db95649321dc7ce2656c2cade81b69b2c33791af1c865750f654e3fa81975"
+  },
+  {
+    "id": "SILT_T11_01",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 11,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p011.jpeg",
+    "source_image_sha256": "39565806394399b4a28405386781a963028aa71f8cfd7e9328181ef451af339d",
+    "source_bbox": [
+      1543,
+      827,
+      1735,
+      856
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T11_01.png",
+    "mask": "new_data/regions/SILT_T11_01_mask.png",
+    "bbox": [
+      72,
+      9,
+      120,
+      19
+    ],
+    "parent_group": "p011_silty_band",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T11",
+    "complete_dashes": [
+      [
+        30,
+        6,
+        65,
+        7
+      ],
+      [
+        147,
+        22,
+        182,
+        23
+      ]
+    ],
+    "image_sha256": "2ebcc5a0d9c0a5e4731305d98cc161171bc4cf905bf03b099346f021306cacdc",
+    "mask_sha256": "134db95649321dc7ce2656c2cade81b69b2c33791af1c865750f654e3fa81975"
+  },
+  {
+    "id": "SILT_T11_02",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 11,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p011.jpeg",
+    "source_image_sha256": "39565806394399b4a28405386781a963028aa71f8cfd7e9328181ef451af339d",
+    "source_bbox": [
+      1575,
+      827,
+      1767,
+      856
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T11_02.png",
+    "mask": "new_data/regions/SILT_T11_02_mask.png",
+    "bbox": [
+      72,
+      9,
+      120,
+      19
+    ],
+    "parent_group": "p011_silty_band",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T11",
+    "complete_dashes": [
+      [
+        115,
+        22,
+        150,
+        23
+      ]
+    ],
+    "image_sha256": "32a68a5161ba78ad0e82be9719ba642fd4bcb7eeaf963670a1874ff4911e0baf",
+    "mask_sha256": "134db95649321dc7ce2656c2cade81b69b2c33791af1c865750f654e3fa81975"
+  },
+  {
+    "id": "SILT_T11_03",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 11,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p011.jpeg",
+    "source_image_sha256": "39565806394399b4a28405386781a963028aa71f8cfd7e9328181ef451af339d",
+    "source_bbox": [
+      1607,
+      827,
+      1799,
+      856
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T11_03.png",
+    "mask": "new_data/regions/SILT_T11_03_mask.png",
+    "bbox": [
+      72,
+      9,
+      120,
+      19
+    ],
+    "parent_group": "p011_silty_band",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T11",
+    "complete_dashes": [
+      [
+        145,
+        5,
+        181,
+        6
+      ],
+      [
+        83,
+        22,
+        118,
+        23
+      ]
+    ],
+    "image_sha256": "252ba40337fd264b439f8fd2898a330dc016d6685af1e9dbd4d6df96901f3b30",
+    "mask_sha256": "134db95649321dc7ce2656c2cade81b69b2c33791af1c865750f654e3fa81975"
+  },
+  {
+    "id": "SILT_T11_04",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 11,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p011.jpeg",
+    "source_image_sha256": "39565806394399b4a28405386781a963028aa71f8cfd7e9328181ef451af339d",
+    "source_bbox": [
+      1639,
+      827,
+      1831,
+      856
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T11_04.png",
+    "mask": "new_data/regions/SILT_T11_04_mask.png",
+    "bbox": [
+      72,
+      9,
+      120,
+      19
+    ],
+    "parent_group": "p011_silty_band",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T11",
+    "complete_dashes": [
+      [
+        113,
+        5,
+        149,
+        6
+      ],
+      [
+        51,
+        22,
+        86,
+        23
+      ]
+    ],
+    "image_sha256": "29088c17a9d38802ddde0d072e6d08f1fb2c5c9c68c2206c71d7915a878dccea",
+    "mask_sha256": "134db95649321dc7ce2656c2cade81b69b2c33791af1c865750f654e3fa81975"
+  },
+  {
+    "id": "SILT_T11_05",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 11,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p011.jpeg",
+    "source_image_sha256": "39565806394399b4a28405386781a963028aa71f8cfd7e9328181ef451af339d",
+    "source_bbox": [
+      1658,
+      827,
+      1850,
+      856
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T11_05.png",
+    "mask": "new_data/regions/SILT_T11_05_mask.png",
+    "bbox": [
+      72,
+      9,
+      120,
+      19
+    ],
+    "parent_group": "p011_silty_band",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T11",
+    "complete_dashes": [
+      [
+        94,
+        5,
+        130,
+        6
+      ],
+      [
+        32,
+        22,
+        67,
+        23
+      ],
+      [
+        156,
+        22,
+        191,
+        23
+      ]
+    ],
+    "image_sha256": "4e25537ee381fbca7f11f0414cf4a635b70e6469f7d3b7d35d2dbbab05747f4b",
+    "mask_sha256": "134db95649321dc7ce2656c2cade81b69b2c33791af1c865750f654e3fa81975"
+  },
+  {
+    "id": "SILT_T39_00",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 39,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p039.jpeg",
+    "source_image_sha256": "20d972de0e4ecdc30b74b55e9c0eb03103f4911b324aedec9ba0937b1ac90c49",
+    "source_bbox": [
+      335,
+      1575,
+      527,
+      1660
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T39_00.png",
+    "mask": "new_data/regions/SILT_T39_00_mask.png",
+    "bbox": [
+      72,
+      37,
+      120,
+      47
+    ],
+    "parent_group": "p039_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T39",
+    "complete_dashes": [
+      [
+        74,
+        46,
+        109,
+        47
+      ]
+    ],
+    "image_sha256": "b9e9697b45deaff157f4bb6279c6496e2f4df9ac4f32a023d02ef682faf99c0b",
+    "mask_sha256": "d390da3e98b730d040dbd0838a6aef5092bd3f00cc73a8f19e7d95f2fd3b01f9"
+  },
+  {
+    "id": "SILT_T39_01",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 39,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p039.jpeg",
+    "source_image_sha256": "20d972de0e4ecdc30b74b55e9c0eb03103f4911b324aedec9ba0937b1ac90c49",
+    "source_bbox": [
+      367,
+      1575,
+      559,
+      1660
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T39_01.png",
+    "mask": "new_data/regions/SILT_T39_01_mask.png",
+    "bbox": [
+      72,
+      37,
+      120,
+      47
+    ],
+    "parent_group": "p039_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T39",
+    "complete_dashes": [
+      [
+        42,
+        46,
+        77,
+        47
+      ]
+    ],
+    "image_sha256": "4d60a02592d33896d0b560ac6ac646d6554b2f617f8eff7a3338bb94767ca770",
+    "mask_sha256": "d390da3e98b730d040dbd0838a6aef5092bd3f00cc73a8f19e7d95f2fd3b01f9"
+  },
+  {
+    "id": "SILT_T39_02",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 39,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p039.jpeg",
+    "source_image_sha256": "20d972de0e4ecdc30b74b55e9c0eb03103f4911b324aedec9ba0937b1ac90c49",
+    "source_bbox": [
+      399,
+      1575,
+      591,
+      1660
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T39_02.png",
+    "mask": "new_data/regions/SILT_T39_02_mask.png",
+    "bbox": [
+      72,
+      37,
+      120,
+      47
+    ],
+    "parent_group": "p039_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T39",
+    "complete_dashes": [
+      [
+        10,
+        46,
+        45,
+        47
+      ]
+    ],
+    "image_sha256": "f43d55473e5fa7ed6a1524061812741321f2f06562c42645ac2c308425af1a4f",
+    "mask_sha256": "d390da3e98b730d040dbd0838a6aef5092bd3f00cc73a8f19e7d95f2fd3b01f9"
+  },
+  {
+    "id": "SILT_T39_03",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 39,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p039.jpeg",
+    "source_image_sha256": "20d972de0e4ecdc30b74b55e9c0eb03103f4911b324aedec9ba0937b1ac90c49",
+    "source_bbox": [
+      495,
+      1575,
+      687,
+      1660
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T39_03.png",
+    "mask": "new_data/regions/SILT_T39_03_mask.png",
+    "bbox": [
+      72,
+      37,
+      120,
+      47
+    ],
+    "parent_group": "p039_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T39",
+    "complete_dashes": [
+      [
+        143,
+        51,
+        178,
+        53
+      ]
+    ],
+    "image_sha256": "c6435b6a2661d9d66a31fc7b2335f78c9a62f0f6614f9f1b45e68f4935aedd8d",
+    "mask_sha256": "d390da3e98b730d040dbd0838a6aef5092bd3f00cc73a8f19e7d95f2fd3b01f9"
+  },
+  {
+    "id": "SILT_T39_04",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 39,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p039.jpeg",
+    "source_image_sha256": "20d972de0e4ecdc30b74b55e9c0eb03103f4911b324aedec9ba0937b1ac90c49",
+    "source_bbox": [
+      527,
+      1575,
+      719,
+      1660
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T39_04.png",
+    "mask": "new_data/regions/SILT_T39_04_mask.png",
+    "bbox": [
+      72,
+      37,
+      120,
+      47
+    ],
+    "parent_group": "p039_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T39",
+    "complete_dashes": [
+      [
+        111,
+        51,
+        146,
+        53
+      ]
+    ],
+    "image_sha256": "09797c92ce8e21141925496bd5bbcb02511bd1f51a72c929d7609020f36c7d14",
+    "mask_sha256": "d390da3e98b730d040dbd0838a6aef5092bd3f00cc73a8f19e7d95f2fd3b01f9"
+  },
+  {
+    "id": "SILT_T39_05",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 39,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p039.jpeg",
+    "source_image_sha256": "20d972de0e4ecdc30b74b55e9c0eb03103f4911b324aedec9ba0937b1ac90c49",
+    "source_bbox": [
+      559,
+      1575,
+      751,
+      1660
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T39_05.png",
+    "mask": "new_data/regions/SILT_T39_05_mask.png",
+    "bbox": [
+      72,
+      37,
+      120,
+      47
+    ],
+    "parent_group": "p039_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T39",
+    "complete_dashes": [
+      [
+        79,
+        51,
+        114,
+        53
+      ]
+    ],
+    "image_sha256": "eb227f23ae107e0b0788cbb8219bfc83a76c67c6f10ffb6594317a9823f16408",
+    "mask_sha256": "d390da3e98b730d040dbd0838a6aef5092bd3f00cc73a8f19e7d95f2fd3b01f9"
+  },
+  {
+    "id": "SILT_T39_06",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 39,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p039.jpeg",
+    "source_image_sha256": "20d972de0e4ecdc30b74b55e9c0eb03103f4911b324aedec9ba0937b1ac90c49",
+    "source_bbox": [
+      588,
+      1575,
+      780,
+      1660
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T39_06.png",
+    "mask": "new_data/regions/SILT_T39_06_mask.png",
+    "bbox": [
+      72,
+      37,
+      120,
+      47
+    ],
+    "parent_group": "p039_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T39",
+    "complete_dashes": [
+      [
+        50,
+        51,
+        85,
+        53
+      ]
+    ],
+    "image_sha256": "7703d0975d4a51bf82266711a8a07b26698a55cc821ad53df59a23d48d4f50ca",
+    "mask_sha256": "d390da3e98b730d040dbd0838a6aef5092bd3f00cc73a8f19e7d95f2fd3b01f9"
+  },
+  {
+    "id": "SILT_T40A_00",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      1537,
+      1802,
+      1729,
+      1850
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40A_00.png",
+    "mask": "new_data/regions/SILT_T40A_00_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40A",
+    "complete_dashes": [
+      [
+        9,
+        24,
+        44,
+        25
+      ]
+    ],
+    "image_sha256": "76d7d415b48b02321b8f0404d982e3fa40f0d17e5afb1392e19c7674892fa61d",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40A_01",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      1697,
+      1802,
+      1889,
+      1850
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40A_01.png",
+    "mask": "new_data/regions/SILT_T40A_01_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40A",
+    "complete_dashes": [
+      [
+        143,
+        24,
+        178,
+        26
+      ]
+    ],
+    "image_sha256": "9df681f1b0bd5578f5e5900b514f013142f7ee7d5156cc60a1e12e2eeee27526",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40A_02",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      1729,
+      1802,
+      1921,
+      1850
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40A_02.png",
+    "mask": "new_data/regions/SILT_T40A_02_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40A",
+    "complete_dashes": [
+      [
+        111,
+        24,
+        146,
+        26
+      ]
+    ],
+    "image_sha256": "65ef48dbf078287ae32e42906491ff2d75b7214bea57b4b9c14620e28fa9abb2",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40A_03",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      1761,
+      1802,
+      1953,
+      1850
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40A_03.png",
+    "mask": "new_data/regions/SILT_T40A_03_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40A",
+    "complete_dashes": [
+      [
+        79,
+        24,
+        114,
+        26
+      ]
+    ],
+    "image_sha256": "551edc1a181d2ed9ad3b6065e7cfb2399c96ea44ec76e741d6793cfc057533fb",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40A_04",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      1793,
+      1802,
+      1985,
+      1850
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40A_04.png",
+    "mask": "new_data/regions/SILT_T40A_04_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40A",
+    "complete_dashes": [
+      [
+        47,
+        24,
+        82,
+        26
+      ]
+    ],
+    "image_sha256": "73ecf3c3e71d10aa85bfcde3e8a372a6c6dca12c048f505f10e768b161e935d8",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40A_05",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      1825,
+      1802,
+      2017,
+      1850
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40A_05.png",
+    "mask": "new_data/regions/SILT_T40A_05_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40A",
+    "complete_dashes": [
+      [
+        15,
+        24,
+        50,
+        26
+      ]
+    ],
+    "image_sha256": "1f909003baf7331d52ec825d5eb02f63487b29a438e553e25cb4fe93d09dfd48",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40A_06",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      1985,
+      1802,
+      2177,
+      1850
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40A_06.png",
+    "mask": "new_data/regions/SILT_T40A_06_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40A",
+    "complete_dashes": [
+      [
+        152,
+        44,
+        188,
+        45
+      ]
+    ],
+    "image_sha256": "b9db6773237dc9627df128c635f22502a33274d765a7cb34f0529e9379b45a4e",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40B_00",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2424,
+      1919,
+      2616,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_00.png",
+    "mask": "new_data/regions/SILT_T40B_00_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        68,
+        24,
+        103,
+        25
+      ]
+    ],
+    "image_sha256": "40ffd7b41f7d28ed3f126b8d0714ddc1c1e5a9654cd7359298a888755cb4f1c3",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40B_01",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2456,
+      1919,
+      2648,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_01.png",
+    "mask": "new_data/regions/SILT_T40B_01_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        36,
+        24,
+        71,
+        25
+      ]
+    ],
+    "image_sha256": "ceab446d5a25d334fc7fd6d9eb0fba076d53c59cebea59eac64947bf3a88e316",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40B_02",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2488,
+      1919,
+      2680,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_02.png",
+    "mask": "new_data/regions/SILT_T40B_02_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        4,
+        24,
+        39,
+        25
+      ]
+    ],
+    "image_sha256": "bb4fcd251b77c2f90784beec3b74dd5b1af99118356625dd88c9bee8242abacd",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40B_03",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2584,
+      1919,
+      2776,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_03.png",
+    "mask": "new_data/regions/SILT_T40B_03_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        143,
+        24,
+        178,
+        25
+      ]
+    ],
+    "image_sha256": "9447fd8d5f74dde127209c3a45371bc72a6bc9b72299bafd09558837225509b4",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40B_04",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2616,
+      1919,
+      2808,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_04.png",
+    "mask": "new_data/regions/SILT_T40B_04_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        111,
+        24,
+        146,
+        25
+      ]
+    ],
+    "image_sha256": "344cd0d0a8ca8f1562dd841e3e47d3033d93ad1d299cd09e3c915ac30269c4e8",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40B_05",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2648,
+      1919,
+      2840,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_05.png",
+    "mask": "new_data/regions/SILT_T40B_05_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        79,
+        24,
+        114,
+        25
+      ]
+    ],
+    "image_sha256": "b19b9c68023616b035f6f666439494fb44f03df7ee1469bec0492d9b775b4b1f",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40B_06",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2680,
+      1919,
+      2872,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_06.png",
+    "mask": "new_data/regions/SILT_T40B_06_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        47,
+        24,
+        82,
+        25
+      ]
+    ],
+    "image_sha256": "0c388925aabdce7c29d969ccfe5cff384d20fef9ccfe2d9ab70ccdb0fb38dfab",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40B_07",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2712,
+      1919,
+      2904,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_07.png",
+    "mask": "new_data/regions/SILT_T40B_07_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        15,
+        24,
+        50,
+        25
+      ]
+    ],
+    "image_sha256": "f78c44cbfc2187c2151e2d8fd5bd6bd354d80a7fd0dbbd1b89300b741967e4b1",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40B_08",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2808,
+      1919,
+      3000,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_08.png",
+    "mask": "new_data/regions/SILT_T40B_08_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        127,
+        19,
+        162,
+        21
+      ]
+    ],
+    "image_sha256": "6270bebb52db13ff684f8c8c467e24f128cf438e1fb6c2eba4d6725be838e3ac",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40B_09",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2840,
+      1919,
+      3032,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_09.png",
+    "mask": "new_data/regions/SILT_T40B_09_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        95,
+        19,
+        130,
+        21
+      ]
+    ],
+    "image_sha256": "b5ad4528e42c3965d80731630278e474c7be3553ab8679a18b4840108124507b",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_T40B_10",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2872,
+      1919,
+      3064,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_10.png",
+    "mask": "new_data/regions/SILT_T40B_10_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        63,
+        19,
+        98,
+        21
+      ]
+    ],
+    "image_sha256": "1482c2410636c60033c419fd799ffb54d61a3994c027951410d344f8d9162b8a",
+    "mask_sha256": "28c6e08eb6f72631e74a398e2b6c7d9fe633b86a157af19a6760c81e7ff52beb"
+  },
+  {
+    "id": "SILT_V30",
+    "split": "val",
+    "legend_part": "2",
+    "source_page": 30,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p030.jpeg",
+    "source_image_sha256": "3643d898a58cc6a38270f20ea10650f4e03e335330bf29e2ca44cdf219582927",
+    "source_bbox": [
+      504,
+      1755,
+      1144,
+      1823
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_V30.png",
+    "mask": "new_data/regions/SILT_V30_mask.png",
+    "bbox": [
+      200,
+      30,
+      248,
+      40
+    ],
+    "parent_group": "p030_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "review_parent": "V30",
+    "complete_dashes": [],
+    "image_sha256": "b3f9bd9266e3b906277a0ff7143ccf2a9d5de5b21e123a4882fbcdc70557c66e",
+    "mask_sha256": "87c7eb7a3d62705f1ddbaee57d6942607914b6a01bf2d306ad7c8a89f57307ad"
+  },
+  {
+    "id": "SILT_V35",
+    "split": "val",
+    "legend_part": "2",
+    "source_page": 35,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p035.jpeg",
+    "source_image_sha256": "5af88849090ab9fa8691d1b8ed4cdf4467296176f81b4881a98d9ac208a75460",
+    "source_bbox": [
+      1478,
+      1671,
+      2118,
+      1719
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_V35.png",
+    "mask": "new_data/regions/SILT_V35_mask.png",
+    "bbox": [
+      300,
+      26,
+      348,
+      36
+    ],
+    "parent_group": "p035_silty_band",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "review_parent": "V35",
+    "complete_dashes": [],
+    "image_sha256": "ca1a3437a4697da1b5086ba7bafdd8d29ce55bbda1132051d6f3ecc08ebcd9ab",
+    "mask_sha256": "23328deca61a0b84b6ddcc7791b711139bbcffc2e1166d55a8a9167e144062f9"
+  }
+]

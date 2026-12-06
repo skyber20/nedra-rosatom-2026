@@ -1,0 +1,56 @@
+[
+  {
+    "region": "sand_grus",
+    "target_entry": "F17905_10",
+    "layer_mask": "sand_grus_mask.png",
+    "bbox": [
+      1512,
+      48,
+      1560,
+      58
+    ],
+    "source_bbox": [
+      3200,
+      1210,
+      3800,
+      1250
+    ],
+    "annotation": "manual_visual_provisional; interior rectangle only"
+  },
+  {
+    "region": "clayey_sand",
+    "target_entry": "F17905_09",
+    "layer_mask": "clayey_sand_mask.png",
+    "bbox": [
+      112,
+      163,
+      160,
+      173
+    ],
+    "source_bbox": [
+      1800,
+      1325,
+      2100,
+      1370
+    ],
+    "annotation": "manual_visual_provisional; interior rectangle only"
+  },
+  {
+    "region": "rubble",
+    "target_entry": "F17905_14",
+    "layer_mask": "rubble_mask.png",
+    "bbox": [
+      812,
+      203,
+      860,
+      213
+    ],
+    "source_bbox": [
+      2500,
+      1365,
+      2900,
+      1405
+    ],
+    "annotation": "manual_visual_provisional; interior rectangle only"
+  }
+]

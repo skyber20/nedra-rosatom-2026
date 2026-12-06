@@ -1,0 +1,29 @@
+{
+  "inventory_regions": 70,
+  "active_by_split": {
+    "train": 38,
+    "val": 9,
+    "legacy_test": 6,
+    "test": 6
+  },
+  "quarantined_by_split": {
+    "legacy_test": 2,
+    "train": 4,
+    "val": 1,
+    "test": 4
+  },
+  "windows_by_split": {
+    "train": 881,
+    "val": 164,
+    "legacy_test": 138,
+    "test": 87
+  },
+  "label_corrections": 1,
+  "changed_masks": 24,
+  "new_real_train_classes": 14,
+  "expert_approved": false,
+  "weights_updated": false,
+  "reference_bank_updated": false,
+  "full_layer_masks": false,
+  "benchmark_note": "Audit has seen held-out images. Revised test denominators are not the original benchmark. No new accuracy claim. Keep original benchmark results as historical only."
+}

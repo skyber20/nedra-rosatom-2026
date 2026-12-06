@@ -1,0 +1,25 @@
+{
+  "version": "v4_stable_native_windows_02",
+  "files_sha256": {
+    "model/weights.pt": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+    "model/references.npz": "b878dd967db0b7bb8a67ecf5f021513d4c023f5b19921449e31b600a1b50452c",
+    "model/catalog.json": "7015eece235930238fa3d6b08f9080c49e0c49eeba34b8d34c0125b7368f0cf9",
+    "model/scoring.json": "4ca63aa6bc73e54f371c0c20921b012228216e132a47b5db49b52352275c781e",
+    "real_data/annotations.json": "1cd45a418037d6fe4ba1e913d4cbeb68408dc3451903060d9e9efd0124c36608",
+    "real_data/manifest.csv": "910456ba13cd207fc1a03f56f51457793abd7ffd63d033c53c73786780ef5601",
+    "real_data/features.npz": "b91a215d6e8960ff3b83bbe348f8e898e1abebb031ab058f6fdb801a1589043c",
+    "real_data/features_meta.json": "aca49360d5830cecba295248972f052fe9fe723368745d3ecb4002da7d7e9a34",
+    "mask_support.py": "18afa0d9a1c23285378933ffcf90f9f87007473966cc4012f77b24e66492e55c",
+    "stable_windows.py": "c8798e901a039de6ca66a602a48809baf8c2b91dcf12a3d4e82c344018ff5263",
+    "window_config.json": "f76b7c3de91316c11aeadf3beaee5b2d6ae272baa0f012f0cdff641d762635a2",
+    "baseline_v4/windows.py": "f682bc5cb97310d3262c9b600107b91b557da62c236d161ba0696935d323f316",
+    "all_layers.py": "84314ed69d3a77d031011dabebc6d73b5eced54b40b3823be9f0c1dead76495b"
+  },
+  "train_regions": 38,
+  "train_windows": 578,
+  "known_legend_references": 7360,
+  "new_bank_entries": 7938,
+  "classes_with_this_dataset_train": 14,
+  "weights_unchanged": true,
+  "accuracy_evaluation_run": false
+}

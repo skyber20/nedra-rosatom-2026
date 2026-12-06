@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "test/basalt_dense/E01_000.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_001.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_002.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_003.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_004.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_005.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_006.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_007.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_008.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_009.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_010.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_011.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_012.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_013.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_014.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_015.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "granite_leucocratic",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_016.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_017.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_018.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_019.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_020.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_021.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_022.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/basalt_dense/E01_023.png",
+    "target": "basalt_dense",
+    "v2": "basalt_dense",
+    "v3": "basalt_dense",
+    "v4": "basalt_dense"
+  },
+  {
+    "id": "test/clay/E04_000.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_001.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_002.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_003.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_004.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_005.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_006.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_007.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_008.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_009.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_010.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_011.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_012.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_013.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_014.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_015.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_016.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_017.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_018.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_019.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_020.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_021.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_022.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/clay/E04_023.png",
+    "target": "clay",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_000.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_001.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_002.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_003.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_004.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_005.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_006.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_007.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_008.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_009.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_010.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_011.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_012.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_013.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_014.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_015.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_016.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_017.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_018.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_019.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_020.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_021.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_022.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/metamorph_sandstone/E06_023.png",
+    "target": "metamorph_sandstone",
+    "v2": "metamorph_sandstone",
+    "v3": "metamorph_sandstone",
+    "v4": "metamorph_sandstone"
+  },
+  {
+    "id": "test/sand_varigrained/E03_000.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_001.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_002.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_003.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_004.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_005.png",
+    "target": "sand_varigrained",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/sand_varigrained/E03_006.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_007.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_008.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_009.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_010.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_011.png",
+    "target": "sand_varigrained",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/sand_varigrained/E03_012.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_013.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_014.png",
+    "target": "sand_varigrained",
+    "v2": "clay",
+    "v3": "clay",
+    "v4": "clay"
+  },
+  {
+    "id": "test/sand_varigrained/E03_015.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_016.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_017.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_018.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_019.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_020.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_021.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_022.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/sand_varigrained/E03_023.png",
+    "target": "sand_varigrained",
+    "v2": "sand_varigrained",
+    "v3": "sand_varigrained",
+    "v4": "sand_varigrained"
+  },
+  {
+    "id": "test/silt/E02_000.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_001.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_002.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_003.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_004.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_005.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_006.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_007.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_008.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_009.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_010.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_011.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_012.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_013.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_014.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_015.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_016.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_017.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_018.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_019.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_020.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_021.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_022.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/silt/E02_023.png",
+    "target": "silt",
+    "v2": "silt",
+    "v3": "silt",
+    "v4": "silt"
+  },
+  {
+    "id": "test/weathered_basement/E05_000.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_001.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_002.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_003.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_004.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_005.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_006.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_007.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_008.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_009.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_010.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_011.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_012.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_013.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_014.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_015.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_016.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_017.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_018.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_019.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_020.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_021.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_022.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  },
+  {
+    "id": "test/weathered_basement/E05_023.png",
+    "target": "weathered_basement",
+    "v2": "weathered_basement",
+    "v3": "weathered_basement",
+    "v4": "weathered_basement"
+  }
+]

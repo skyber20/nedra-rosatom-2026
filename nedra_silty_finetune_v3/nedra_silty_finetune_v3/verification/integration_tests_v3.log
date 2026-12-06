@@ -1,0 +1,24 @@
+test_disconnected_layer_component_is_isolated (test_all_layers.ExpandedTests.test_disconnected_layer_component_is_isolated) ... ok
+test_every_catalog_entry_is_reachable (test_all_layers.ExpandedTests.test_every_catalog_entry_is_reachable) ... ok
+test_legend_restriction_and_linear_symbols (test_all_layers.ExpandedTests.test_legend_restriction_and_linear_symbols) ... ok
+test_mask_shape_and_bbox_validation (test_all_layers.ExpandedTests.test_mask_shape_and_bbox_validation) ... ok
+test_source_routing (test_all_layers.ExpandedTests.test_source_routing) ... ok
+test_unknown_source_fails (test_all_layers.ExpandedTests.test_unknown_source_fails) ... ok
+test_v4_backbone_preserved_exactly (test_all_layers.ExpandedTests.test_v4_backbone_preserved_exactly) ... ok
+test_all_window_splits_and_old_validation_are_protected (test_clean_silty.CleanSiltyTests.test_all_window_splits_and_old_validation_are_protected) ... ok
+test_augmentations_are_train_only_and_parent_grouped (test_clean_silty.CleanSiltyTests.test_augmentations_are_train_only_and_parent_grouped) ... ok
+test_head_changed_but_encoder_and_other_rows_are_identical (test_clean_silty.CleanSiltyTests.test_head_changed_but_encoder_and_other_rows_are_identical) ... ok
+test_locked_new_labels_and_disjoint_sources (test_clean_silty.CleanSiltyTests.test_locked_new_labels_and_disjoint_sources) ... ok
+test_new_crops_reconstruct_from_reviewed_native_parents (test_clean_silty.CleanSiltyTests.test_new_crops_reconstruct_from_reviewed_native_parents) ... ok
+test_bank_has_only_explicit_active_train_support (test_connected_dataset.ConnectedDatasetTests.test_bank_has_only_explicit_active_train_support) ... ok
+test_corrected_basalt_has_no_stale_real_support (test_connected_dataset.ConnectedDatasetTests.test_corrected_basalt_has_no_stale_real_support) ... ok
+test_crosswalk_joins_entries_without_merging_output_rows (test_connected_dataset.ConnectedDatasetTests.test_crosswalk_joins_entries_without_merging_output_rows) ... ok
+test_dataset_binding_and_features_meta_are_current (test_connected_dataset.ConnectedDatasetTests.test_dataset_binding_and_features_meta_are_current) ... ok
+test_known_legend_prefix_and_weights_are_preserved (test_connected_dataset.ConnectedDatasetTests.test_known_legend_prefix_and_weights_are_preserved) ... ok
+test_preparation_and_runtime_match_for_every_active_region (test_connected_dataset.ConnectedDatasetTests.test_preparation_and_runtime_match_for_every_active_region) ... ok
+test_ready_crop_uses_same_stable_extractor (test_connected_dataset.ConnectedDatasetTests.test_ready_crop_uses_same_stable_extractor) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.953s
+
+OK

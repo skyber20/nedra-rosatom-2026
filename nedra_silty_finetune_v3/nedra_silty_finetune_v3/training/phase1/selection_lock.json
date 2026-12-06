@@ -1,0 +1,12 @@
+{
+  "arm": "target_row",
+  "step": 55,
+  "checkpoint_sha256": "79f77c0d9b101e58edc7616b1857b063e548b8a4d25af0ee7c5ab5a94f5be067",
+  "protocol_sha256": "0e46e155ecd633680850b8178fb3dac26796ad8b0da438feaa000ad2dc2fc711",
+  "training_sha256": "ee8e919cf623612ff5e3aeb7f3438e0ab1f6c888b8e1f7bb79b224d765e9f647",
+  "head_changed": true,
+  "changed_rows": [
+    "rock_c111f43faa"
+  ],
+  "selected_without_test_scores": true
+}

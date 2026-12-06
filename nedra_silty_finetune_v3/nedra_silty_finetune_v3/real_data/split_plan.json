@@ -1,0 +1,63 @@
+{
+  "version": "real_diverse_02",
+  "initial_weights_sha256": "38fbff35daefd8b321fa875d3b6e014c1d666a9b951a5121c637aa19bff3f931",
+  "reserved_real_test_pdf": "18118",
+  "new_test_pages": [
+    18,
+    23,
+    28,
+    32
+  ],
+  "legacy_test_pages": [
+    3,
+    7,
+    15,
+    21
+  ],
+  "new_val_pages": {
+    "18108": [
+      10
+    ],
+    "17363": [
+      17
+    ],
+    "17905": [
+      15
+    ],
+    "17435": [
+      19
+    ]
+  },
+  "new_train_pages": {
+    "18108": [
+      2,
+      5,
+      6,
+      8,
+      11,
+      16,
+      23,
+      25,
+      29,
+      33
+    ],
+    "17363": [
+      8,
+      12,
+      14
+    ],
+    "17905": [
+      2,
+      5,
+      8,
+      12,
+      14
+    ],
+    "17435": [
+      10,
+      16,
+      18
+    ]
+  },
+  "note": "Page assignment fixed before any new-page model predictions. Existing train/val kept; old test is legacy development diagnostic. PDF18118 real regions excluded from fitting and checkpoint selection; legend reference permitted. Historical encoder provenance incomplete."
+}

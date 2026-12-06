@@ -1,0 +1,46 @@
+{
+  "model_version": "v4_clean_silty_finetune_03",
+  "classes": 82,
+  "head_changed": true,
+  "changed_rows": [
+    "rock_c111f43faa"
+  ],
+  "encoder_unchanged": true,
+  "other_81_rows_unchanged": true,
+  "source_symbols_preserved": true,
+  "train_only_support": true,
+  "old_validation_preserved": true,
+  "old_val": {
+    "correct": 9,
+    "total": 9
+  },
+  "new_target_val": {
+    "correct": 2,
+    "total": 2
+  },
+  "native_new_train": 41,
+  "new_parent_groups": 4,
+  "train_reference_windows": 619,
+  "reference_bank_entries": 7979,
+  "runtime_cases_replayed": 23,
+  "summary": {
+    "legacy_test": {
+      "correct": 4,
+      "total": 6
+    },
+    "new_target_val": {
+      "correct": 2,
+      "total": 2
+    },
+    "old_val": {
+      "correct": 9,
+      "total": 9
+    },
+    "test": {
+      "correct": 2,
+      "total": 6
+    }
+  },
+  "all_predictions_require_review": true,
+  "independent_test_accuracy_claim": false
+}

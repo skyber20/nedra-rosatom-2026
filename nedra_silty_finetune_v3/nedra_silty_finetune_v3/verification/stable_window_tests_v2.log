@@ -1,0 +1,12 @@
+test_artifact_holes_never_move_or_shrink_frames (test_stable_windows.StableWindowTests.test_artifact_holes_never_move_or_shrink_frames) ... ok
+test_blank_empty_and_too_small_return_no_windows (test_stable_windows.StableWindowTests.test_blank_empty_and_too_small_return_no_windows) ... ok
+test_context_count_is_bounded_and_order_is_deterministic (test_stable_windows.StableWindowTests.test_context_count_is_bounded_and_order_is_deterministic) ... ok
+test_dense_stride_retains_whole_interior_symbols (test_stable_windows.StableWindowTests.test_dense_stride_retains_whole_interior_symbols) ... ok
+test_invalid_mask_dimensions_are_rejected (test_stable_windows.StableWindowTests.test_invalid_mask_dimensions_are_rejected) ... ok
+test_source_scale_and_exclusions_are_exact (test_stable_windows.StableWindowTests.test_source_scale_and_exclusions_are_exact) ... ok
+test_sparse_thin_component_cannot_fall_between_grid_rows (test_stable_windows.StableWindowTests.test_sparse_thin_component_cannot_fall_between_grid_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.871s
+
+OK

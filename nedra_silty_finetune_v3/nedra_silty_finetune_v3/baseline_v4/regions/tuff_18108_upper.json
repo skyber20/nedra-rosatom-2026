@@ -1,0 +1,12 @@
+[
+  {
+    "region": "tuff_18108_upper",
+    "bbox": [
+      312,
+      32,
+      360,
+      42
+    ],
+    "layer_mask": "tuff_18108_upper_mask.png"
+  }
+]

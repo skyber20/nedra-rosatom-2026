@@ -1,0 +1,31 @@
+{
+  "dataset_version": "v4_stable_native_windows_02",
+  "catalog_classes": 82,
+  "catalog_variants": 230,
+  "inventory_regions": 70,
+  "active_regions": 59,
+  "quarantined_regions": 11,
+  "windows": 839,
+  "train_regions": 38,
+  "train_windows": 578,
+  "new_bank_entries": 7938,
+  "known_legend_prefix": 7360,
+  "weights_unchanged": true,
+  "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+  "reference_bank_sha256": "b878dd967db0b7bb8a67ecf5f021513d4c023f5b19921449e31b600a1b50452c",
+  "features_rebuilt_with_locked_stable_windows": true,
+  "train_only_reference_bank": true,
+  "preprocessing_selected_using_only_train_val": true,
+  "parameters": {
+    "width": 192,
+    "height": 96,
+    "stride_fraction": 0.3333333333333333,
+    "min_coverage": 0.15,
+    "min_support_pixels": 480,
+    "min_supported_rows": 10,
+    "min_ink_pixels": 8,
+    "max_windows": 96
+  },
+  "runtime_train_smoke_cases": 2,
+  "no_field_accuracy_claim_from_this_command": true
+}

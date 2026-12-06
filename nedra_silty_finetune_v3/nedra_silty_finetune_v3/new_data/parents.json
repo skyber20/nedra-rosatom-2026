@@ -1,0 +1,146 @@
+[
+  {
+    "parent_id": "T11",
+    "source_key": "P2_p011",
+    "pdf": "папка 2.pdf",
+    "page": 11,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p011.jpeg",
+    "source_sha256": "39565806394399b4a28405386781a963028aa71f8cfd7e9328181ef451af339d",
+    "source_bbox": [
+      1511,
+      827,
+      1850,
+      856
+    ],
+    "split": "train",
+    "parent_group": "p011_silty_band",
+    "review": "Native crop manually compared with P2_13. Contacts/labels excluded; provisional assistant label, not geologist approval.",
+    "file": "new_data/review_parents/T11.png"
+  },
+  {
+    "parent_id": "T39",
+    "source_key": "P2_p039",
+    "pdf": "папка 2.pdf",
+    "page": 39,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p039.jpeg",
+    "source_sha256": "20d972de0e4ecdc30b74b55e9c0eb03103f4911b324aedec9ba0937b1ac90c49",
+    "source_bbox": [
+      335,
+      1575,
+      780,
+      1660
+    ],
+    "split": "train",
+    "parent_group": "p039_silty_field",
+    "review": "Native crop manually compared with P2_13. Contacts/labels excluded; provisional assistant label, not geologist approval.",
+    "file": "new_data/review_parents/T39.png"
+  },
+  {
+    "parent_id": "T40A",
+    "source_key": "P2_p040",
+    "pdf": "папка 2.pdf",
+    "page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      1537,
+      1802,
+      2177,
+      1850
+    ],
+    "split": "train",
+    "parent_group": "p040_silty_field",
+    "review": "Native crop manually compared with P2_13. Contacts/labels excluded; provisional assistant label, not geologist approval.",
+    "file": "new_data/review_parents/T40A.png"
+  },
+  {
+    "parent_id": "T40B",
+    "source_key": "P2_p040",
+    "pdf": "папка 2.pdf",
+    "page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2424,
+      1919,
+      3064,
+      1967
+    ],
+    "split": "train",
+    "parent_group": "p040_silty_field",
+    "review": "Native crop manually compared with P2_13. Contacts/labels excluded; provisional assistant label, not geologist approval.",
+    "file": "new_data/review_parents/T40B.png"
+  },
+  {
+    "parent_id": "T4A",
+    "source_key": "18108_p004",
+    "pdf": "18108.pdf",
+    "page": 4,
+    "source_file": "nedra_silty_finetune_v3/sources/18108_p004.jpeg",
+    "source_sha256": "c36e206ab84dbb10c97ad8bc0918cb1b53cd76fd062adacac6197a516afebf50",
+    "source_bbox": [
+      870,
+      757,
+      1190,
+      821
+    ],
+    "split": "train",
+    "parent_group": "f18108_p004_silty_field",
+    "review": "Native crop manually compared with P2_13. Contacts/labels excluded; provisional assistant label, not geologist approval.",
+    "file": "new_data/review_parents/T4A.png"
+  },
+  {
+    "parent_id": "T4B",
+    "source_key": "18108_p004",
+    "pdf": "18108.pdf",
+    "page": 4,
+    "source_file": "nedra_silty_finetune_v3/sources/18108_p004.jpeg",
+    "source_sha256": "c36e206ab84dbb10c97ad8bc0918cb1b53cd76fd062adacac6197a516afebf50",
+    "source_bbox": [
+      208,
+      760,
+      528,
+      824
+    ],
+    "split": "train",
+    "parent_group": "f18108_p004_silty_field",
+    "review": "Native crop manually compared with P2_13. Contacts/labels excluded; provisional assistant label, not geologist approval.",
+    "file": "new_data/review_parents/T4B.png"
+  },
+  {
+    "parent_id": "V30",
+    "source_key": "P2_p030",
+    "pdf": "папка 2.pdf",
+    "page": 30,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p030.jpeg",
+    "source_sha256": "3643d898a58cc6a38270f20ea10650f4e03e335330bf29e2ca44cdf219582927",
+    "source_bbox": [
+      504,
+      1755,
+      1144,
+      1823
+    ],
+    "split": "val",
+    "parent_group": "p030_silty_field",
+    "review": "Native crop manually compared with P2_13. Contacts/labels excluded; provisional assistant label, not geologist approval.",
+    "file": "new_data/review_parents/V30.png"
+  },
+  {
+    "parent_id": "V35",
+    "source_key": "P2_p035",
+    "pdf": "папка 2.pdf",
+    "page": 35,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p035.jpeg",
+    "source_sha256": "5af88849090ab9fa8691d1b8ed4cdf4467296176f81b4881a98d9ac208a75460",
+    "source_bbox": [
+      1478,
+      1671,
+      2118,
+      1719
+    ],
+    "split": "val",
+    "parent_group": "p035_silty_band",
+    "review": "Native crop manually compared with P2_13. Contacts/labels excluded; provisional assistant label, not geologist approval.",
+    "file": "new_data/review_parents/V35.png"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "head_weight": 0.5,
+  "reference_temperature": 0.04,
+  "weights_sha256": "fd08ef0ab7721b3c454a616acfe7659a5210a089f040e8c86256f6cc93b01f4e",
+  "selection": "Prior 0.5/0.5 mixture and temperature retained. Head selected using old/new VAL and training-related source-symbol preservation; no test selection."
+}

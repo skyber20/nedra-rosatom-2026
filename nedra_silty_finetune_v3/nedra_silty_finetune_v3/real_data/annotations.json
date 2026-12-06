@@ -1,0 +1,5228 @@
+[
+  {
+    "id": "R001_18108_p003",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 3,
+    "source_file": "tmp/real_regions/pages/18108_p003.jpeg",
+    "source_image_sha256": "b6c662d2763542529f1440429ae70c4812e9207180a1f563ab840d6705808bb2",
+    "source_bbox": [
+      717,
+      337,
+      2368,
+      436
+    ],
+    "preview_bbox": [
+      230,
+      108,
+      760,
+      140
+    ],
+    "entry_id": "F18108_13",
+    "class_id": "rock_15886115c1",
+    "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+    "image": "real_data/regions/R001_18108_p003.png",
+    "mask": "real_data/regions/R001_18108_p003_mask.png",
+    "bbox": [
+      801,
+      44,
+      849,
+      54
+    ],
+    "parent_group": "18108:p003:rock_15886115c1",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F18108_13",
+      "class_id": "rock_15886115c1",
+      "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+      "bbox": [
+        801,
+        44,
+        849,
+        54
+      ]
+    }
+  },
+  {
+    "id": "R002_18108_p003",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 3,
+    "source_file": "tmp/real_regions/pages/18108_p003.jpeg",
+    "source_image_sha256": "b6c662d2763542529f1440429ae70c4812e9207180a1f563ab840d6705808bb2",
+    "source_bbox": [
+      810,
+      857,
+      2431,
+      1054
+    ],
+    "preview_bbox": [
+      260,
+      275,
+      780,
+      338
+    ],
+    "entry_id": "F18108_18",
+    "class_id": "rock_bdf29c3c99",
+    "name": "Галечно-песчаные отложения, слабосвязанные",
+    "image": "real_data/regions/R002_18108_p003.png",
+    "mask": "real_data/regions/R002_18108_p003_mask.png",
+    "bbox": [
+      786,
+      93,
+      834,
+      103
+    ],
+    "parent_group": "18108:p003:rock_bdf29c3c99",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "saturated overlay ink excluded in visually reviewed crop; pale fill retained",
+    "audit_original": {
+      "entry_id": "F18108_18",
+      "class_id": "rock_bdf29c3c99",
+      "name": "Галечно-песчаные отложения, слабосвязанные",
+      "bbox": [
+        786,
+        93,
+        834,
+        103
+      ]
+    }
+  },
+  {
+    "id": "R004_18108_p003",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 3,
+    "source_file": "tmp/real_regions/pages/18108_p003.jpeg",
+    "source_image_sha256": "b6c662d2763542529f1440429ae70c4812e9207180a1f563ab840d6705808bb2",
+    "source_bbox": [
+      2025,
+      1559,
+      2649,
+      1683
+    ],
+    "preview_bbox": [
+      650,
+      500,
+      850,
+      540
+    ],
+    "entry_id": "F18108_20",
+    "class_id": "rock_42c5e08b01",
+    "name": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)",
+    "image": "real_data/regions/R004_18108_p003.png",
+    "mask": "real_data/regions/R004_18108_p003_mask.png",
+    "bbox": [
+      288,
+      57,
+      336,
+      67
+    ],
+    "parent_group": "18108:p003:rock_42c5e08b01",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "saturated overlay ink excluded in visually reviewed crop; pale fill retained",
+    "audit_original": {
+      "entry_id": "F18108_20",
+      "class_id": "rock_42c5e08b01",
+      "name": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)",
+      "bbox": [
+        288,
+        57,
+        336,
+        67
+      ]
+    }
+  },
+  {
+    "id": "R007_18108_p013",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 13,
+    "source_file": "tmp/real_regions/pages/18108_p013.jpeg",
+    "source_image_sha256": "916de50ef7367556d1330b457df9c4394627926ed648b8ab6f6fb8e0012fb106",
+    "source_bbox": [
+      1298,
+      1892,
+      1591,
+      1914
+    ],
+    "preview_bbox": [
+      530,
+      773,
+      650,
+      782
+    ],
+    "entry_id": "F18108_15",
+    "class_id": "rock_c0a7d2b5b6",
+    "name": "Щебнисто-дресвянистые отложения",
+    "image": "real_data/regions/R007_18108_p013.png",
+    "mask": "real_data/regions/R007_18108_p013_mask.png",
+    "bbox": [
+      122,
+      6,
+      170,
+      16
+    ],
+    "parent_group": "18108:p013:rock_c0a7d2b5b6",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F18108_15",
+      "class_id": "rock_c0a7d2b5b6",
+      "name": "Щебнисто-дресвянистые отложения",
+      "bbox": [
+        122,
+        6,
+        170,
+        16
+      ]
+    }
+  },
+  {
+    "id": "R010_18108_p021",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 21,
+    "source_file": "tmp/real_regions/pages/18108_p021.jpeg",
+    "source_image_sha256": "8cb93e149da35575c0037f9e96815a323eab4fa79aa082a567146b67613746f6",
+    "source_bbox": [
+      982,
+      1176,
+      1131,
+      1310
+    ],
+    "preview_bbox": [
+      330,
+      395,
+      380,
+      440
+    ],
+    "entry_id": "F18108_20",
+    "class_id": "rock_42c5e08b01",
+    "name": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)",
+    "image": "real_data/regions/R010_18108_p021.png",
+    "mask": "real_data/regions/R010_18108_p021_mask.png",
+    "bbox": [
+      50,
+      62,
+      98,
+      72
+    ],
+    "parent_group": "18108:p021:rock_42c5e08b01",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F18108_20",
+      "class_id": "rock_42c5e08b01",
+      "name": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)",
+      "bbox": [
+        50,
+        62,
+        98,
+        72
+      ]
+    }
+  },
+  {
+    "id": "R011_18108_p031",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 31,
+    "source_file": "tmp/real_regions/pages/18108_p031.jpeg",
+    "source_image_sha256": "7910c183902c2a0f47a6969bad50547f8d16272c81b417394edbefeab81f96ec",
+    "source_bbox": [
+      884,
+      1184,
+      1768,
+      1266
+    ],
+    "preview_bbox": [
+      250,
+      335,
+      500,
+      358
+    ],
+    "entry_id": "F18108_18",
+    "class_id": "rock_bdf29c3c99",
+    "name": "Галечно-песчаные отложения, слабосвязанные",
+    "image": "real_data/regions/R011_18108_p031.png",
+    "mask": "real_data/regions/R011_18108_p031_mask.png",
+    "bbox": [
+      418,
+      36,
+      466,
+      46
+    ],
+    "parent_group": "18108:p031:rock_bdf29c3c99",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F18108_18",
+      "class_id": "rock_bdf29c3c99",
+      "name": "Галечно-песчаные отложения, слабосвязанные",
+      "bbox": [
+        418,
+        36,
+        466,
+        46
+      ]
+    }
+  },
+  {
+    "id": "R013_18108_p031",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 31,
+    "source_file": "tmp/real_regions/pages/18108_p031.jpeg",
+    "source_image_sha256": "7910c183902c2a0f47a6969bad50547f8d16272c81b417394edbefeab81f96ec",
+    "source_bbox": [
+      1520,
+      1495,
+      1944,
+      1556
+    ],
+    "preview_bbox": [
+      430,
+      423,
+      550,
+      440
+    ],
+    "entry_id": "F18108_20",
+    "class_id": "rock_42c5e08b01",
+    "name": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)",
+    "image": "real_data/regions/R013_18108_p031.png",
+    "mask": "real_data/regions/R013_18108_p031_mask.png",
+    "bbox": [
+      188,
+      25,
+      236,
+      35
+    ],
+    "parent_group": "18108:p031:rock_42c5e08b01",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F18108_20",
+      "class_id": "rock_42c5e08b01",
+      "name": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)",
+      "bbox": [
+        188,
+        25,
+        236,
+        35
+      ]
+    }
+  },
+  {
+    "id": "R014_18108_p007",
+    "split": "val",
+    "legend_part": "18108",
+    "source_page": 7,
+    "source_file": "tmp/real_regions/pages/18108_p007.jpeg",
+    "source_image_sha256": "efe8ce16ec6d8836fca79f877a051cb41ac889a3121419b6ebb403a485decbb3",
+    "source_bbox": [
+      2616,
+      945,
+      2993,
+      997
+    ],
+    "preview_bbox": [
+      900,
+      325,
+      1030,
+      343
+    ],
+    "entry_id": "F18108_18",
+    "class_id": "rock_bdf29c3c99",
+    "name": "Галечно-песчаные отложения, слабосвязанные",
+    "image": "real_data/regions/R014_18108_p007.png",
+    "mask": "real_data/regions/R014_18108_p007_mask.png",
+    "bbox": [
+      164,
+      21,
+      212,
+      31
+    ],
+    "parent_group": "18108:p007:rock_bdf29c3c99",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F18108_18",
+      "class_id": "rock_bdf29c3c99",
+      "name": "Галечно-песчаные отложения, слабосвязанные",
+      "bbox": [
+        164,
+        21,
+        212,
+        31
+      ]
+    }
+  },
+  {
+    "id": "R015_17363_p001",
+    "split": "train",
+    "legend_part": "17363",
+    "source_page": 1,
+    "source_file": "tmp/real_regions/pages/17363_p001.jpeg",
+    "source_image_sha256": "68640bcb110a20f7760737d95aa5f35a7b5b72d00b0897478a0628441403bf52",
+    "source_bbox": [
+      1249,
+      628,
+      2497,
+      670
+    ],
+    "preview_bbox": [
+      300,
+      151,
+      600,
+      161
+    ],
+    "entry_id": "F17363_02",
+    "class_id": "rock_c38e739c87",
+    "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+    "image": "real_data/regions/R015_17363_p001.png",
+    "mask": "real_data/regions/R015_17363_p001_mask.png",
+    "bbox": [
+      600,
+      16,
+      648,
+      26
+    ],
+    "parent_group": "17363:p001:rock_c38e739c87",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17363_02",
+      "class_id": "rock_c38e739c87",
+      "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+      "bbox": [
+        600,
+        16,
+        648,
+        26
+      ]
+    }
+  },
+  {
+    "id": "R016_17363_p001",
+    "split": "train",
+    "legend_part": "17363",
+    "source_page": 1,
+    "source_file": "tmp/real_regions/pages/17363_p001.jpeg",
+    "source_image_sha256": "68640bcb110a20f7760737d95aa5f35a7b5b72d00b0897478a0628441403bf52",
+    "source_bbox": [
+      1290,
+      1098,
+      2913,
+      1161
+    ],
+    "preview_bbox": [
+      310,
+      264,
+      700,
+      279
+    ],
+    "entry_id": "F17363_10",
+    "class_id": "rock_868d7e974c",
+    "name": "Пески глинистые",
+    "image": "real_data/regions/R016_17363_p001.png",
+    "mask": "real_data/regions/R016_17363_p001_mask.png",
+    "bbox": [
+      787,
+      26,
+      835,
+      36
+    ],
+    "parent_group": "17363:p001:rock_868d7e974c",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17363_10",
+      "class_id": "rock_868d7e974c",
+      "name": "Пески глинистые",
+      "bbox": [
+        787,
+        26,
+        835,
+        36
+      ]
+    }
+  },
+  {
+    "id": "R017_17363_p009",
+    "split": "train",
+    "legend_part": "17363",
+    "source_page": 9,
+    "source_file": "tmp/real_regions/pages/17363_p009.jpeg",
+    "source_image_sha256": "e844dcdab2152cbdbe5f098af18eaf7c570fd3046fdd6457c5bc36203ab7fc8d",
+    "source_bbox": [
+      423,
+      2066,
+      812,
+      2303
+    ],
+    "preview_bbox": [
+      125,
+      610,
+      240,
+      680
+    ],
+    "entry_id": "F17363_24_v2",
+    "class_id": "rock_54307145cb",
+    "name": "Гранодиориты",
+    "image": "real_data/regions/R017_17363_p009.png",
+    "mask": "real_data/regions/R017_17363_p009_mask.png",
+    "bbox": [
+      170,
+      113,
+      218,
+      123
+    ],
+    "parent_group": "17363:p009:rock_54307145cb",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17363_24_v2",
+      "class_id": "rock_54307145cb",
+      "name": "Гранодиориты",
+      "bbox": [
+        170,
+        113,
+        218,
+        123
+      ]
+    }
+  },
+  {
+    "id": "R019_17363_p013",
+    "split": "train",
+    "legend_part": "17363",
+    "source_page": 13,
+    "source_file": "tmp/real_regions/pages/17363_p013.jpeg",
+    "source_image_sha256": "ab2a0ea70f4681f8c2bce3f314e36f27f31a97d88505747cca32a1b2d2dd2d3c",
+    "source_bbox": [
+      372,
+      1329,
+      558,
+      1435
+    ],
+    "preview_bbox": [
+      70,
+      250,
+      105,
+      270
+    ],
+    "entry_id": "F17363_02",
+    "class_id": "rock_c38e739c87",
+    "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+    "image": "real_data/regions/R019_17363_p013.png",
+    "mask": "real_data/regions/R019_17363_p013_mask.png",
+    "bbox": [
+      69,
+      48,
+      117,
+      58
+    ],
+    "parent_group": "17363:p013:rock_c38e739c87",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17363_02",
+      "class_id": "rock_c38e739c87",
+      "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+      "bbox": [
+        69,
+        48,
+        117,
+        58
+      ]
+    }
+  },
+  {
+    "id": "R020_17905_p003",
+    "split": "val",
+    "legend_part": "17905",
+    "source_page": 3,
+    "source_file": "tmp/real_regions/pages/17905_p003.jpeg",
+    "source_image_sha256": "9552f9e0cfe563bce96a0a5c7d7a14033d3235b70d55ff96755c0e7ff03fe53c",
+    "source_bbox": [
+      1180,
+      769,
+      2023,
+      799
+    ],
+    "preview_bbox": [
+      350,
+      228,
+      600,
+      237
+    ],
+    "entry_id": "F17905_02",
+    "class_id": "rock_c38e739c87",
+    "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+    "image": "real_data/regions/R020_17905_p003.png",
+    "mask": "real_data/regions/R020_17905_p003_mask.png",
+    "bbox": [
+      397,
+      10,
+      445,
+      20
+    ],
+    "parent_group": "17905:p003:rock_c38e739c87",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F17905_02",
+      "class_id": "rock_c38e739c87",
+      "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+      "bbox": [
+        397,
+        10,
+        445,
+        20
+      ]
+    }
+  },
+  {
+    "id": "R021_17905_p003",
+    "split": "val",
+    "legend_part": "17905",
+    "source_page": 3,
+    "source_file": "tmp/real_regions/pages/17905_p003.jpeg",
+    "source_image_sha256": "9552f9e0cfe563bce96a0a5c7d7a14033d3235b70d55ff96755c0e7ff03fe53c",
+    "source_bbox": [
+      1248,
+      1389,
+      2023,
+      1426
+    ],
+    "preview_bbox": [
+      370,
+      412,
+      600,
+      423
+    ],
+    "entry_id": "F17905_09",
+    "class_id": "rock_868d7e974c",
+    "name": "Пески глинистые",
+    "image": "real_data/regions/R021_17905_p003.png",
+    "mask": "real_data/regions/R021_17905_p003_mask.png",
+    "bbox": [
+      363,
+      13,
+      411,
+      23
+    ],
+    "parent_group": "17905:p003:rock_868d7e974c",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17905_09",
+      "class_id": "rock_868d7e974c",
+      "name": "Пески глинистые",
+      "bbox": [
+        363,
+        13,
+        411,
+        23
+      ]
+    }
+  },
+  {
+    "id": "R023_17905_p003",
+    "split": "val",
+    "legend_part": "17905",
+    "source_page": 3,
+    "source_file": "tmp/real_regions/pages/17905_p003.jpeg",
+    "source_image_sha256": "9552f9e0cfe563bce96a0a5c7d7a14033d3235b70d55ff96755c0e7ff03fe53c",
+    "source_bbox": [
+      2326,
+      2518,
+      2765,
+      2602
+    ],
+    "preview_bbox": [
+      690,
+      747,
+      820,
+      772
+    ],
+    "entry_id": "F17905_11",
+    "class_id": "rock_f1453e6b20",
+    "name": "Глинисто-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+    "image": "real_data/regions/R023_17905_p003.png",
+    "mask": "real_data/regions/R023_17905_p003_mask.png",
+    "bbox": [
+      195,
+      37,
+      243,
+      47
+    ],
+    "parent_group": "17905:p003:rock_f1453e6b20",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17905_11",
+      "class_id": "rock_f1453e6b20",
+      "name": "Глинисто-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+      "bbox": [
+        195,
+        37,
+        243,
+        47
+      ]
+    }
+  },
+  {
+    "id": "R024_17905_p007",
+    "split": "train",
+    "legend_part": "17905",
+    "source_page": 7,
+    "source_file": "tmp/real_regions/pages/17905_p007.jpeg",
+    "source_image_sha256": "e5fdc75e9485cdbd3f3f064433255fecb0d9431c89f72356e1d3eac5a5b0cec4",
+    "source_bbox": [
+      1376,
+      540,
+      2548,
+      565
+    ],
+    "preview_bbox": [
+      270,
+      106,
+      500,
+      111
+    ],
+    "entry_id": "F17905_02",
+    "class_id": "rock_c38e739c87",
+    "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+    "image": "real_data/regions/R024_17905_p007.png",
+    "mask": "real_data/regions/R024_17905_p007_mask.png",
+    "bbox": [
+      562,
+      7,
+      610,
+      17
+    ],
+    "parent_group": "17905:p007:rock_c38e739c87",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17905_02",
+      "class_id": "rock_c38e739c87",
+      "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+      "bbox": [
+        562,
+        7,
+        610,
+        17
+      ]
+    }
+  },
+  {
+    "id": "R025_17905_p007",
+    "split": "train",
+    "legend_part": "17905",
+    "source_page": 7,
+    "source_file": "tmp/real_regions/pages/17905_p007.jpeg",
+    "source_image_sha256": "e5fdc75e9485cdbd3f3f064433255fecb0d9431c89f72356e1d3eac5a5b0cec4",
+    "source_bbox": [
+      1783,
+      1645,
+      2548,
+      1706
+    ],
+    "preview_bbox": [
+      350,
+      323,
+      500,
+      335
+    ],
+    "entry_id": "F17905_08",
+    "class_id": "rock_90cb05c732",
+    "name": "Пески алевритистые",
+    "image": "real_data/regions/R025_17905_p007.png",
+    "mask": "real_data/regions/R025_17905_p007_mask.png",
+    "bbox": [
+      358,
+      27,
+      406,
+      37
+    ],
+    "parent_group": "17905:p007:rock_90cb05c732",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F17905_08",
+      "class_id": "rock_90cb05c732",
+      "name": "Пески алевритистые",
+      "bbox": [
+        358,
+        25,
+        406,
+        35
+      ]
+    }
+  },
+  {
+    "id": "R026_17905_p009",
+    "split": "train",
+    "legend_part": "17905",
+    "source_page": 9,
+    "source_file": "tmp/real_regions/pages/17905_p009.jpeg",
+    "source_image_sha256": "6526ac1cd427871504d2d05e5010d80e5f492a698a3424cad1aab28d21d2b241",
+    "source_bbox": [
+      3192,
+      1210,
+      3628,
+      1239
+    ],
+    "preview_bbox": [
+      660,
+      250,
+      750,
+      256
+    ],
+    "entry_id": "F17905_10",
+    "class_id": "rock_be6db3ef68",
+    "name": "Песчано-дресвянистые отложения",
+    "image": "real_data/regions/R026_17905_p009.png",
+    "mask": "real_data/regions/R026_17905_p009_mask.png",
+    "bbox": [
+      194,
+      9,
+      242,
+      19
+    ],
+    "parent_group": "17905:p009:rock_be6db3ef68",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17905_10",
+      "class_id": "rock_be6db3ef68",
+      "name": "Песчано-дресвянистые отложения",
+      "bbox": [
+        194,
+        9,
+        242,
+        19
+      ]
+    }
+  },
+  {
+    "id": "R027_17905_p009",
+    "split": "train",
+    "legend_part": "17905",
+    "source_page": 9,
+    "source_file": "tmp/real_regions/pages/17905_p009.jpeg",
+    "source_image_sha256": "6526ac1cd427871504d2d05e5010d80e5f492a698a3424cad1aab28d21d2b241",
+    "source_bbox": [
+      1804,
+      1326,
+      2094,
+      1370
+    ],
+    "preview_bbox": [
+      373,
+      274,
+      433,
+      283
+    ],
+    "entry_id": "F17905_09",
+    "class_id": "rock_868d7e974c",
+    "name": "Пески глинистые",
+    "image": "real_data/regions/R027_17905_p009.png",
+    "mask": "real_data/regions/R027_17905_p009_mask.png",
+    "bbox": [
+      121,
+      17,
+      169,
+      27
+    ],
+    "parent_group": "17905:p009:rock_868d7e974c",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17905_09",
+      "class_id": "rock_868d7e974c",
+      "name": "Пески глинистые",
+      "bbox": [
+        121,
+        17,
+        169,
+        27
+      ]
+    }
+  },
+  {
+    "id": "R028_17905_p009",
+    "split": "train",
+    "legend_part": "17905",
+    "source_page": 9,
+    "source_file": "tmp/real_regions/pages/17905_p009.jpeg",
+    "source_image_sha256": "6526ac1cd427871504d2d05e5010d80e5f492a698a3424cad1aab28d21d2b241",
+    "source_bbox": [
+      2501,
+      1365,
+      2902,
+      1403
+    ],
+    "preview_bbox": [
+      517,
+      282,
+      600,
+      290
+    ],
+    "entry_id": "F17905_14",
+    "class_id": "rock_f58bcc9acf",
+    "name": "Щебеночник",
+    "image": "real_data/regions/R028_17905_p009.png",
+    "mask": "real_data/regions/R028_17905_p009_mask.png",
+    "bbox": [
+      176,
+      14,
+      224,
+      24
+    ],
+    "parent_group": "17905:p009:rock_f58bcc9acf",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17905_14",
+      "class_id": "rock_f58bcc9acf",
+      "name": "Щебеночник",
+      "bbox": [
+        176,
+        14,
+        224,
+        24
+      ]
+    }
+  },
+  {
+    "id": "R035_18118_p003",
+    "split": "legacy_test",
+    "legend_part": "18118",
+    "source_page": 3,
+    "source_file": "tmp/real_regions/pages/18118_p003.jpeg",
+    "source_image_sha256": "cb7ce2bbae73d0c1edd12196c671a1ea2e79c59cc0aec4e5a7a1e57cd3b2cd9b",
+    "source_bbox": [
+      854,
+      334,
+      1786,
+      505
+    ],
+    "preview_bbox": [
+      220,
+      86,
+      460,
+      130
+    ],
+    "entry_id": "F18118_11",
+    "class_id": "rock_15886115c1",
+    "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+    "image": "real_data/regions/R035_18118_p003.png",
+    "mask": "real_data/regions/R035_18118_p003_mask.png",
+    "bbox": [
+      442,
+      80,
+      490,
+      90
+    ],
+    "parent_group": "18118:p003:rock_15886115c1",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F18118_11",
+      "class_id": "rock_15886115c1",
+      "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+      "bbox": [
+        442,
+        80,
+        490,
+        90
+      ]
+    }
+  },
+  {
+    "id": "R036_18118_p003",
+    "split": "legacy_test",
+    "legend_part": "18118",
+    "source_page": 3,
+    "source_file": "tmp/real_regions/pages/18118_p003.jpeg",
+    "source_image_sha256": "cb7ce2bbae73d0c1edd12196c671a1ea2e79c59cc0aec4e5a7a1e57cd3b2cd9b",
+    "source_bbox": [
+      4194,
+      1045,
+      4854,
+      1080
+    ],
+    "preview_bbox": [
+      1080,
+      269,
+      1250,
+      278
+    ],
+    "entry_id": "F18118_10",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "real_data/regions/R036_18118_p003.png",
+    "mask": "real_data/regions/R036_18118_p003_mask.png",
+    "bbox": [
+      306,
+      12,
+      354,
+      22
+    ],
+    "parent_group": "18118:p003:rock_c111f43faa",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F18118_10",
+      "class_id": "rock_c111f43faa",
+      "name": "Пески алевритистые, слабосвязанные",
+      "bbox": [
+        306,
+        12,
+        354,
+        22
+      ]
+    }
+  },
+  {
+    "id": "R037_18118_p003",
+    "split": "legacy_test",
+    "legend_part": "18118",
+    "source_page": 3,
+    "source_file": "tmp/real_regions/pages/18118_p003.jpeg",
+    "source_image_sha256": "cb7ce2bbae73d0c1edd12196c671a1ea2e79c59cc0aec4e5a7a1e57cd3b2cd9b",
+    "source_bbox": [
+      3883,
+      1216,
+      4116,
+      1247
+    ],
+    "preview_bbox": [
+      1000,
+      313,
+      1060,
+      321
+    ],
+    "entry_id": "F18118_13",
+    "class_id": "rock_c0a7d2b5b6",
+    "name": "Щебнисто-дресвянистые отложения",
+    "image": "real_data/regions/R037_18118_p003.png",
+    "mask": "real_data/regions/R037_18118_p003_mask.png",
+    "bbox": [
+      92,
+      10,
+      140,
+      20
+    ],
+    "parent_group": "18118:p003:rock_c0a7d2b5b6",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F18118_13",
+      "class_id": "rock_c0a7d2b5b6",
+      "name": "Щебнисто-дресвянистые отложения",
+      "bbox": [
+        92,
+        10,
+        140,
+        20
+      ]
+    }
+  },
+  {
+    "id": "R038_18118_p007",
+    "split": "legacy_test",
+    "legend_part": "18118",
+    "source_page": 7,
+    "source_file": "tmp/real_regions/pages/18118_p007.jpeg",
+    "source_image_sha256": "81cf886742199d023f6c5a40fb2462f256a73fee341ff695faf6d677c87aa7f6",
+    "source_bbox": [
+      2632,
+      776,
+      3374,
+      945
+    ],
+    "preview_bbox": [
+      780,
+      230,
+      1000,
+      280
+    ],
+    "entry_id": "F18118_06",
+    "class_id": "silt",
+    "name": "Алевриты",
+    "image": "real_data/regions/R038_18118_p007.png",
+    "mask": "real_data/regions/R038_18118_p007_mask.png",
+    "bbox": [
+      347,
+      79,
+      395,
+      89
+    ],
+    "parent_group": "18118:p007:silt",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded; saturated overlay ink excluded in visually reviewed crop; pale fill retained",
+    "audit_original": {
+      "entry_id": "F18118_06",
+      "class_id": "silt",
+      "name": "Алевриты",
+      "bbox": [
+        347,
+        79,
+        395,
+        89
+      ]
+    }
+  },
+  {
+    "id": "R039_18118_p007",
+    "split": "legacy_test",
+    "legend_part": "18118",
+    "source_page": 7,
+    "source_file": "tmp/real_regions/pages/18118_p007.jpeg",
+    "source_image_sha256": "81cf886742199d023f6c5a40fb2462f256a73fee341ff695faf6d677c87aa7f6",
+    "source_bbox": [
+      2699,
+      1208,
+      3036,
+      1235
+    ],
+    "preview_bbox": [
+      800,
+      358,
+      900,
+      366
+    ],
+    "entry_id": "F18118_16",
+    "class_id": "rock_bdf29c3c99",
+    "name": "Галечно-песчаные отложения, слабосвязанные",
+    "image": "real_data/regions/R039_18118_p007.png",
+    "mask": "real_data/regions/R039_18118_p007_mask.png",
+    "bbox": [
+      144,
+      8,
+      192,
+      18
+    ],
+    "parent_group": "18118:p007:rock_bdf29c3c99",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": false,
+    "audit_status": "quarantined",
+    "audit_reason": "27px high; arrow and line leave too little clean diagnostic texture",
+    "audit_original": {
+      "entry_id": "F18118_16",
+      "class_id": "rock_bdf29c3c99",
+      "name": "Галечно-песчаные отложения, слабосвязанные",
+      "bbox": [
+        144,
+        8,
+        192,
+        18
+      ]
+    }
+  },
+  {
+    "id": "R040_18118_p007",
+    "split": "legacy_test",
+    "legend_part": "18118",
+    "source_page": 7,
+    "source_file": "tmp/real_regions/pages/18118_p007.jpeg",
+    "source_image_sha256": "81cf886742199d023f6c5a40fb2462f256a73fee341ff695faf6d677c87aa7f6",
+    "source_bbox": [
+      2665,
+      1289,
+      3509,
+      1336
+    ],
+    "preview_bbox": [
+      790,
+      382,
+      1040,
+      396
+    ],
+    "entry_id": "F18118_11",
+    "class_id": "rock_15886115c1",
+    "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+    "image": "real_data/regions/R040_18118_p007.png",
+    "mask": "real_data/regions/R040_18118_p007_mask.png",
+    "bbox": [
+      398,
+      18,
+      446,
+      28
+    ],
+    "parent_group": "18118:p007:rock_15886115c1",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": false,
+    "audit_status": "quarantined",
+    "audit_reason": "47px high; long line, arrows and markers; diagnostic glyph support uncertain",
+    "audit_original": {
+      "entry_id": "F18118_11",
+      "class_id": "rock_15886115c1",
+      "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+      "bbox": [
+        398,
+        18,
+        446,
+        28
+      ]
+    }
+  },
+  {
+    "id": "R042_18118_p015",
+    "split": "legacy_test",
+    "legend_part": "18118",
+    "source_page": 15,
+    "source_file": "tmp/real_regions/pages/18118_p015.jpeg",
+    "source_image_sha256": "8f18115ed8c63a526af81ad740f84ea6af625e464856bac1ea9495fd7ec6265d",
+    "source_bbox": [
+      2683,
+      738,
+      2967,
+      815
+    ],
+    "preview_bbox": [
+      1040,
+      286,
+      1150,
+      316
+    ],
+    "entry_id": "F18118_13",
+    "class_id": "rock_c0a7d2b5b6",
+    "name": "Щебнисто-дресвянистые отложения",
+    "image": "real_data/regions/R042_18118_p015.png",
+    "mask": "real_data/regions/R042_18118_p015_mask.png",
+    "bbox": [
+      118,
+      44,
+      166,
+      54
+    ],
+    "parent_group": "18118:p015:rock_c0a7d2b5b6",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded; saturated overlay ink excluded in visually reviewed crop; pale fill retained",
+    "audit_original": {
+      "entry_id": "F18118_13",
+      "class_id": "rock_c0a7d2b5b6",
+      "name": "Щебнисто-дресвянистые отложения",
+      "bbox": [
+        118,
+        33,
+        166,
+        43
+      ]
+    }
+  },
+  {
+    "id": "R044_18118_p021",
+    "split": "legacy_test",
+    "legend_part": "18118",
+    "source_page": 21,
+    "source_file": "tmp/real_regions/pages/18118_p021.jpeg",
+    "source_image_sha256": "e1e8c960aa80239f181b469729801fe9916933edc9a2860157024020c0aa5088",
+    "source_bbox": [
+      2406,
+      1324,
+      2681,
+      1444
+    ],
+    "preview_bbox": [
+      700,
+      385,
+      780,
+      420
+    ],
+    "entry_id": "F18118_06",
+    "class_id": "silt",
+    "name": "Алевриты",
+    "image": "real_data/regions/R044_18118_p021.png",
+    "mask": "real_data/regions/R044_18118_p021_mask.png",
+    "bbox": [
+      113,
+      55,
+      161,
+      65
+    ],
+    "parent_group": "18118:p021:silt",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded; saturated overlay ink excluded in visually reviewed crop; pale fill retained",
+    "audit_original": {
+      "entry_id": "F18118_06",
+      "class_id": "silt",
+      "name": "Алевриты",
+      "bbox": [
+        113,
+        55,
+        161,
+        65
+      ]
+    }
+  },
+  {
+    "id": "R049_17435_p003",
+    "split": "val",
+    "legend_part": "17435",
+    "source_page": 3,
+    "source_file": "tmp/real_regions/pages/17435_p003.jpeg",
+    "source_image_sha256": "aaacf9ec2335ff2ac4ee7447163d666ce8a313403fe26307014510a0d0ea4969",
+    "source_bbox": [
+      1027,
+      308,
+      1882,
+      479
+    ],
+    "preview_bbox": [
+      300,
+      90,
+      550,
+      140
+    ],
+    "entry_id": "F17435_04",
+    "class_id": "silt",
+    "name": "Алевриты",
+    "image": "real_data/regions/R049_17435_p003.png",
+    "mask": "real_data/regions/R049_17435_p003_mask.png",
+    "bbox": [
+      403,
+      80,
+      451,
+      90
+    ],
+    "parent_group": "17435:p003:silt",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F17435_04",
+      "class_id": "silt",
+      "name": "Алевриты",
+      "bbox": [
+        403,
+        80,
+        451,
+        90
+      ]
+    }
+  },
+  {
+    "id": "R050_17435_p012",
+    "split": "val",
+    "legend_part": "17435",
+    "source_page": 12,
+    "source_file": "tmp/real_regions/pages/17435_p012.jpeg",
+    "source_image_sha256": "fd951271dcc454e7a271f1c755a83b463baf3d347f0cb6335500ec014f148b98",
+    "source_bbox": [
+      5804,
+      1322,
+      6448,
+      1515
+    ],
+    "preview_bbox": [
+      900,
+      205,
+      1000,
+      235
+    ],
+    "entry_id": "F17435_04",
+    "class_id": "silt",
+    "name": "Алевриты",
+    "image": "real_data/regions/R050_17435_p012.png",
+    "mask": "real_data/regions/R050_17435_p012_mask.png",
+    "bbox": [
+      298,
+      91,
+      346,
+      101
+    ],
+    "parent_group": "17435:p012:silt",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "batch": "stage1",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F17435_04",
+      "class_id": "silt",
+      "name": "Алевриты",
+      "bbox": [
+        298,
+        91,
+        346,
+        101
+      ]
+    }
+  },
+  {
+    "id": "D001_18108_p002",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 2,
+    "source_file": "tmp/diverse/pages/18108_p002.jpeg",
+    "source_image_sha256": "2f7934264b0dabca41538d4db6395b1e72c07d0afa8defc88c7dfa2de17750fd",
+    "source_bbox": [
+      2224,
+      802,
+      2845,
+      889
+    ],
+    "preview_bbox": [
+      430,
+      155,
+      550,
+      172
+    ],
+    "entry_id": "F18108_13",
+    "class_id": "rock_15886115c1",
+    "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+    "image": "real_data/regions/D001_18108_p002.png",
+    "mask": "real_data/regions/D001_18108_p002_mask.png",
+    "bbox": [
+      286,
+      38,
+      334,
+      48
+    ],
+    "parent_group": "18108:p002:rock_15886115c1",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F18108_13",
+      "class_id": "rock_15886115c1",
+      "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+      "bbox": [
+        286,
+        38,
+        334,
+        48
+      ]
+    }
+  },
+  {
+    "id": "D002_18108_p002",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 2,
+    "source_file": "tmp/diverse/pages/18108_p002.jpeg",
+    "source_image_sha256": "2f7934264b0dabca41538d4db6395b1e72c07d0afa8defc88c7dfa2de17750fd",
+    "source_bbox": [
+      1396,
+      2146,
+      2328,
+      2208
+    ],
+    "preview_bbox": [
+      270,
+      415,
+      450,
+      427
+    ],
+    "entry_id": "F18108_18",
+    "class_id": "rock_bdf29c3c99",
+    "name": "Галечно-песчаные отложения, слабосвязанные",
+    "image": "real_data/regions/D002_18108_p002.png",
+    "mask": "real_data/regions/D002_18108_p002_mask.png",
+    "bbox": [
+      442,
+      26,
+      490,
+      36
+    ],
+    "parent_group": "18108:p002:rock_bdf29c3c99",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F18108_18",
+      "class_id": "rock_bdf29c3c99",
+      "name": "Галечно-песчаные отложения, слабосвязанные",
+      "bbox": [
+        442,
+        26,
+        490,
+        36
+      ]
+    }
+  },
+  {
+    "id": "D003_18108_p002",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 2,
+    "source_file": "tmp/diverse/pages/18108_p002.jpeg",
+    "source_image_sha256": "2f7934264b0dabca41538d4db6395b1e72c07d0afa8defc88c7dfa2de17750fd",
+    "source_bbox": [
+      3310,
+      2250,
+      3827,
+      2322
+    ],
+    "preview_bbox": [
+      640,
+      435,
+      740,
+      449
+    ],
+    "entry_id": "F18108_15",
+    "class_id": "rock_c0a7d2b5b6",
+    "name": "Щебнисто-дресвянистые отложения",
+    "image": "real_data/regions/D003_18108_p002.png",
+    "mask": "real_data/regions/D003_18108_p002_mask.png",
+    "bbox": [
+      234,
+      31,
+      282,
+      41
+    ],
+    "parent_group": "18108:p002:rock_c0a7d2b5b6",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F18108_15",
+      "class_id": "rock_c0a7d2b5b6",
+      "name": "Щебнисто-дресвянистые отложения",
+      "bbox": [
+        234,
+        31,
+        282,
+        41
+      ]
+    }
+  },
+  {
+    "id": "D004_18108_p005",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 5,
+    "source_file": "tmp/diverse/pages/18108_p005.jpeg",
+    "source_image_sha256": "ee9e0a9b205f01113987cbad9cb38030f50a59a347adf84cbc859ac63ff188fb",
+    "source_bbox": [
+      1403,
+      989,
+      2630,
+      1109
+    ],
+    "preview_bbox": [
+      400,
+      282,
+      750,
+      316
+    ],
+    "entry_id": "F18108_18",
+    "class_id": "rock_bdf29c3c99",
+    "name": "Галечно-песчаные отложения, слабосвязанные",
+    "image": "real_data/regions/D004_18108_p005.png",
+    "mask": "real_data/regions/D004_18108_p005_mask.png",
+    "bbox": [
+      589,
+      55,
+      637,
+      65
+    ],
+    "parent_group": "18108:p005:rock_bdf29c3c99",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "quarantined",
+    "audit_reason": "Ovals and repeated triangles coexist; single legend class needs source-context review",
+    "audit_original": {
+      "entry_id": "F18108_18",
+      "class_id": "rock_bdf29c3c99",
+      "name": "Галечно-песчаные отложения, слабосвязанные",
+      "bbox": [
+        589,
+        55,
+        637,
+        65
+      ]
+    }
+  },
+  {
+    "id": "D006_18108_p006",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 6,
+    "source_file": "tmp/diverse/pages/18108_p006.jpeg",
+    "source_image_sha256": "e918d0c4e23bfdd6a051766d69ec00bf30f63912cc2bedfcdd6bbb1f63d8c8b4",
+    "source_bbox": [
+      1990,
+      1092,
+      2920,
+      1185
+    ],
+    "preview_bbox": [
+      620,
+      340,
+      910,
+      369
+    ],
+    "entry_id": "F18108_18",
+    "class_id": "rock_bdf29c3c99",
+    "name": "Галечно-песчаные отложения, слабосвязанные",
+    "image": "real_data/regions/D006_18108_p006.png",
+    "mask": "real_data/regions/D006_18108_p006_mask.png",
+    "bbox": [
+      441,
+      41,
+      489,
+      51
+    ],
+    "parent_group": "18108:p006:rock_bdf29c3c99",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "quarantined",
+    "audit_reason": "Ovals and repeated triangles coexist; single legend class needs source-context review",
+    "audit_original": {
+      "entry_id": "F18108_18",
+      "class_id": "rock_bdf29c3c99",
+      "name": "Галечно-песчаные отложения, слабосвязанные",
+      "bbox": [
+        441,
+        41,
+        489,
+        51
+      ]
+    }
+  },
+  {
+    "id": "D007_18108_p006",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 6,
+    "source_file": "tmp/diverse/pages/18108_p006.jpeg",
+    "source_image_sha256": "e918d0c4e23bfdd6a051766d69ec00bf30f63912cc2bedfcdd6bbb1f63d8c8b4",
+    "source_bbox": [
+      3530,
+      1429,
+      4236,
+      1490
+    ],
+    "preview_bbox": [
+      1100,
+      445,
+      1320,
+      464
+    ],
+    "entry_id": "F18108_13",
+    "class_id": "rock_15886115c1",
+    "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+    "image": "real_data/regions/D007_18108_p006.png",
+    "mask": "real_data/regions/D007_18108_p006_mask.png",
+    "bbox": [
+      329,
+      25,
+      377,
+      35
+    ],
+    "parent_group": "18108:p006:rock_15886115c1",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F18108_13",
+      "class_id": "rock_15886115c1",
+      "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+      "bbox": [
+        329,
+        25,
+        377,
+        35
+      ]
+    }
+  },
+  {
+    "id": "D008_18108_p006",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 6,
+    "source_file": "tmp/diverse/pages/18108_p006.jpeg",
+    "source_image_sha256": "e918d0c4e23bfdd6a051766d69ec00bf30f63912cc2bedfcdd6bbb1f63d8c8b4",
+    "source_bbox": [
+      1123,
+      1445,
+      1316,
+      1487
+    ],
+    "preview_bbox": [
+      350,
+      450,
+      410,
+      463
+    ],
+    "entry_id": "F18108_20",
+    "class_id": "rock_42c5e08b01",
+    "name": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)",
+    "image": "real_data/regions/D008_18108_p006.png",
+    "mask": "real_data/regions/D008_18108_p006_mask.png",
+    "bbox": [
+      72,
+      16,
+      120,
+      26
+    ],
+    "parent_group": "18108:p006:rock_42c5e08b01",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F18108_20",
+      "class_id": "rock_42c5e08b01",
+      "name": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)",
+      "bbox": [
+        72,
+        16,
+        120,
+        26
+      ]
+    }
+  },
+  {
+    "id": "D009_18108_p011",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 11,
+    "source_file": "tmp/diverse/pages/18108_p011.jpeg",
+    "source_image_sha256": "1c9976e305cfd4c40aa3975668eda50200f23df8cef817b7a20da5e1ed9005bd",
+    "source_bbox": [
+      3018,
+      1192,
+      3418,
+      1260
+    ],
+    "preview_bbox": [
+      980,
+      387,
+      1110,
+      409
+    ],
+    "entry_id": "F18108_18",
+    "class_id": "rock_bdf29c3c99",
+    "name": "Галечно-песчаные отложения, слабосвязанные",
+    "image": "real_data/regions/D009_18108_p011.png",
+    "mask": "real_data/regions/D009_18108_p011_mask.png",
+    "bbox": [
+      176,
+      29,
+      224,
+      39
+    ],
+    "parent_group": "18108:p011:rock_bdf29c3c99",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F18108_18",
+      "class_id": "rock_bdf29c3c99",
+      "name": "Галечно-песчаные отложения, слабосвязанные",
+      "bbox": [
+        176,
+        29,
+        224,
+        39
+      ]
+    }
+  },
+  {
+    "id": "D011_18108_p011",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 11,
+    "source_file": "tmp/diverse/pages/18108_p011.jpeg",
+    "source_image_sha256": "1c9976e305cfd4c40aa3975668eda50200f23df8cef817b7a20da5e1ed9005bd",
+    "source_bbox": [
+      3757,
+      1180,
+      4280,
+      1263
+    ],
+    "preview_bbox": [
+      1220,
+      383,
+      1390,
+      410
+    ],
+    "entry_id": "F18108_15",
+    "class_id": "rock_c0a7d2b5b6",
+    "name": "Щебнисто-дресвянистые отложения",
+    "image": "real_data/regions/D011_18108_p011.png",
+    "mask": "real_data/regions/D011_18108_p011_mask.png",
+    "bbox": [
+      237,
+      36,
+      285,
+      46
+    ],
+    "parent_group": "18108:p011:rock_c0a7d2b5b6",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F18108_15",
+      "class_id": "rock_c0a7d2b5b6",
+      "name": "Щебнисто-дресвянистые отложения",
+      "bbox": [
+        237,
+        36,
+        285,
+        46
+      ]
+    }
+  },
+  {
+    "id": "D014_18108_p016",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 16,
+    "source_file": "tmp/diverse/pages/18108_p016.jpeg",
+    "source_image_sha256": "fb6d20e3751159383a8ee1d1d58b9e6bdc2e87a15518511259caf5acd79e71df",
+    "source_bbox": [
+      1546,
+      1835,
+      2990,
+      1969
+    ],
+    "preview_bbox": [
+      300,
+      356,
+      580,
+      382
+    ],
+    "entry_id": "F18108_13",
+    "class_id": "rock_15886115c1",
+    "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+    "image": "real_data/regions/D014_18108_p016.png",
+    "mask": "real_data/regions/D014_18108_p016_mask.png",
+    "bbox": [
+      698,
+      62,
+      746,
+      72
+    ],
+    "parent_group": "18108:p016:rock_15886115c1",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F18108_13",
+      "class_id": "rock_15886115c1",
+      "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+      "bbox": [
+        698,
+        62,
+        746,
+        72
+      ]
+    }
+  },
+  {
+    "id": "D015_18108_p016",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 16,
+    "source_file": "tmp/diverse/pages/18108_p016.jpeg",
+    "source_image_sha256": "fb6d20e3751159383a8ee1d1d58b9e6bdc2e87a15518511259caf5acd79e71df",
+    "source_bbox": [
+      3917,
+      2016,
+      4536,
+      2119
+    ],
+    "preview_bbox": [
+      760,
+      391,
+      880,
+      411
+    ],
+    "entry_id": "F18108_18",
+    "class_id": "rock_bdf29c3c99",
+    "name": "Галечно-песчаные отложения, слабосвязанные",
+    "image": "real_data/regions/D015_18108_p016.png",
+    "mask": "real_data/regions/D015_18108_p016_mask.png",
+    "bbox": [
+      285,
+      46,
+      333,
+      56
+    ],
+    "parent_group": "18108:p016:rock_bdf29c3c99",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F18108_18",
+      "class_id": "rock_bdf29c3c99",
+      "name": "Галечно-песчаные отложения, слабосвязанные",
+      "bbox": [
+        285,
+        46,
+        333,
+        56
+      ]
+    }
+  },
+  {
+    "id": "D016_18108_p016",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 16,
+    "source_file": "tmp/diverse/pages/18108_p016.jpeg",
+    "source_image_sha256": "fb6d20e3751159383a8ee1d1d58b9e6bdc2e87a15518511259caf5acd79e71df",
+    "source_bbox": [
+      1237,
+      2278,
+      1701,
+      2345
+    ],
+    "preview_bbox": [
+      240,
+      442,
+      330,
+      455
+    ],
+    "entry_id": "F18108_15",
+    "class_id": "rock_c0a7d2b5b6",
+    "name": "Щебнисто-дресвянистые отложения",
+    "image": "real_data/regions/D016_18108_p016.png",
+    "mask": "real_data/regions/D016_18108_p016_mask.png",
+    "bbox": [
+      208,
+      28,
+      256,
+      38
+    ],
+    "parent_group": "18108:p016:rock_c0a7d2b5b6",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "quarantined",
+    "audit_reason": "Thin crop crossed by red overlay and colored marks; too few complete lithology glyphs",
+    "audit_original": {
+      "entry_id": "F18108_15",
+      "class_id": "rock_c0a7d2b5b6",
+      "name": "Щебнисто-дресвянистые отложения",
+      "bbox": [
+        208,
+        28,
+        256,
+        38
+      ]
+    }
+  },
+  {
+    "id": "D017_18108_p023",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 23,
+    "source_file": "tmp/diverse/pages/18108_p023.jpeg",
+    "source_image_sha256": "b3d9cfce89e27adf80ec1ee3bf90d02d3bcf2ac7123d2832ee49b1ad9ddb5b0d",
+    "source_bbox": [
+      1470,
+      941,
+      2058,
+      1076
+    ],
+    "preview_bbox": [
+      500,
+      320,
+      700,
+      366
+    ],
+    "entry_id": "F18108_26",
+    "class_id": "rock_54307145cb",
+    "name": "Гранодиориты",
+    "image": "real_data/regions/D017_18108_p023.png",
+    "mask": "real_data/regions/D017_18108_p023_mask.png",
+    "bbox": [
+      270,
+      75,
+      318,
+      85
+    ],
+    "parent_group": "18108:p023:rock_54307145cb",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F18108_26",
+      "class_id": "rock_54307145cb",
+      "name": "Гранодиориты",
+      "bbox": [
+        270,
+        62,
+        318,
+        72
+      ]
+    }
+  },
+  {
+    "id": "D019_18108_p029",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 29,
+    "source_file": "tmp/diverse/pages/18108_p029.jpeg",
+    "source_image_sha256": "b1fe6648a2709d48c4a6de8e9f48a7f93de9fce6cf11e031723e06dd691140d0",
+    "source_bbox": [
+      3607,
+      2176,
+      4481,
+      2231
+    ],
+    "preview_bbox": [
+      660,
+      398,
+      820,
+      408
+    ],
+    "entry_id": "F18108_16",
+    "class_id": "rock_a009365c4f",
+    "name": "Галечно-гравийные отложения",
+    "image": "real_data/regions/D019_18108_p029.png",
+    "mask": "real_data/regions/D019_18108_p029_mask.png",
+    "bbox": [
+      413,
+      22,
+      461,
+      32
+    ],
+    "parent_group": "18108:p029:rock_a009365c4f",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F18108_16",
+      "class_id": "rock_a009365c4f",
+      "name": "Галечно-гравийные отложения",
+      "bbox": [
+        413,
+        22,
+        461,
+        32
+      ]
+    }
+  },
+  {
+    "id": "D022_18108_p033",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 33,
+    "source_file": "tmp/diverse/pages/18108_p033.jpeg",
+    "source_image_sha256": "e8c1f0e502c6005f8b8b3fafa83d09b76fea824dac79947c6437e10b2c450e59",
+    "source_bbox": [
+      559,
+      688,
+      1046,
+      722
+    ],
+    "preview_bbox": [
+      230,
+      283,
+      430,
+      297
+    ],
+    "entry_id": "F18108_18",
+    "class_id": "rock_bdf29c3c99",
+    "name": "Галечно-песчаные отложения, слабосвязанные",
+    "image": "real_data/regions/D022_18108_p033.png",
+    "mask": "real_data/regions/D022_18108_p033_mask.png",
+    "bbox": [
+      219,
+      21,
+      267,
+      31
+    ],
+    "parent_group": "18108:p033:rock_bdf29c3c99",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F18108_18",
+      "class_id": "rock_bdf29c3c99",
+      "name": "Галечно-песчаные отложения, слабосвязанные",
+      "bbox": [
+        219,
+        12,
+        267,
+        22
+      ]
+    }
+  },
+  {
+    "id": "D023_17363_p008",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "17363",
+    "source_page": 8,
+    "source_file": "tmp/diverse/pages/17363_p008.jpeg",
+    "source_image_sha256": "852b6b2205644f3c6be27ddcb02722746bfa45d941dfddfd004ab9e7b728c5ac",
+    "source_bbox": [
+      1181,
+      476,
+      1969,
+      649
+    ],
+    "preview_bbox": [
+      360,
+      145,
+      600,
+      198
+    ],
+    "entry_id": "F17363_01_v3",
+    "class_id": "rock_1bd13d2dad",
+    "name": "Базальты крупнопористые, пузыристые, шлаковидные",
+    "image": "real_data/regions/D023_17363_p008.png",
+    "mask": "real_data/regions/D023_17363_p008_mask.png",
+    "bbox": [
+      370,
+      81,
+      418,
+      91
+    ],
+    "parent_group": "17363:p008:rock_1bd13d2dad",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "label corrected: native hollow pore circle matches variant 3, not solid-dot variant 2",
+    "audit_original": {
+      "entry_id": "F17363_01_v2",
+      "class_id": "rock_a27b855717",
+      "name": "Базальты тонко- и мелкопористые",
+      "bbox": [
+        370,
+        81,
+        418,
+        91
+      ]
+    }
+  },
+  {
+    "id": "D025_17363_p012",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "17363",
+    "source_page": 12,
+    "source_file": "tmp/diverse/pages/17363_p012.jpeg",
+    "source_image_sha256": "30366e49574b28afdcabac996365efb728bcfb5e138da6eb401097adc437abf8",
+    "source_bbox": [
+      1415,
+      1901,
+      2653,
+      2033
+    ],
+    "preview_bbox": [
+      480,
+      645,
+      900,
+      690
+    ],
+    "entry_id": "F17363_24_v2",
+    "class_id": "rock_54307145cb",
+    "name": "Гранодиориты",
+    "image": "real_data/regions/D025_17363_p012.png",
+    "mask": "real_data/regions/D025_17363_p012_mask.png",
+    "bbox": [
+      595,
+      61,
+      643,
+      71
+    ],
+    "parent_group": "17363:p012:rock_54307145cb",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F17363_24_v2",
+      "class_id": "rock_54307145cb",
+      "name": "Гранодиориты",
+      "bbox": [
+        595,
+        61,
+        643,
+        71
+      ]
+    }
+  },
+  {
+    "id": "D026_17363_p014",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "17363",
+    "source_page": 14,
+    "source_file": "tmp/diverse/pages/17363_p014.jpeg",
+    "source_image_sha256": "1d78ca9e8f7f5b8808f43e2c6a0631e61522f942d973fe1f682193eceb49228a",
+    "source_bbox": [
+      2154,
+      1178,
+      2537,
+      1221
+    ],
+    "preview_bbox": [
+      450,
+      246,
+      530,
+      255
+    ],
+    "entry_id": "F17363_02",
+    "class_id": "rock_c38e739c87",
+    "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+    "image": "real_data/regions/D026_17363_p014.png",
+    "mask": "real_data/regions/D026_17363_p014_mask.png",
+    "bbox": [
+      167,
+      16,
+      215,
+      26
+    ],
+    "parent_group": "17363:p014:rock_c38e739c87",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17363_02",
+      "class_id": "rock_c38e739c87",
+      "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+      "bbox": [
+        167,
+        16,
+        215,
+        26
+      ]
+    }
+  },
+  {
+    "id": "D027_17905_p005",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "17905",
+    "source_page": 5,
+    "source_file": "tmp/diverse/pages/17905_p005.jpeg",
+    "source_image_sha256": "63e4cc82cc7e1ec3ce9c87816ad29ee00df37df19903aa855856da08c8699d06",
+    "source_bbox": [
+      1886,
+      1471,
+      3017,
+      1512
+    ],
+    "preview_bbox": [
+      500,
+      390,
+      800,
+      401
+    ],
+    "entry_id": "F17905_09",
+    "class_id": "rock_868d7e974c",
+    "name": "Пески глинистые",
+    "image": "real_data/regions/D027_17905_p005.png",
+    "mask": "real_data/regions/D027_17905_p005_mask.png",
+    "bbox": [
+      541,
+      15,
+      589,
+      25
+    ],
+    "parent_group": "17905:p005:rock_868d7e974c",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F17905_09",
+      "class_id": "rock_868d7e974c",
+      "name": "Пески глинистые",
+      "bbox": [
+        541,
+        15,
+        589,
+        25
+      ]
+    }
+  },
+  {
+    "id": "D029_17905_p005",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "17905",
+    "source_page": 5,
+    "source_file": "tmp/diverse/pages/17905_p005.jpeg",
+    "source_image_sha256": "63e4cc82cc7e1ec3ce9c87816ad29ee00df37df19903aa855856da08c8699d06",
+    "source_bbox": [
+      1584,
+      2312,
+      1773,
+      2338
+    ],
+    "preview_bbox": [
+      420,
+      613,
+      470,
+      620
+    ],
+    "entry_id": "F17905_10",
+    "class_id": "rock_be6db3ef68",
+    "name": "Песчано-дресвянистые отложения",
+    "image": "real_data/regions/D029_17905_p005.png",
+    "mask": "real_data/regions/D029_17905_p005_mask.png",
+    "bbox": [
+      70,
+      8,
+      118,
+      18
+    ],
+    "parent_group": "17905:p005:rock_be6db3ef68",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17905_10",
+      "class_id": "rock_be6db3ef68",
+      "name": "Песчано-дресвянистые отложения",
+      "bbox": [
+        70,
+        8,
+        118,
+        18
+      ]
+    }
+  },
+  {
+    "id": "D030_17905_p005",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "17905",
+    "source_page": 5,
+    "source_file": "tmp/diverse/pages/17905_p005.jpeg",
+    "source_image_sha256": "63e4cc82cc7e1ec3ce9c87816ad29ee00df37df19903aa855856da08c8699d06",
+    "source_bbox": [
+      1810,
+      992,
+      3017,
+      1045
+    ],
+    "preview_bbox": [
+      480,
+      263,
+      800,
+      277
+    ],
+    "entry_id": "F17905_02",
+    "class_id": "rock_c38e739c87",
+    "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+    "image": "real_data/regions/D030_17905_p005.png",
+    "mask": "real_data/regions/D030_17905_p005_mask.png",
+    "bbox": [
+      579,
+      21,
+      627,
+      31
+    ],
+    "parent_group": "17905:p005:rock_c38e739c87",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17905_02",
+      "class_id": "rock_c38e739c87",
+      "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+      "bbox": [
+        579,
+        21,
+        627,
+        31
+      ]
+    }
+  },
+  {
+    "id": "D031_17905_p008",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "17905",
+    "source_page": 8,
+    "source_file": "tmp/diverse/pages/17905_p008.jpeg",
+    "source_image_sha256": "10d7895bcb0c334a7d574150db925be4d8a8617c3ccaf75abd3a15a496fd8806",
+    "source_bbox": [
+      3545,
+      1452,
+      4396,
+      1509
+    ],
+    "preview_bbox": [
+      750,
+      307,
+      930,
+      319
+    ],
+    "entry_id": "F17905_10",
+    "class_id": "rock_be6db3ef68",
+    "name": "Песчано-дресвянистые отложения",
+    "image": "real_data/regions/D031_17905_p008.png",
+    "mask": "real_data/regions/D031_17905_p008_mask.png",
+    "bbox": [
+      401,
+      23,
+      449,
+      33
+    ],
+    "parent_group": "17905:p008:rock_be6db3ef68",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17905_10",
+      "class_id": "rock_be6db3ef68",
+      "name": "Песчано-дресвянистые отложения",
+      "bbox": [
+        401,
+        23,
+        449,
+        33
+      ]
+    }
+  },
+  {
+    "id": "D032_17905_p008",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "17905",
+    "source_page": 8,
+    "source_file": "tmp/diverse/pages/17905_p008.jpeg",
+    "source_image_sha256": "10d7895bcb0c334a7d574150db925be4d8a8617c3ccaf75abd3a15a496fd8806",
+    "source_bbox": [
+      2080,
+      1537,
+      2647,
+      1575
+    ],
+    "preview_bbox": [
+      440,
+      325,
+      560,
+      333
+    ],
+    "entry_id": "F17905_14",
+    "class_id": "rock_f58bcc9acf",
+    "name": "Щебеночник",
+    "image": "real_data/regions/D032_17905_p008.png",
+    "mask": "real_data/regions/D032_17905_p008_mask.png",
+    "bbox": [
+      259,
+      14,
+      307,
+      24
+    ],
+    "parent_group": "17905:p008:rock_f58bcc9acf",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17905_14",
+      "class_id": "rock_f58bcc9acf",
+      "name": "Щебеночник",
+      "bbox": [
+        259,
+        14,
+        307,
+        24
+      ]
+    }
+  },
+  {
+    "id": "D033_17905_p012",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "17905",
+    "source_page": 12,
+    "source_file": "tmp/diverse/pages/17905_p012.jpeg",
+    "source_image_sha256": "239bfad0b1fe447d2b9523a3c20003698a618beef937d90029e70b3c28568730",
+    "source_bbox": [
+      1827,
+      2101,
+      3425,
+      2178
+    ],
+    "preview_bbox": [
+      400,
+      460,
+      750,
+      477
+    ],
+    "entry_id": "F17905_13",
+    "class_id": "rock_8506fd28ae",
+    "name": "Гравелисто-галечные отложения",
+    "image": "real_data/regions/D033_17905_p012.png",
+    "mask": "real_data/regions/D033_17905_p012_mask.png",
+    "bbox": [
+      775,
+      33,
+      823,
+      43
+    ],
+    "parent_group": "17905:p012:rock_8506fd28ae",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17905_13",
+      "class_id": "rock_8506fd28ae",
+      "name": "Гравелисто-галечные отложения",
+      "bbox": [
+        775,
+        33,
+        823,
+        43
+      ]
+    }
+  },
+  {
+    "id": "D034_17905_p014",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "17905",
+    "source_page": 14,
+    "source_file": "tmp/diverse/pages/17905_p014.jpeg",
+    "source_image_sha256": "dd17091920b4d08f489744845bcbae3ca88a074f56ffb06bcd09a81868297d06",
+    "source_bbox": [
+      4001,
+      2368,
+      4738,
+      2405
+    ],
+    "preview_bbox": [
+      760,
+      450,
+      900,
+      457
+    ],
+    "entry_id": "F17905_14",
+    "class_id": "rock_f58bcc9acf",
+    "name": "Щебеночник",
+    "image": "real_data/regions/D034_17905_p014.png",
+    "mask": "real_data/regions/D034_17905_p014_mask.png",
+    "bbox": [
+      344,
+      13,
+      392,
+      23
+    ],
+    "parent_group": "17905:p014:rock_f58bcc9acf",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "quarantined",
+    "audit_reason": "37px high crop crosses a sloping contact between textures",
+    "audit_original": {
+      "entry_id": "F17905_14",
+      "class_id": "rock_f58bcc9acf",
+      "name": "Щебеночник",
+      "bbox": [
+        344,
+        13,
+        392,
+        23
+      ]
+    }
+  },
+  {
+    "id": "D036_17905_p014",
+    "batch": "diverse_02",
+    "split": "train",
+    "legend_part": "17905",
+    "source_page": 14,
+    "source_file": "tmp/diverse/pages/17905_p014.jpeg",
+    "source_image_sha256": "dd17091920b4d08f489744845bcbae3ca88a074f56ffb06bcd09a81868297d06",
+    "source_bbox": [
+      3948,
+      2178,
+      5264,
+      2242
+    ],
+    "preview_bbox": [
+      750,
+      414,
+      1000,
+      426
+    ],
+    "entry_id": "F17905_04",
+    "class_id": "rock_487f8035a0",
+    "name": "Туфопесчаники разнозернистые",
+    "image": "real_data/regions/D036_17905_p014.png",
+    "mask": "real_data/regions/D036_17905_p014_mask.png",
+    "bbox": [
+      634,
+      27,
+      682,
+      37
+    ],
+    "parent_group": "17905:p014:rock_487f8035a0",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17905_04",
+      "class_id": "rock_487f8035a0",
+      "name": "Туфопесчаники разнозернистые",
+      "bbox": [
+        634,
+        27,
+        682,
+        37
+      ]
+    }
+  },
+  {
+    "id": "D040_18108_p010",
+    "batch": "diverse_02",
+    "split": "val",
+    "legend_part": "18108",
+    "source_page": 10,
+    "source_file": "tmp/diverse/pages/18108_p010.jpeg",
+    "source_image_sha256": "7a1001d8c67cef04d0cc540af23633f0b5c2b160786c23037da4a357d6d2c9e6",
+    "source_bbox": [
+      3567,
+      951,
+      4162,
+      1005
+    ],
+    "preview_bbox": [
+      1200,
+      320,
+      1400,
+      338
+    ],
+    "entry_id": "F18108_18",
+    "class_id": "rock_bdf29c3c99",
+    "name": "Галечно-песчаные отложения, слабосвязанные",
+    "image": "real_data/regions/D040_18108_p010.png",
+    "mask": "real_data/regions/D040_18108_p010_mask.png",
+    "bbox": [
+      273,
+      22,
+      321,
+      32
+    ],
+    "parent_group": "18108:p010:rock_bdf29c3c99",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F18108_18",
+      "class_id": "rock_bdf29c3c99",
+      "name": "Галечно-песчаные отложения, слабосвязанные",
+      "bbox": [
+        273,
+        22,
+        321,
+        32
+      ]
+    }
+  },
+  {
+    "id": "D043_17905_p015",
+    "batch": "diverse_02",
+    "split": "val",
+    "legend_part": "17905",
+    "source_page": 15,
+    "source_file": "tmp/diverse/pages/17905_p015.jpeg",
+    "source_image_sha256": "cdd60bc506723649232021466f707338bf1c74f63fa5fff9d40361feb7a71199",
+    "source_bbox": [
+      1284,
+      2534,
+      2012,
+      2602
+    ],
+    "preview_bbox": [
+      300,
+      592,
+      470,
+      608
+    ],
+    "entry_id": "F17905_10",
+    "class_id": "rock_be6db3ef68",
+    "name": "Песчано-дресвянистые отложения",
+    "image": "real_data/regions/D043_17905_p015.png",
+    "mask": "real_data/regions/D043_17905_p015_mask.png",
+    "bbox": [
+      340,
+      29,
+      388,
+      39
+    ],
+    "parent_group": "17905:p015:rock_be6db3ef68",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17905_10",
+      "class_id": "rock_be6db3ef68",
+      "name": "Песчано-дресвянистые отложения",
+      "bbox": [
+        340,
+        29,
+        388,
+        39
+      ]
+    }
+  },
+  {
+    "id": "D044_17905_p015",
+    "batch": "diverse_02",
+    "split": "val",
+    "legend_part": "17905",
+    "source_page": 15,
+    "source_file": "tmp/diverse/pages/17905_p015.jpeg",
+    "source_image_sha256": "cdd60bc506723649232021466f707338bf1c74f63fa5fff9d40361feb7a71199",
+    "source_bbox": [
+      3510,
+      2611,
+      3853,
+      2679
+    ],
+    "preview_bbox": [
+      820,
+      610,
+      900,
+      626
+    ],
+    "entry_id": "F17905_14",
+    "class_id": "rock_f58bcc9acf",
+    "name": "Щебеночник",
+    "image": "real_data/regions/D044_17905_p015.png",
+    "mask": "real_data/regions/D044_17905_p015_mask.png",
+    "bbox": [
+      147,
+      29,
+      195,
+      39
+    ],
+    "parent_group": "17905:p015:rock_f58bcc9acf",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F17905_14",
+      "class_id": "rock_f58bcc9acf",
+      "name": "Щебеночник",
+      "bbox": [
+        147,
+        29,
+        195,
+        39
+      ]
+    }
+  },
+  {
+    "id": "D045_17905_p015",
+    "batch": "diverse_02",
+    "split": "val",
+    "legend_part": "17905",
+    "source_page": 15,
+    "source_file": "tmp/diverse/pages/17905_p015.jpeg",
+    "source_image_sha256": "cdd60bc506723649232021466f707338bf1c74f63fa5fff9d40361feb7a71199",
+    "source_bbox": [
+      3082,
+      1575,
+      4281,
+      1605
+    ],
+    "preview_bbox": [
+      720,
+      368,
+      1000,
+      375
+    ],
+    "entry_id": "F17905_02",
+    "class_id": "rock_c38e739c87",
+    "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+    "image": "real_data/regions/D045_17905_p015.png",
+    "mask": "real_data/regions/D045_17905_p015_mask.png",
+    "bbox": [
+      575,
+      10,
+      623,
+      20
+    ],
+    "parent_group": "17905:p015:rock_c38e739c87",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "quarantined",
+    "audit_reason": "30px high crop crossed by contact; insufficient clean height",
+    "audit_original": {
+      "entry_id": "F17905_02",
+      "class_id": "rock_c38e739c87",
+      "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+      "bbox": [
+        575,
+        10,
+        623,
+        20
+      ]
+    }
+  },
+  {
+    "id": "D047_18118_p018",
+    "batch": "diverse_02",
+    "split": "test",
+    "legend_part": "18118",
+    "source_page": 18,
+    "source_file": "tmp/diverse/pages/18118_p018.jpeg",
+    "source_image_sha256": "11ebf5cc2fd2cea15fe47d2496eb51ecab1d7da4bf11ad0924b2cd885e624b7f",
+    "source_bbox": [
+      775,
+      252,
+      1627,
+      380
+    ],
+    "preview_bbox": [
+      200,
+      65,
+      420,
+      98
+    ],
+    "entry_id": "F18118_09",
+    "class_id": "rock_89565cbeec",
+    "name": "Пески глинистые, слабосвязанные",
+    "image": "real_data/regions/D047_18118_p018.png",
+    "mask": "real_data/regions/D047_18118_p018_mask.png",
+    "bbox": [
+      402,
+      59,
+      450,
+      69
+    ],
+    "parent_group": "18118:p018:rock_89565cbeec",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F18118_09",
+      "class_id": "rock_89565cbeec",
+      "name": "Пески глинистые, слабосвязанные",
+      "bbox": [
+        402,
+        59,
+        450,
+        69
+      ]
+    }
+  },
+  {
+    "id": "D048_18118_p018",
+    "batch": "diverse_02",
+    "split": "test",
+    "legend_part": "18118",
+    "source_page": 18,
+    "source_file": "tmp/diverse/pages/18118_p018.jpeg",
+    "source_image_sha256": "11ebf5cc2fd2cea15fe47d2496eb51ecab1d7da4bf11ad0924b2cd885e624b7f",
+    "source_bbox": [
+      2401,
+      1031,
+      3137,
+      1097
+    ],
+    "preview_bbox": [
+      620,
+      266,
+      810,
+      283
+    ],
+    "entry_id": "F18118_13",
+    "class_id": "rock_c0a7d2b5b6",
+    "name": "Щебнисто-дресвянистые отложения",
+    "image": "real_data/regions/D048_18118_p018.png",
+    "mask": "real_data/regions/D048_18118_p018_mask.png",
+    "bbox": [
+      344,
+      34,
+      392,
+      44
+    ],
+    "parent_group": "18118:p018:rock_c0a7d2b5b6",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F18118_13",
+      "class_id": "rock_c0a7d2b5b6",
+      "name": "Щебнисто-дресвянистые отложения",
+      "bbox": [
+        344,
+        28,
+        392,
+        38
+      ]
+    }
+  },
+  {
+    "id": "D049_18118_p018",
+    "batch": "diverse_02",
+    "split": "test",
+    "legend_part": "18118",
+    "source_page": 18,
+    "source_file": "tmp/diverse/pages/18118_p018.jpeg",
+    "source_image_sha256": "11ebf5cc2fd2cea15fe47d2496eb51ecab1d7da4bf11ad0924b2cd885e624b7f",
+    "source_bbox": [
+      4028,
+      946,
+      4764,
+      1004
+    ],
+    "preview_bbox": [
+      1040,
+      244,
+      1230,
+      259
+    ],
+    "entry_id": "F18118_10",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "real_data/regions/D049_18118_p018.png",
+    "mask": "real_data/regions/D049_18118_p018_mask.png",
+    "bbox": [
+      344,
+      24,
+      392,
+      34
+    ],
+    "parent_group": "18118:p018:rock_c111f43faa",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F18118_10",
+      "class_id": "rock_c111f43faa",
+      "name": "Пески алевритистые, слабосвязанные",
+      "bbox": [
+        344,
+        24,
+        392,
+        34
+      ]
+    }
+  },
+  {
+    "id": "D050_18118_p023",
+    "batch": "diverse_02",
+    "split": "test",
+    "legend_part": "18118",
+    "source_page": 23,
+    "source_file": "tmp/diverse/pages/18118_p023.jpeg",
+    "source_image_sha256": "6503098ced68a4837740c8d186e343163f1a854338e686af76435e0b697969ed",
+    "source_bbox": [
+      954,
+      604,
+      1621,
+      693
+    ],
+    "preview_bbox": [
+      300,
+      190,
+      510,
+      218
+    ],
+    "entry_id": "F18118_11",
+    "class_id": "rock_15886115c1",
+    "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+    "image": "real_data/regions/D050_18118_p023.png",
+    "mask": "real_data/regions/D050_18118_p023_mask.png",
+    "bbox": [
+      309,
+      39,
+      357,
+      49
+    ],
+    "parent_group": "18118:p023:rock_15886115c1",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "",
+    "audit_original": {
+      "entry_id": "F18118_11",
+      "class_id": "rock_15886115c1",
+      "name": "Пески дресвянистые, хлидолиты, слабосвязанные",
+      "bbox": [
+        309,
+        39,
+        357,
+        49
+      ]
+    }
+  },
+  {
+    "id": "D051_18118_p023",
+    "batch": "diverse_02",
+    "split": "test",
+    "legend_part": "18118",
+    "source_page": 23,
+    "source_file": "tmp/diverse/pages/18118_p023.jpeg",
+    "source_image_sha256": "6503098ced68a4837740c8d186e343163f1a854338e686af76435e0b697969ed",
+    "source_bbox": [
+      3147,
+      1354,
+      3497,
+      1392
+    ],
+    "preview_bbox": [
+      990,
+      426,
+      1100,
+      438
+    ],
+    "entry_id": "F18118_13",
+    "class_id": "rock_c0a7d2b5b6",
+    "name": "Щебнисто-дресвянистые отложения",
+    "image": "real_data/regions/D051_18118_p023.png",
+    "mask": "real_data/regions/D051_18118_p023_mask.png",
+    "bbox": [
+      151,
+      14,
+      199,
+      24
+    ],
+    "parent_group": "18118:p023:rock_c0a7d2b5b6",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "quarantined",
+    "audit_reason": "38px high crop crossed by sloping line and colored overlay",
+    "audit_original": {
+      "entry_id": "F18118_13",
+      "class_id": "rock_c0a7d2b5b6",
+      "name": "Щебнисто-дресвянистые отложения",
+      "bbox": [
+        151,
+        14,
+        199,
+        24
+      ]
+    }
+  },
+  {
+    "id": "D053_18118_p023",
+    "batch": "diverse_02",
+    "split": "test",
+    "legend_part": "18118",
+    "source_page": 23,
+    "source_file": "tmp/diverse/pages/18118_p023.jpeg",
+    "source_image_sha256": "6503098ced68a4837740c8d186e343163f1a854338e686af76435e0b697969ed",
+    "source_bbox": [
+      2289,
+      1227,
+      2734,
+      1303
+    ],
+    "preview_bbox": [
+      720,
+      386,
+      860,
+      410
+    ],
+    "entry_id": "F18118_06",
+    "class_id": "silt",
+    "name": "Алевриты",
+    "image": "real_data/regions/D053_18118_p023.png",
+    "mask": "real_data/regions/D053_18118_p023_mask.png",
+    "bbox": [
+      198,
+      58,
+      246,
+      68
+    ],
+    "parent_group": "18118:p023:silt",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "visually reviewed contact/text/arrow rectangles excluded",
+    "audit_original": {
+      "entry_id": "F18118_06",
+      "class_id": "silt",
+      "name": "Алевриты",
+      "bbox": [
+        198,
+        33,
+        246,
+        43
+      ]
+    }
+  },
+  {
+    "id": "D054_18118_p028",
+    "batch": "diverse_02",
+    "split": "test",
+    "legend_part": "18118",
+    "source_page": 28,
+    "source_file": "tmp/diverse/pages/18118_p028.jpeg",
+    "source_image_sha256": "5358dd0e12824b07bd7c2335af565c82708886d3f0a33ce713c04a4d8d57a25f",
+    "source_bbox": [
+      4072,
+      2159,
+      4654,
+      2191
+    ],
+    "preview_bbox": [
+      1260,
+      668,
+      1440,
+      678
+    ],
+    "entry_id": "F18118_16",
+    "class_id": "rock_bdf29c3c99",
+    "name": "Галечно-песчаные отложения, слабосвязанные",
+    "image": "real_data/regions/D054_18118_p028.png",
+    "mask": "real_data/regions/D054_18118_p028_mask.png",
+    "bbox": [
+      267,
+      11,
+      315,
+      21
+    ],
+    "parent_group": "18118:p028:rock_bdf29c3c99",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "quarantined",
+    "audit_reason": "32px high crop crosses contact; mixed symbols on either side",
+    "audit_original": {
+      "entry_id": "F18118_16",
+      "class_id": "rock_bdf29c3c99",
+      "name": "Галечно-песчаные отложения, слабосвязанные",
+      "bbox": [
+        267,
+        11,
+        315,
+        21
+      ]
+    }
+  },
+  {
+    "id": "D055_18118_p028",
+    "batch": "diverse_02",
+    "split": "test",
+    "legend_part": "18118",
+    "source_page": 28,
+    "source_file": "tmp/diverse/pages/18118_p028.jpeg",
+    "source_image_sha256": "5358dd0e12824b07bd7c2335af565c82708886d3f0a33ce713c04a4d8d57a25f",
+    "source_bbox": [
+      2585,
+      2113,
+      3232,
+      2136
+    ],
+    "preview_bbox": [
+      800,
+      654,
+      1000,
+      661
+    ],
+    "entry_id": "F18118_06",
+    "class_id": "silt",
+    "name": "Алевриты",
+    "image": "real_data/regions/D055_18118_p028.png",
+    "mask": "real_data/regions/D055_18118_p028_mask.png",
+    "bbox": [
+      299,
+      6,
+      347,
+      16
+    ],
+    "parent_group": "18118:p028:silt",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "quarantined",
+    "audit_reason": "23px high crop includes contact and foreign texture at upper edge",
+    "audit_original": {
+      "entry_id": "F18118_06",
+      "class_id": "silt",
+      "name": "Алевриты",
+      "bbox": [
+        299,
+        6,
+        347,
+        16
+      ]
+    }
+  },
+  {
+    "id": "D057_18118_p032",
+    "batch": "diverse_02",
+    "split": "test",
+    "legend_part": "18118",
+    "source_page": 32,
+    "source_file": "tmp/diverse/pages/18118_p032.jpeg",
+    "source_image_sha256": "a172373a23169559d952c28334822ca8fa6055c926b6961cd6e49f55de4b7eb7",
+    "source_bbox": [
+      2237,
+      526,
+      2796,
+      565
+    ],
+    "preview_bbox": [
+      800,
+      188,
+      1000,
+      202
+    ],
+    "entry_id": "F18118_13",
+    "class_id": "rock_c0a7d2b5b6",
+    "name": "Щебнисто-дресвянистые отложения",
+    "image": "real_data/regions/D057_18118_p032.png",
+    "mask": "real_data/regions/D057_18118_p032_mask.png",
+    "bbox": [
+      255,
+      14,
+      303,
+      24
+    ],
+    "parent_group": "18118:p032:rock_c0a7d2b5b6",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "audit_reason": "saturated overlay ink excluded in visually reviewed crop; pale fill retained",
+    "audit_original": {
+      "entry_id": "F18118_13",
+      "class_id": "rock_c0a7d2b5b6",
+      "name": "Щебнисто-дресвянистые отложения",
+      "bbox": [
+        255,
+        14,
+        303,
+        24
+      ]
+    }
+  },
+  {
+    "id": "D058_18118_p032",
+    "batch": "diverse_02",
+    "split": "test",
+    "legend_part": "18118",
+    "source_page": 32,
+    "source_file": "tmp/diverse/pages/18118_p032.jpeg",
+    "source_image_sha256": "a172373a23169559d952c28334822ca8fa6055c926b6961cd6e49f55de4b7eb7",
+    "source_bbox": [
+      2293,
+      347,
+      2908,
+      377
+    ],
+    "preview_bbox": [
+      820,
+      124,
+      1040,
+      135
+    ],
+    "entry_id": "F18118_10",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "real_data/regions/D058_18118_p032.png",
+    "mask": "real_data/regions/D058_18118_p032_mask.png",
+    "bbox": [
+      283,
+      10,
+      331,
+      20
+    ],
+    "parent_group": "18118:p032:rock_c111f43faa",
+    "annotation_status": "visual_audit_provisional_not_expert_approved",
+    "mask_scope": "interior support with artifact exclusions; NOT full layer segmentation",
+    "use_for_training": false,
+    "audit_status": "quarantined",
+    "audit_reason": "30px high crop between sloping contacts and arrows; insufficient clean height",
+    "audit_original": {
+      "entry_id": "F18118_10",
+      "class_id": "rock_c111f43faa",
+      "name": "Пески алевритистые, слабосвязанные",
+      "bbox": [
+        283,
+        10,
+        331,
+        20
+      ]
+    }
+  },
+  {
+    "id": "SILT_T11_00",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 11,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p011.jpeg",
+    "source_image_sha256": "39565806394399b4a28405386781a963028aa71f8cfd7e9328181ef451af339d",
+    "source_bbox": [
+      1511,
+      827,
+      1703,
+      856
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T11_00.png",
+    "mask": "new_data/regions/SILT_T11_00_mask.png",
+    "bbox": [
+      72,
+      9,
+      120,
+      19
+    ],
+    "parent_group": "p011_silty_band",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T11",
+    "complete_dashes": [
+      [
+        62,
+        6,
+        97,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T11_01",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 11,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p011.jpeg",
+    "source_image_sha256": "39565806394399b4a28405386781a963028aa71f8cfd7e9328181ef451af339d",
+    "source_bbox": [
+      1543,
+      827,
+      1735,
+      856
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T11_01.png",
+    "mask": "new_data/regions/SILT_T11_01_mask.png",
+    "bbox": [
+      72,
+      9,
+      120,
+      19
+    ],
+    "parent_group": "p011_silty_band",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T11",
+    "complete_dashes": [
+      [
+        30,
+        6,
+        65,
+        7
+      ],
+      [
+        147,
+        22,
+        182,
+        23
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T11_02",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 11,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p011.jpeg",
+    "source_image_sha256": "39565806394399b4a28405386781a963028aa71f8cfd7e9328181ef451af339d",
+    "source_bbox": [
+      1575,
+      827,
+      1767,
+      856
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T11_02.png",
+    "mask": "new_data/regions/SILT_T11_02_mask.png",
+    "bbox": [
+      72,
+      9,
+      120,
+      19
+    ],
+    "parent_group": "p011_silty_band",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T11",
+    "complete_dashes": [
+      [
+        115,
+        22,
+        150,
+        23
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T11_03",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 11,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p011.jpeg",
+    "source_image_sha256": "39565806394399b4a28405386781a963028aa71f8cfd7e9328181ef451af339d",
+    "source_bbox": [
+      1607,
+      827,
+      1799,
+      856
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T11_03.png",
+    "mask": "new_data/regions/SILT_T11_03_mask.png",
+    "bbox": [
+      72,
+      9,
+      120,
+      19
+    ],
+    "parent_group": "p011_silty_band",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T11",
+    "complete_dashes": [
+      [
+        145,
+        5,
+        181,
+        6
+      ],
+      [
+        83,
+        22,
+        118,
+        23
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T11_04",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 11,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p011.jpeg",
+    "source_image_sha256": "39565806394399b4a28405386781a963028aa71f8cfd7e9328181ef451af339d",
+    "source_bbox": [
+      1639,
+      827,
+      1831,
+      856
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T11_04.png",
+    "mask": "new_data/regions/SILT_T11_04_mask.png",
+    "bbox": [
+      72,
+      9,
+      120,
+      19
+    ],
+    "parent_group": "p011_silty_band",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T11",
+    "complete_dashes": [
+      [
+        113,
+        5,
+        149,
+        6
+      ],
+      [
+        51,
+        22,
+        86,
+        23
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T11_05",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 11,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p011.jpeg",
+    "source_image_sha256": "39565806394399b4a28405386781a963028aa71f8cfd7e9328181ef451af339d",
+    "source_bbox": [
+      1658,
+      827,
+      1850,
+      856
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T11_05.png",
+    "mask": "new_data/regions/SILT_T11_05_mask.png",
+    "bbox": [
+      72,
+      9,
+      120,
+      19
+    ],
+    "parent_group": "p011_silty_band",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T11",
+    "complete_dashes": [
+      [
+        94,
+        5,
+        130,
+        6
+      ],
+      [
+        32,
+        22,
+        67,
+        23
+      ],
+      [
+        156,
+        22,
+        191,
+        23
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T39_00",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 39,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p039.jpeg",
+    "source_image_sha256": "20d972de0e4ecdc30b74b55e9c0eb03103f4911b324aedec9ba0937b1ac90c49",
+    "source_bbox": [
+      335,
+      1575,
+      527,
+      1660
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T39_00.png",
+    "mask": "new_data/regions/SILT_T39_00_mask.png",
+    "bbox": [
+      72,
+      37,
+      120,
+      47
+    ],
+    "parent_group": "p039_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T39",
+    "complete_dashes": [
+      [
+        74,
+        46,
+        109,
+        47
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T39_01",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 39,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p039.jpeg",
+    "source_image_sha256": "20d972de0e4ecdc30b74b55e9c0eb03103f4911b324aedec9ba0937b1ac90c49",
+    "source_bbox": [
+      367,
+      1575,
+      559,
+      1660
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T39_01.png",
+    "mask": "new_data/regions/SILT_T39_01_mask.png",
+    "bbox": [
+      72,
+      37,
+      120,
+      47
+    ],
+    "parent_group": "p039_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T39",
+    "complete_dashes": [
+      [
+        42,
+        46,
+        77,
+        47
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T39_02",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 39,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p039.jpeg",
+    "source_image_sha256": "20d972de0e4ecdc30b74b55e9c0eb03103f4911b324aedec9ba0937b1ac90c49",
+    "source_bbox": [
+      399,
+      1575,
+      591,
+      1660
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T39_02.png",
+    "mask": "new_data/regions/SILT_T39_02_mask.png",
+    "bbox": [
+      72,
+      37,
+      120,
+      47
+    ],
+    "parent_group": "p039_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T39",
+    "complete_dashes": [
+      [
+        10,
+        46,
+        45,
+        47
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T39_03",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 39,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p039.jpeg",
+    "source_image_sha256": "20d972de0e4ecdc30b74b55e9c0eb03103f4911b324aedec9ba0937b1ac90c49",
+    "source_bbox": [
+      495,
+      1575,
+      687,
+      1660
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T39_03.png",
+    "mask": "new_data/regions/SILT_T39_03_mask.png",
+    "bbox": [
+      72,
+      37,
+      120,
+      47
+    ],
+    "parent_group": "p039_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T39",
+    "complete_dashes": [
+      [
+        143,
+        51,
+        178,
+        53
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T39_04",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 39,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p039.jpeg",
+    "source_image_sha256": "20d972de0e4ecdc30b74b55e9c0eb03103f4911b324aedec9ba0937b1ac90c49",
+    "source_bbox": [
+      527,
+      1575,
+      719,
+      1660
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T39_04.png",
+    "mask": "new_data/regions/SILT_T39_04_mask.png",
+    "bbox": [
+      72,
+      37,
+      120,
+      47
+    ],
+    "parent_group": "p039_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T39",
+    "complete_dashes": [
+      [
+        111,
+        51,
+        146,
+        53
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T39_05",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 39,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p039.jpeg",
+    "source_image_sha256": "20d972de0e4ecdc30b74b55e9c0eb03103f4911b324aedec9ba0937b1ac90c49",
+    "source_bbox": [
+      559,
+      1575,
+      751,
+      1660
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T39_05.png",
+    "mask": "new_data/regions/SILT_T39_05_mask.png",
+    "bbox": [
+      72,
+      37,
+      120,
+      47
+    ],
+    "parent_group": "p039_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T39",
+    "complete_dashes": [
+      [
+        79,
+        51,
+        114,
+        53
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T39_06",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 39,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p039.jpeg",
+    "source_image_sha256": "20d972de0e4ecdc30b74b55e9c0eb03103f4911b324aedec9ba0937b1ac90c49",
+    "source_bbox": [
+      588,
+      1575,
+      780,
+      1660
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T39_06.png",
+    "mask": "new_data/regions/SILT_T39_06_mask.png",
+    "bbox": [
+      72,
+      37,
+      120,
+      47
+    ],
+    "parent_group": "p039_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T39",
+    "complete_dashes": [
+      [
+        50,
+        51,
+        85,
+        53
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40A_00",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      1537,
+      1802,
+      1729,
+      1850
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40A_00.png",
+    "mask": "new_data/regions/SILT_T40A_00_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40A",
+    "complete_dashes": [
+      [
+        9,
+        24,
+        44,
+        25
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40A_01",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      1697,
+      1802,
+      1889,
+      1850
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40A_01.png",
+    "mask": "new_data/regions/SILT_T40A_01_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40A",
+    "complete_dashes": [
+      [
+        143,
+        24,
+        178,
+        26
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40A_02",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      1729,
+      1802,
+      1921,
+      1850
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40A_02.png",
+    "mask": "new_data/regions/SILT_T40A_02_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40A",
+    "complete_dashes": [
+      [
+        111,
+        24,
+        146,
+        26
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40A_03",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      1761,
+      1802,
+      1953,
+      1850
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40A_03.png",
+    "mask": "new_data/regions/SILT_T40A_03_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40A",
+    "complete_dashes": [
+      [
+        79,
+        24,
+        114,
+        26
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40A_04",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      1793,
+      1802,
+      1985,
+      1850
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40A_04.png",
+    "mask": "new_data/regions/SILT_T40A_04_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40A",
+    "complete_dashes": [
+      [
+        47,
+        24,
+        82,
+        26
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40A_05",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      1825,
+      1802,
+      2017,
+      1850
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40A_05.png",
+    "mask": "new_data/regions/SILT_T40A_05_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40A",
+    "complete_dashes": [
+      [
+        15,
+        24,
+        50,
+        26
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40A_06",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      1985,
+      1802,
+      2177,
+      1850
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40A_06.png",
+    "mask": "new_data/regions/SILT_T40A_06_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40A",
+    "complete_dashes": [
+      [
+        152,
+        44,
+        188,
+        45
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40B_00",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2424,
+      1919,
+      2616,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_00.png",
+    "mask": "new_data/regions/SILT_T40B_00_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        68,
+        24,
+        103,
+        25
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40B_01",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2456,
+      1919,
+      2648,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_01.png",
+    "mask": "new_data/regions/SILT_T40B_01_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        36,
+        24,
+        71,
+        25
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40B_02",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2488,
+      1919,
+      2680,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_02.png",
+    "mask": "new_data/regions/SILT_T40B_02_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        4,
+        24,
+        39,
+        25
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40B_03",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2584,
+      1919,
+      2776,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_03.png",
+    "mask": "new_data/regions/SILT_T40B_03_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        143,
+        24,
+        178,
+        25
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40B_04",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2616,
+      1919,
+      2808,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_04.png",
+    "mask": "new_data/regions/SILT_T40B_04_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        111,
+        24,
+        146,
+        25
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40B_05",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2648,
+      1919,
+      2840,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_05.png",
+    "mask": "new_data/regions/SILT_T40B_05_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        79,
+        24,
+        114,
+        25
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40B_06",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2680,
+      1919,
+      2872,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_06.png",
+    "mask": "new_data/regions/SILT_T40B_06_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        47,
+        24,
+        82,
+        25
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40B_07",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2712,
+      1919,
+      2904,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_07.png",
+    "mask": "new_data/regions/SILT_T40B_07_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        15,
+        24,
+        50,
+        25
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40B_08",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2808,
+      1919,
+      3000,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_08.png",
+    "mask": "new_data/regions/SILT_T40B_08_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        127,
+        19,
+        162,
+        21
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40B_09",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2840,
+      1919,
+      3032,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_09.png",
+    "mask": "new_data/regions/SILT_T40B_09_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        95,
+        19,
+        130,
+        21
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T40B_10",
+    "split": "train",
+    "legend_part": "2",
+    "source_page": 40,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p040.jpeg",
+    "source_image_sha256": "7fae7d0c82908e90646bac8eeee7afe559ab19d07bdfac75a2d60295c6d22bad",
+    "source_bbox": [
+      2872,
+      1919,
+      3064,
+      1967
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T40B_10.png",
+    "mask": "new_data/regions/SILT_T40B_10_mask.png",
+    "bbox": [
+      72,
+      19,
+      120,
+      29
+    ],
+    "parent_group": "p040_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T40B",
+    "complete_dashes": [
+      [
+        63,
+        19,
+        98,
+        21
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T4A_00",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 4,
+    "source_file": "nedra_silty_finetune_v3/sources/18108_p004.jpeg",
+    "source_image_sha256": "c36e206ab84dbb10c97ad8bc0918cb1b53cd76fd062adacac6197a516afebf50",
+    "source_bbox": [
+      870,
+      757,
+      1062,
+      821
+    ],
+    "entry_id": "F18108_12",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T4A_00.png",
+    "mask": "new_data/regions/SILT_T4A_00_mask.png",
+    "bbox": [
+      72,
+      27,
+      120,
+      37
+    ],
+    "parent_group": "f18108_p004_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T4A",
+    "complete_dashes": [
+      [
+        70,
+        3,
+        93,
+        4
+      ],
+      [
+        149,
+        32,
+        172,
+        33
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T4A_01",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 4,
+    "source_file": "nedra_silty_finetune_v3/sources/18108_p004.jpeg",
+    "source_image_sha256": "c36e206ab84dbb10c97ad8bc0918cb1b53cd76fd062adacac6197a516afebf50",
+    "source_bbox": [
+      902,
+      757,
+      1094,
+      821
+    ],
+    "entry_id": "F18108_12",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T4A_01.png",
+    "mask": "new_data/regions/SILT_T4A_01_mask.png",
+    "bbox": [
+      72,
+      36,
+      120,
+      46
+    ],
+    "parent_group": "f18108_p004_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T4A",
+    "complete_dashes": [
+      [
+        38,
+        3,
+        61,
+        4
+      ],
+      [
+        117,
+        32,
+        140,
+        33
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T4A_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 4,
+    "source_file": "nedra_silty_finetune_v3/sources/18108_p004.jpeg",
+    "source_image_sha256": "c36e206ab84dbb10c97ad8bc0918cb1b53cd76fd062adacac6197a516afebf50",
+    "source_bbox": [
+      934,
+      757,
+      1126,
+      821
+    ],
+    "entry_id": "F18108_12",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T4A_02.png",
+    "mask": "new_data/regions/SILT_T4A_02_mask.png",
+    "bbox": [
+      74,
+      27,
+      122,
+      37
+    ],
+    "parent_group": "f18108_p004_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T4A",
+    "complete_dashes": [
+      [
+        6,
+        3,
+        29,
+        4
+      ],
+      [
+        85,
+        32,
+        108,
+        33
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T4A_03",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 4,
+    "source_file": "nedra_silty_finetune_v3/sources/18108_p004.jpeg",
+    "source_image_sha256": "c36e206ab84dbb10c97ad8bc0918cb1b53cd76fd062adacac6197a516afebf50",
+    "source_bbox": [
+      966,
+      757,
+      1158,
+      821
+    ],
+    "entry_id": "F18108_12",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T4A_03.png",
+    "mask": "new_data/regions/SILT_T4A_03_mask.png",
+    "bbox": [
+      72,
+      27,
+      120,
+      37
+    ],
+    "parent_group": "f18108_p004_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T4A",
+    "complete_dashes": [
+      [
+        53,
+        32,
+        76,
+        33
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T4A_04",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 4,
+    "source_file": "nedra_silty_finetune_v3/sources/18108_p004.jpeg",
+    "source_image_sha256": "c36e206ab84dbb10c97ad8bc0918cb1b53cd76fd062adacac6197a516afebf50",
+    "source_bbox": [
+      998,
+      757,
+      1190,
+      821
+    ],
+    "entry_id": "F18108_12",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T4A_04.png",
+    "mask": "new_data/regions/SILT_T4A_04_mask.png",
+    "bbox": [
+      72,
+      27,
+      120,
+      37
+    ],
+    "parent_group": "f18108_p004_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T4A",
+    "complete_dashes": [
+      [
+        21,
+        32,
+        44,
+        33
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T4B_00",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 4,
+    "source_file": "nedra_silty_finetune_v3/sources/18108_p004.jpeg",
+    "source_image_sha256": "c36e206ab84dbb10c97ad8bc0918cb1b53cd76fd062adacac6197a516afebf50",
+    "source_bbox": [
+      208,
+      760,
+      400,
+      824
+    ],
+    "entry_id": "F18108_12",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T4B_00.png",
+    "mask": "new_data/regions/SILT_T4B_00_mask.png",
+    "bbox": [
+      72,
+      34,
+      120,
+      44
+    ],
+    "parent_group": "f18108_p004_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T4B",
+    "complete_dashes": [
+      [
+        87,
+        2,
+        110,
+        3
+      ],
+      [
+        150,
+        32,
+        172,
+        34
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T4B_01",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 4,
+    "source_file": "nedra_silty_finetune_v3/sources/18108_p004.jpeg",
+    "source_image_sha256": "c36e206ab84dbb10c97ad8bc0918cb1b53cd76fd062adacac6197a516afebf50",
+    "source_bbox": [
+      240,
+      760,
+      432,
+      824
+    ],
+    "entry_id": "F18108_12",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T4B_01.png",
+    "mask": "new_data/regions/SILT_T4B_01_mask.png",
+    "bbox": [
+      75,
+      27,
+      123,
+      37
+    ],
+    "parent_group": "f18108_p004_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T4B",
+    "complete_dashes": [
+      [
+        55,
+        2,
+        78,
+        3
+      ],
+      [
+        118,
+        32,
+        140,
+        34
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T4B_02",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 4,
+    "source_file": "nedra_silty_finetune_v3/sources/18108_p004.jpeg",
+    "source_image_sha256": "c36e206ab84dbb10c97ad8bc0918cb1b53cd76fd062adacac6197a516afebf50",
+    "source_bbox": [
+      272,
+      760,
+      464,
+      824
+    ],
+    "entry_id": "F18108_12",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T4B_02.png",
+    "mask": "new_data/regions/SILT_T4B_02_mask.png",
+    "bbox": [
+      72,
+      27,
+      120,
+      37
+    ],
+    "parent_group": "f18108_p004_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T4B",
+    "complete_dashes": [
+      [
+        23,
+        2,
+        46,
+        3
+      ],
+      [
+        164,
+        2,
+        188,
+        3
+      ],
+      [
+        86,
+        32,
+        108,
+        34
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T4B_03",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 4,
+    "source_file": "nedra_silty_finetune_v3/sources/18108_p004.jpeg",
+    "source_image_sha256": "c36e206ab84dbb10c97ad8bc0918cb1b53cd76fd062adacac6197a516afebf50",
+    "source_bbox": [
+      304,
+      760,
+      496,
+      824
+    ],
+    "entry_id": "F18108_12",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T4B_03.png",
+    "mask": "new_data/regions/SILT_T4B_03_mask.png",
+    "bbox": [
+      72,
+      27,
+      120,
+      37
+    ],
+    "parent_group": "f18108_p004_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T4B",
+    "complete_dashes": [
+      [
+        132,
+        2,
+        156,
+        3
+      ],
+      [
+        54,
+        32,
+        76,
+        34
+      ]
+    ]
+  },
+  {
+    "id": "SILT_T4B_04",
+    "split": "train",
+    "legend_part": "18108",
+    "source_page": 4,
+    "source_file": "nedra_silty_finetune_v3/sources/18108_p004.jpeg",
+    "source_image_sha256": "c36e206ab84dbb10c97ad8bc0918cb1b53cd76fd062adacac6197a516afebf50",
+    "source_bbox": [
+      336,
+      760,
+      528,
+      824
+    ],
+    "entry_id": "F18108_12",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_T4B_04.png",
+    "mask": "new_data/regions/SILT_T4B_04_mask.png",
+    "bbox": [
+      72,
+      27,
+      120,
+      37
+    ],
+    "parent_group": "f18108_p004_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": true,
+    "audit_status": "active_provisional",
+    "review_parent": "T4B",
+    "complete_dashes": [
+      [
+        100,
+        2,
+        124,
+        3
+      ],
+      [
+        22,
+        32,
+        44,
+        34
+      ],
+      [
+        168,
+        34,
+        187,
+        35
+      ]
+    ]
+  },
+  {
+    "id": "SILT_V30",
+    "split": "val",
+    "legend_part": "2",
+    "source_page": 30,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p030.jpeg",
+    "source_image_sha256": "3643d898a58cc6a38270f20ea10650f4e03e335330bf29e2ca44cdf219582927",
+    "source_bbox": [
+      504,
+      1755,
+      1144,
+      1823
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_V30.png",
+    "mask": "new_data/regions/SILT_V30_mask.png",
+    "bbox": [
+      200,
+      30,
+      248,
+      40
+    ],
+    "parent_group": "p030_silty_field",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "review_parent": "V30",
+    "complete_dashes": []
+  },
+  {
+    "id": "SILT_V35",
+    "split": "val",
+    "legend_part": "2",
+    "source_page": 35,
+    "source_file": "nedra_silty_finetune_v3/sources/P2_p035.jpeg",
+    "source_image_sha256": "5af88849090ab9fa8691d1b8ed4cdf4467296176f81b4881a98d9ac208a75460",
+    "source_bbox": [
+      1478,
+      1671,
+      2118,
+      1719
+    ],
+    "entry_id": "P2_13",
+    "class_id": "rock_c111f43faa",
+    "name": "Пески алевритистые, слабосвязанные",
+    "image": "new_data/regions/SILT_V35.png",
+    "mask": "new_data/regions/SILT_V35_mask.png",
+    "bbox": [
+      300,
+      26,
+      348,
+      36
+    ],
+    "parent_group": "p035_silty_band",
+    "annotation_status": "assistant_native_visual_review_provisional",
+    "mask_scope": "single diagnostic native crop; support mask, not full layer segmentation",
+    "batch": "clean_silty_v3",
+    "use_for_training": false,
+    "audit_status": "active_provisional",
+    "review_parent": "V35",
+    "complete_dashes": []
+  }
+]

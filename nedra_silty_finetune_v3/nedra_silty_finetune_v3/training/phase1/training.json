@@ -1,0 +1,3872 @@
+{
+  "protocol": {
+    "seed": 6113,
+    "weights_sha256": "2719fa16d8cfca527a2a31a101d9d17a3db0e7c1b0b97c67de00783775b3adbc",
+    "label_lock_sha256": "94dd0a4eafadc9e0c254a8f847baba2ab24966f1caaa9cd4b48c81dc7b25fd19",
+    "manifest_sha256": "c1546aa2b41e4810cf5af07db37e3f259c6985e4e7689c83b7596e1a765889fd",
+    "target_class": "rock_c111f43faa",
+    "steps": 80,
+    "batch": 256,
+    "validation_interval": 5,
+    "arms": [
+      {
+        "name": "target_row",
+        "lr": 0.006,
+        "trainable": "one 1280-dimensional row and bias"
+      },
+      {
+        "name": "full_head",
+        "lr": 0.001,
+        "trainable": "82-way linear head only"
+      }
+    ],
+    "encoder_frozen": true,
+    "origin_sampling": {
+      "new_real": 0.25,
+      "old_real": 0.3,
+      "prototype": 0.25,
+      "old8": 0.2
+    },
+    "loss": "Per-source/geometry masked CE + .75 * temperature-2 KL on replay inputs; new real target inputs have no teacher penalty",
+    "weight_decay": 0,
+    "selection": "Require all original nine validation regions correct. Maximize joint VAL macro class accuracy, then new-class VAL correct count, then joint mean log true-class score. Includes expanded-bank epoch 0; ties earlier. No test/legacy predictions.",
+    "validation_ids": [
+      "R014_18108_p007",
+      "R020_17905_p003",
+      "R021_17905_p003",
+      "R023_17905_p003",
+      "R049_17435_p003",
+      "R050_17435_p012",
+      "D040_18108_p010",
+      "D043_17905_p015",
+      "D044_17905_p015",
+      "SILT_V30",
+      "SILT_V35"
+    ],
+    "train_parent_group_count": 41,
+    "new_train_parent_groups": 3,
+    "new_train_native_regions": 31,
+    "new_train_augmentation": "Two additional label-preserving views per clean new native window: 0.75/0.9 scale on white canvas, contrast .95/1.05. No flips, no orientation change.",
+    "scoring": {
+      "head_weight": 0.5,
+      "reference_temperature": 0.04
+    },
+    "control_warning": "Old test images have already been inspected in earlier turns. Later comparisons are repeated development checks. Original early encoder training provenance is incomplete."
+  },
+  "original_validation": {
+    "old_correct": 9,
+    "old_total": 9,
+    "new_correct": 1,
+    "new_total": 2,
+    "macro_accuracy": 0.9375,
+    "mean_log_true_class_score": -0.7538524005614726,
+    "records": [
+      {
+        "region": "R014_18108_p007",
+        "group": "old_validation",
+        "target": "rock_bdf29c3c99",
+        "predicted": "rock_bdf29c3c99",
+        "correct": true,
+        "target_score": 0.45946943759918213
+      },
+      {
+        "region": "R020_17905_p003",
+        "group": "old_validation",
+        "target": "rock_c38e739c87",
+        "predicted": "rock_c38e739c87",
+        "correct": true,
+        "target_score": 0.3772307336330414
+      },
+      {
+        "region": "R021_17905_p003",
+        "group": "old_validation",
+        "target": "rock_868d7e974c",
+        "predicted": "rock_868d7e974c",
+        "correct": true,
+        "target_score": 0.6070066690444946
+      },
+      {
+        "region": "R023_17905_p003",
+        "group": "old_validation",
+        "target": "rock_f1453e6b20",
+        "predicted": "rock_f1453e6b20",
+        "correct": true,
+        "target_score": 0.39264604449272156
+      },
+      {
+        "region": "R049_17435_p003",
+        "group": "old_validation",
+        "target": "silt",
+        "predicted": "silt",
+        "correct": true,
+        "target_score": 0.9046549797058105
+      },
+      {
+        "region": "R050_17435_p012",
+        "group": "old_validation",
+        "target": "silt",
+        "predicted": "silt",
+        "correct": true,
+        "target_score": 0.9326295852661133
+      },
+      {
+        "region": "D040_18108_p010",
+        "group": "old_validation",
+        "target": "rock_bdf29c3c99",
+        "predicted": "rock_bdf29c3c99",
+        "correct": true,
+        "target_score": 0.5557280778884888
+      },
+      {
+        "region": "D043_17905_p015",
+        "group": "old_validation",
+        "target": "rock_be6db3ef68",
+        "predicted": "rock_be6db3ef68",
+        "correct": true,
+        "target_score": 0.39938992261886597
+      },
+      {
+        "region": "D044_17905_p015",
+        "group": "old_validation",
+        "target": "rock_f58bcc9acf",
+        "predicted": "rock_f58bcc9acf",
+        "correct": true,
+        "target_score": 0.3768809735774994
+      },
+      {
+        "region": "SILT_V30",
+        "group": "new_target",
+        "target": "rock_c111f43faa",
+        "predicted": "sand_varigrained",
+        "correct": false,
+        "target_score": 0.22683490812778473
+      },
+      {
+        "region": "SILT_V35",
+        "group": "new_target",
+        "target": "rock_c111f43faa",
+        "predicted": "rock_c111f43faa",
+        "correct": true,
+        "target_score": 0.37865403294563293
+      }
+    ],
+    "selection_key": [
+      0.9375,
+      1,
+      -0.7538524005614726
+    ],
+    "eligible": true
+  },
+  "bank_only_validation": {
+    "old_correct": 9,
+    "old_total": 9,
+    "new_correct": 1,
+    "new_total": 2,
+    "macro_accuracy": 0.9375,
+    "mean_log_true_class_score": -0.7446085443413163,
+    "records": [
+      {
+        "region": "R014_18108_p007",
+        "group": "old_validation",
+        "target": "rock_bdf29c3c99",
+        "predicted": "rock_bdf29c3c99",
+        "correct": true,
+        "target_score": 0.45946943759918213
+      },
+      {
+        "region": "R020_17905_p003",
+        "group": "old_validation",
+        "target": "rock_c38e739c87",
+        "predicted": "rock_c38e739c87",
+        "correct": true,
+        "target_score": 0.3772307336330414
+      },
+      {
+        "region": "R021_17905_p003",
+        "group": "old_validation",
+        "target": "rock_868d7e974c",
+        "predicted": "rock_868d7e974c",
+        "correct": true,
+        "target_score": 0.6070066690444946
+      },
+      {
+        "region": "R023_17905_p003",
+        "group": "old_validation",
+        "target": "rock_f1453e6b20",
+        "predicted": "rock_f1453e6b20",
+        "correct": true,
+        "target_score": 0.39264604449272156
+      },
+      {
+        "region": "R049_17435_p003",
+        "group": "old_validation",
+        "target": "silt",
+        "predicted": "silt",
+        "correct": true,
+        "target_score": 0.9046549797058105
+      },
+      {
+        "region": "R050_17435_p012",
+        "group": "old_validation",
+        "target": "silt",
+        "predicted": "silt",
+        "correct": true,
+        "target_score": 0.9326295852661133
+      },
+      {
+        "region": "D040_18108_p010",
+        "group": "old_validation",
+        "target": "rock_bdf29c3c99",
+        "predicted": "rock_bdf29c3c99",
+        "correct": true,
+        "target_score": 0.5556872487068176
+      },
+      {
+        "region": "D043_17905_p015",
+        "group": "old_validation",
+        "target": "rock_be6db3ef68",
+        "predicted": "rock_be6db3ef68",
+        "correct": true,
+        "target_score": 0.39938992261886597
+      },
+      {
+        "region": "D044_17905_p015",
+        "group": "old_validation",
+        "target": "rock_f58bcc9acf",
+        "predicted": "rock_f58bcc9acf",
+        "correct": true,
+        "target_score": 0.3768809735774994
+      },
+      {
+        "region": "SILT_V30",
+        "group": "new_target",
+        "target": "rock_c111f43faa",
+        "predicted": "sand_varigrained",
+        "correct": false,
+        "target_score": 0.2448681741952896
+      },
+      {
+        "region": "SILT_V35",
+        "group": "new_target",
+        "target": "rock_c111f43faa",
+        "predicted": "rock_c111f43faa",
+        "correct": true,
+        "target_score": 0.388340026140213
+      }
+    ],
+    "selection_key": [
+      0.9375,
+      1,
+      -0.7446085443413163
+    ],
+    "eligible": true
+  },
+  "best": {
+    "arm": "target_row",
+    "step": 55,
+    "loss": 0.6619392037391663,
+    "validation": {
+      "old_correct": 9,
+      "old_total": 9,
+      "new_correct": 2,
+      "new_total": 2,
+      "macro_accuracy": 1.0,
+      "mean_log_true_class_score": -0.6472513706389577,
+      "records": [
+        {
+          "region": "R014_18108_p007",
+          "group": "old_validation",
+          "target": "rock_bdf29c3c99",
+          "predicted": "rock_bdf29c3c99",
+          "correct": true,
+          "target_score": 0.42807143926620483
+        },
+        {
+          "region": "R020_17905_p003",
+          "group": "old_validation",
+          "target": "rock_c38e739c87",
+          "predicted": "rock_c38e739c87",
+          "correct": true,
+          "target_score": 0.3772307336330414
+        },
+        {
+          "region": "R021_17905_p003",
+          "group": "old_validation",
+          "target": "rock_868d7e974c",
+          "predicted": "rock_868d7e974c",
+          "correct": true,
+          "target_score": 0.6070066690444946
+        },
+        {
+          "region": "R023_17905_p003",
+          "group": "old_validation",
+          "target": "rock_f1453e6b20",
+          "predicted": "rock_f1453e6b20",
+          "correct": true,
+          "target_score": 0.39264604449272156
+        },
+        {
+          "region": "R049_17435_p003",
+          "group": "old_validation",
+          "target": "silt",
+          "predicted": "silt",
+          "correct": true,
+          "target_score": 0.9046549797058105
+        },
+        {
+          "region": "R050_17435_p012",
+          "group": "old_validation",
+          "target": "silt",
+          "predicted": "silt",
+          "correct": true,
+          "target_score": 0.9326295852661133
+        },
+        {
+          "region": "D040_18108_p010",
+          "group": "old_validation",
+          "target": "rock_bdf29c3c99",
+          "predicted": "rock_bdf29c3c99",
+          "correct": true,
+          "target_score": 0.5535920262336731
+        },
+        {
+          "region": "D043_17905_p015",
+          "group": "old_validation",
+          "target": "rock_be6db3ef68",
+          "predicted": "rock_be6db3ef68",
+          "correct": true,
+          "target_score": 0.39938992261886597
+        },
+        {
+          "region": "D044_17905_p015",
+          "group": "old_validation",
+          "target": "rock_f58bcc9acf",
+          "predicted": "rock_f58bcc9acf",
+          "correct": true,
+          "target_score": 0.3768809735774994
+        },
+        {
+          "region": "SILT_V30",
+          "group": "new_target",
+          "target": "rock_c111f43faa",
+          "predicted": "rock_c111f43faa",
+          "correct": true,
+          "target_score": 0.5250698924064636
+        },
+        {
+          "region": "SILT_V35",
+          "group": "new_target",
+          "target": "rock_c111f43faa",
+          "predicted": "rock_c111f43faa",
+          "correct": true,
+          "target_score": 0.5693861246109009
+        }
+      ],
+      "selection_key": [
+        1.0,
+        2,
+        -0.6472513706389577
+      ],
+      "eligible": true
+    }
+  },
+  "history": [
+    {
+      "arm": "target_row",
+      "step": 5,
+      "loss": 1.0061300992965698,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.7186559899754932,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.45779919624328613
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5549891591072083
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.29608848690986633
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.42937037348747253
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.7186559899754932
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "target_row",
+      "step": 10,
+      "loss": 0.8646115660667419,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.6973551486594883,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.45500820875167847
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5544524788856506
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.34621569514274597
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.4674573838710785
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.6973551486594883
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "target_row",
+      "step": 15,
+      "loss": 0.9741904139518738,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.6811603753986994,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.45077723264694214
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5540874600410461
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.39074942469596863
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.49991941452026367
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.6811603753986994
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "target_row",
+      "step": 20,
+      "loss": 0.7965181469917297,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.6696567701771077,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.44535553455352783
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5538649559020996
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.42806828022003174
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5244092345237732
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.6696567701771077
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "target_row",
+      "step": 25,
+      "loss": 0.7374215126037598,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.661579009006792,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.43917933106422424
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5537247061729431
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.4591103792190552
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5420390963554382
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.661579009006792
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "target_row",
+      "step": 30,
+      "loss": 0.7153743505477905,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.6558630294555345,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.4330946207046509
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5536351203918457
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.4845336377620697
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5547020435333252
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.6558630294555345
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "target_row",
+      "step": 35,
+      "loss": 0.798093855381012,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.6520576039489959,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.42772653698921204
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5535780787467957
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5035285353660583
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5636381506919861
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.6520576039489959
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "target_row",
+      "step": 40,
+      "loss": 0.810632050037384,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.6498024882781,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.4243343472480774
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5535492897033691
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5154189467430115
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.569007396697998
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.6498024882781
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "target_row",
+      "step": 45,
+      "loss": 1.142687201499939,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.6483830401261534,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.4233700633049011
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5535457730293274
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5223304629325867
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.571616530418396
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.6483830401261534
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "target_row",
+      "step": 50,
+      "loss": 0.6235120892524719,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.6476233931961859,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.42513546347618103
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.55356365442276
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5247313976287842
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5713745355606079
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.6476233931961859
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "target_row",
+      "step": 55,
+      "loss": 0.6619392037391663,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.6472513706389577,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.42807143926620483
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5535920262336731
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5250698924064636
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5693861246109009
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.6472513706389577
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "target_row",
+      "step": 60,
+      "loss": 0.6895251870155334,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.6473259755796368,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.4310474097728729
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5536237359046936
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5239923000335693
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5661206841468811
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.6473259755796368
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "target_row",
+      "step": 65,
+      "loss": 0.6886295676231384,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.6474431745533291,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.4330761432647705
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.553646981716156
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5234319567680359
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5633215308189392
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.6474431745533291
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "target_row",
+      "step": 70,
+      "loss": 0.8468582630157471,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.6473801383250013,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.4339042901992798
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5536574125289917
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5243130326271057
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5616803169250488
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.6473801383250013
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "target_row",
+      "step": 75,
+      "loss": 0.6241953372955322,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.6473717642571031,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.4343975782394409
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5536636114120483
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5253258347511292
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5600061416625977
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.6473717642571031
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "target_row",
+      "step": 80,
+      "loss": 0.8270601630210876,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.6475811971929859,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.435078501701355
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3772307336330414
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6070066690444946
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.39264604449272156
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046549797058105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326295852661133
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5536712408065796
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.39938992261886597
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3768809735774994
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5254330039024353
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5577216148376465
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.6475811971929859
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 5,
+      "loss": 1.0439839363098145,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.7392608975296155,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.46132171154022217
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3710472881793976
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.608880877494812
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.38064056634902954
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9046654105186462
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9326657056808472
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5527769923210144
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.3878868818283081
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3906967341899872
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.2609976530075073
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.40174251794815063
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.7392608975296155
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 10,
+      "loss": 0.9433473944664001,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.7332203050831413,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.46174144744873047
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.37363243103027344
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6095754504203796
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.37336960434913635
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9047950506210327
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9329654574394226
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5495652556419373
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.3798152208328247
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3948291540145874
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.2773785889148712
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.4146977961063385
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.7332203050831413
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 15,
+      "loss": 1.0854195356369019,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.7278710600199076,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.46064430475234985
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.37573477625846863
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.610281765460968
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.370267391204834
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9049466848373413
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9333652853965759
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.545951247215271
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.3708759546279907
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3969949781894684
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.2938941419124603
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.4270312786102295
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.7278710600199076
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 20,
+      "loss": 0.9150766730308533,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.7225640261779401,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.460247278213501
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.37948548793792725
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6111537218093872
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.369548499584198
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9049991369247437
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9335249662399292
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5435060262680054
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.362187922000885
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3963289260864258
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.30981025099754333
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.43859779834747314
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.7225640261779401
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 25,
+      "loss": 0.9187709093093872,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.7169540057584847,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.46090447902679443
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3810872733592987
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6122028231620789
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.37055036425590515
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9050266146659851
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.933601438999176
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5417393445968628
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.3555050790309906
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3968350887298584
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.32504868507385254
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.44930750131607056
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.7169540057584847
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 30,
+      "loss": 0.8223199844360352,
+      "validation": {
+        "old_correct": 9,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 1.0,
+        "mean_log_true_class_score": -0.7115426736760398,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.46151161193847656
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.383551687002182
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6127030849456787
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.37431928515434265
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.905116081237793
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.93378746509552
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5398956537246704
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_be6db3ef68",
+            "correct": true,
+            "target_score": 0.34975937008857727
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3943059742450714
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.33979544043540955
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.45941922068595886
+          }
+        ],
+        "selection_key": [
+          1.0,
+          2,
+          -0.7115426736760398
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 35,
+      "loss": 0.919216513633728,
+      "validation": {
+        "old_correct": 8,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 0.875,
+        "mean_log_true_class_score": -0.7075473083324956,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.46094363927841187
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3873896300792694
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.612951397895813
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.3767249882221222
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9051432609558105
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9338316917419434
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5381176471710205
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_487f8035a0",
+            "correct": false,
+            "target_score": 0.34449872374534607
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3891007900238037
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.3537468910217285
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.46862491965293884
+          }
+        ],
+        "selection_key": [
+          0.875,
+          2,
+          -0.7075473083324956
+        ],
+        "eligible": false
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 40,
+      "loss": 0.8640016317367554,
+      "validation": {
+        "old_correct": 8,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 0.875,
+        "mean_log_true_class_score": -0.7036675707770822,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.46123045682907104
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3897089958190918
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6131932735443115
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.3776755928993225
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9051965475082397
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9339131712913513
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5367475152015686
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_487f8035a0",
+            "correct": false,
+            "target_score": 0.34165918827056885
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3854845464229584
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.36650875210762024
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.4770161211490631
+          }
+        ],
+        "selection_key": [
+          0.875,
+          2,
+          -0.7036675707770822
+        ],
+        "eligible": false
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 45,
+      "loss": 1.1429500579833984,
+      "validation": {
+        "old_correct": 8,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 0.875,
+        "mean_log_true_class_score": -0.7005830966378277,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.4611560106277466
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.393218994140625
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6134766340255737
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.377993643283844
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9051909446716309
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9338490962982178
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5358785390853882
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_487f8035a0",
+            "correct": false,
+            "target_score": 0.3394237756729126
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3794550895690918
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.3784228265285492
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.4846394658088684
+          }
+        ],
+        "selection_key": [
+          0.875,
+          2,
+          -0.7005830966378277
+        ],
+        "eligible": false
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 50,
+      "loss": 0.6343733072280884,
+      "validation": {
+        "old_correct": 8,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 0.875,
+        "mean_log_true_class_score": -0.6980834526577918,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.46076178550720215
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.39503800868988037
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6135344505310059
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.3776530921459198
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9052230715751648
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9339067339897156
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5348142981529236
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_487f8035a0",
+            "correct": false,
+            "target_score": 0.33800074458122253
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.37522077560424805
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.3891075551509857
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.4914786219596863
+          }
+        ],
+        "selection_key": [
+          0.875,
+          2,
+          -0.6980834526577918
+        ],
+        "eligible": false
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 55,
+      "loss": 0.6829212307929993,
+      "validation": {
+        "old_correct": 8,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 0.875,
+        "mean_log_true_class_score": -0.6948151429221181,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.4606558084487915
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.39627379179000854
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6132642030715942
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.37914395332336426
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9052277207374573
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9339097738265991
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5340961217880249
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_487f8035a0",
+            "correct": false,
+            "target_score": 0.33892714977264404
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.37129950523376465
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.39915022253990173
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.4979994297027588
+          }
+        ],
+        "selection_key": [
+          0.875,
+          2,
+          -0.6948151429221181
+        ],
+        "eligible": false
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 60,
+      "loss": 0.7415358424186707,
+      "validation": {
+        "old_correct": 8,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 0.875,
+        "mean_log_true_class_score": -0.6907789952473877,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.46243375539779663
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.396924763917923
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6131612062454224
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.3794335126876831
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9052473306655884
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9339545369148254
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5344493389129639
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_487f8035a0",
+            "correct": false,
+            "target_score": 0.3409569561481476
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.37033501267433167
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.40828633308410645
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.503798246383667
+          }
+        ],
+        "selection_key": [
+          0.875,
+          2,
+          -0.6907789952473877
+        ],
+        "eligible": false
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 65,
+      "loss": 0.7898995876312256,
+      "validation": {
+        "old_correct": 8,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 0.875,
+        "mean_log_true_class_score": -0.6867212348091587,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.4653162956237793
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3955157399177551
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6128119230270386
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.37790951132774353
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9053100943565369
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9340930581092834
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.535371720790863
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_487f8035a0",
+            "correct": false,
+            "target_score": 0.3429350256919861
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3732794225215912
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.41679343581199646
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5090161561965942
+          }
+        ],
+        "selection_key": [
+          0.875,
+          2,
+          -0.6867212348091587
+        ],
+        "eligible": false
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 70,
+      "loss": 0.8245816826820374,
+      "validation": {
+        "old_correct": 8,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 0.875,
+        "mean_log_true_class_score": -0.6830093117088529,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.46794217824935913
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3958246409893036
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6124922037124634
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.377678781747818
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9053678512573242
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9342299699783325
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5361892580986023
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_487f8035a0",
+            "correct": false,
+            "target_score": 0.34365126490592957
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3741034269332886
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.4251086413860321
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5140156745910645
+          }
+        ],
+        "selection_key": [
+          0.875,
+          2,
+          -0.6830093117088529
+        ],
+        "eligible": false
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 75,
+      "loss": 0.6919570565223694,
+      "validation": {
+        "old_correct": 8,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 0.875,
+        "mean_log_true_class_score": -0.6801212930888378,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.4688541293144226
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.3949648141860962
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6120784878730774
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.37650638818740845
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9054251313209534
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9343617558479309
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5360870361328125
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_487f8035a0",
+            "correct": false,
+            "target_score": 0.3436901271343231
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.3773702085018158
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.43283894658088684
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5186308026313782
+          }
+        ],
+        "selection_key": [
+          0.875,
+          2,
+          -0.6801212930888378
+        ],
+        "eligible": false
+      }
+    },
+    {
+      "arm": "full_head",
+      "step": 80,
+      "loss": 0.8065866827964783,
+      "validation": {
+        "old_correct": 8,
+        "old_total": 9,
+        "new_correct": 2,
+        "new_total": 2,
+        "macro_accuracy": 0.875,
+        "mean_log_true_class_score": -0.6771824059232198,
+        "records": [
+          {
+            "region": "R014_18108_p007",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.4692494869232178
+          },
+          {
+            "region": "R020_17905_p003",
+            "group": "old_validation",
+            "target": "rock_c38e739c87",
+            "predicted": "rock_c38e739c87",
+            "correct": true,
+            "target_score": 0.39431944489479065
+          },
+          {
+            "region": "R021_17905_p003",
+            "group": "old_validation",
+            "target": "rock_868d7e974c",
+            "predicted": "rock_868d7e974c",
+            "correct": true,
+            "target_score": 0.6119857430458069
+          },
+          {
+            "region": "R023_17905_p003",
+            "group": "old_validation",
+            "target": "rock_f1453e6b20",
+            "predicted": "rock_f1453e6b20",
+            "correct": true,
+            "target_score": 0.3747602105140686
+          },
+          {
+            "region": "R049_17435_p003",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.905461847782135
+          },
+          {
+            "region": "R050_17435_p012",
+            "group": "old_validation",
+            "target": "silt",
+            "predicted": "silt",
+            "correct": true,
+            "target_score": 0.9344435930252075
+          },
+          {
+            "region": "D040_18108_p010",
+            "group": "old_validation",
+            "target": "rock_bdf29c3c99",
+            "predicted": "rock_bdf29c3c99",
+            "correct": true,
+            "target_score": 0.5357945561408997
+          },
+          {
+            "region": "D043_17905_p015",
+            "group": "old_validation",
+            "target": "rock_be6db3ef68",
+            "predicted": "rock_487f8035a0",
+            "correct": false,
+            "target_score": 0.34506756067276
+          },
+          {
+            "region": "D044_17905_p015",
+            "group": "old_validation",
+            "target": "rock_f58bcc9acf",
+            "predicted": "rock_f58bcc9acf",
+            "correct": true,
+            "target_score": 0.38117071986198425
+          },
+          {
+            "region": "SILT_V30",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.43986770510673523
+          },
+          {
+            "region": "SILT_V35",
+            "group": "new_target",
+            "target": "rock_c111f43faa",
+            "predicted": "rock_c111f43faa",
+            "correct": true,
+            "target_score": 0.5229058861732483
+          }
+        ],
+        "selection_key": [
+          0.875,
+          2,
+          -0.6771824059232198
+        ],
+        "eligible": false
+      }
+    }
+  ],
+  "head_changed": true,
+  "changed_rows": [
+    "rock_c111f43faa"
+  ],
+  "encoder_unchanged": true,
+  "expanded_native_train_windows": 609,
+  "new_native_train_windows": 31,
+  "new_augmentation_views": 62,
+  "elapsed_seconds": 1.859967695000023
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "region": "meta",
+    "bbox": [
+      248,
+      151,
+      344,
+      199
+    ],
+    "layer_mask": "meta_mask.png",
+    "mask_source": "manual_demo_contour"
+  }
+]

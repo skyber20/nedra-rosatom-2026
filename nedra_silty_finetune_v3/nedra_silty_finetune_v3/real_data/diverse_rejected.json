@@ -1,0 +1,21 @@
+{
+  "5": "Arcs rather than diagnostic block texture",
+  "10": "Mixed silt lens and duplicate page/class interior",
+  "18": "Dots only and boundary; no diagnostic grus triangles",
+  "20": "Crosses basement boundary",
+  "21": "No diagnostic sand dots; lithology/age ambiguous",
+  "24": "Sloping interbed boundary",
+  "28": "Wavy-only fragment with boundary, no grus evidence",
+  "37": "Crystalline subtype indistinct and weathering mixture",
+  "38": "Dots only; no diagnostic clay strokes",
+  "39": "Text instead of rock texture",
+  "42": "Basalt rather than clay-grus texture",
+  "46": "Crystalline basement and metamorphic boundary",
+  "12": "Silt lens crosses the crop",
+  "13": "No diagnostic oval within the cropped interior",
+  "35": "Contact line and basalt, not intact tuff texture",
+  "41": "Arcs only after excluding contact; subtype ambiguous",
+  "52": "No intact diagnostic ovals",
+  "56": "Contact line and too few diagnostic tuff symbols",
+  "59": "Mixed layers along sloping contact"
+}
